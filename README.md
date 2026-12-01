@@ -12,6 +12,8 @@ Version 1.0.0. An AI (Claude) built it for the project's owner. All 27 story bos
 has been won in the game through the machine, with every save file put back afterwards. Changes are in
 [CHANGELOG.md](CHANGELOG.md).
 
+**Download:** [Nexus Mods](https://www.nexusmods.com/finalfantasy7rebirth/mods/2575) · **Video:** [the mod in action, and how we built it](https://www.youtube.com/watch?v=U3tkBzBaNrI)
+
 ## How to use it
 
 1. Once Chadley has shown you his combat simulator in the story, his little machine has an **Operate** prompt.
