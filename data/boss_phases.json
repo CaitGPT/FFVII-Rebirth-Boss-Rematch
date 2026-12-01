@@ -1,0 +1,2007 @@
+{
+ "EB0003_00_Reno_Standard_AIBP": {
+  "container": "pakchunk20-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB0003_00_Reno_Standard/EB0003_00_Reno_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 1,
+    "CutSceneID": "None",
+    "CutSceneStateTrigger": "None",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 60,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB0003_00_PhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB0004_00_RenoMine_Standard_AIBP": {
+  "container": "pakchunk20-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB0004_00_RenoMine_Standard/EB0004_00_RenoMine_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "None",
+    "CutSceneStateTrigger": "None",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "ArrayProperty_24",
+    "HPPercent": 21,
+    "HpPercent_Easy": 0,
+    "HpPercent_Heard": 0,
+    "LastCutSceneID": "None",
+    "ReactionID": "AIActionComponent_22",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB0005_03_Rude_Common_AIBP": {
+  "container": "pakchunk11-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB0005_03_Rude_MythrilMine/EB0005_03_Rude_Common_AIBP.uasset",
+  "phases": []
+ },
+ "EB0005_03_Rude_MythrilMine_AIBP": {
+  "container": "pakchunk11-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB0005_03_Rude_MythrilMine/EB0005_03_Rude_MythrilMine_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "None",
+    "CutSceneStateTrigger": "None",
+    "ExtraConditionTag": "canPhaseChange",
+    "FloatReactionID": "None",
+    "HPPercent": 70,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB0005_04_Rude_ColosseumVR_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB0005_04_Rude_Colosseum/EB0005_04_Rude_ColosseumVR_AIBP.uasset",
+  "phases": []
+ },
+ "EB0005_04_Rude_Colosseum_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB0005_04_Rude_Colosseum/EB0005_04_Rude_Colosseum_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 1,
+    "CutSceneID": "EV_GOLDE_8710",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 60,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB0005_04_StepB01_PhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB0005_05_Rude_Temple_AIBP": {
+  "container": "pakchunk20-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB0005_05_Rude_Temple/EB0005_05_Rude_Temple_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 1,
+    "CutSceneID": "EV_FOREE_8120",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 60,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB0005_05_PhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB0007_10_Aps_ColosseumEnd2_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB0007_10_Aps_ColosseumEnd2/EB0007_10_Aps_ColosseumEnd2_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_GOLDE_8610",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 50,
+    "HpPercent_Easy": 50,
+    "HpPercent_Heard": 70,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB0016_00_Rufus_Standard_AIBP": {
+  "container": "pakchunk11-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB0016_00_Rufus_Standard/EB0016_00_Rufus_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_GOLDE_8810",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 50,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB0017_00_DarkNation_Standard_AIBP": {
+  "container": "pakchunk11-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB0017_00_DarkNation_Standard/EB0017_00_DarkNation_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2000_00_MateriaKeeper_Standard_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2000_00_MateriaKeeper_Standard/EB2000_00_MateriaKeeper_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_NIBLE_8020",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 70,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2000_DmgPhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   },
+   {
+    "ActionIdType": 1,
+    "CutSceneID": "EV_NIBLE_8030",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "Phase2to3",
+    "FloatReactionID": "None",
+    "HPPercent": 50,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2000_00_HornDashCrash",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2010_00_MidgarZolom_Standard_AIBP": {
+  "container": "pakchunk12-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2010_00_MidgarZolom_Standard/EB2010_00_MidgarZolom_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_GRASE_8020",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "Phase1to2",
+    "FloatReactionID": "None",
+    "HPPercent": 80,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2010_DmgPhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   },
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_GRASE_8030",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "Phase2to3",
+    "FloatReactionID": "None",
+    "HPPercent": 40,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2010_DmgPhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2020_00_Elena_Common_AIBP": {
+  "container": "pakchunk11-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2020_00_Elena_MythrilMine/EB2020_00_Elena_Common_AIBP.uasset",
+  "phases": []
+ },
+ "EB2020_00_Elena_MythrilMine_AIBP": {
+  "container": "pakchunk11-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2020_00_Elena_MythrilMine/EB2020_00_Elena_MythrilMine_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 1,
+    "CutSceneID": "EV_GRASE_8120",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "canPhaseChange",
+    "FloatReactionID": "None",
+    "HPPercent": 70,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2020_00_BackRolling01_PhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2020_02_Elena_Colosseum_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2020_02_Elena_Colosseum/EB2020_02_Elena_Colosseum_AIBP.uasset",
+  "phases": []
+ },
+ "EB2020_03_Elena_Temple_AIBP": {
+  "container": "pakchunk12-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2020_03_Elena_Temple/EB2020_03_Elena_Temple_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 1,
+    "CutSceneID": "None",
+    "CutSceneStateTrigger": "None",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 70,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2020_03_PhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2030_00_MythrilGolem_Standard_AIBP": {
+  "container": "pakchunk12-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2030_00_MythrilGolem_Standard/EB2030_00_MythrilGolem_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_GRASE_8220",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 70,
+    "HpPercent_Easy": 70,
+    "HpPercent_Heard": 85,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2040_00_BottomSwell_Standard_AIBP": {
+  "container": "pakchunk13-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2040_00_Bottomswell_Standard/EB2040_00_BottomSwell_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_JUNOE_8020",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 60,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2040_DmgPhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2040_00_BottomSwell_WaterBall_AIBP": {
+  "container": "pakchunk13-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2040_00_Bottomswell_Standard/EB2040_00_BottomSwell_WaterBall_AIBP.uasset",
+  "phases": []
+ },
+ "EB2050_00_JenovaBirth_Standard_AIBP": {
+  "container": "pakchunk13-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2050_00_JenovaBirth_Standard/EB2050_00_JenovaBirth_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 1,
+    "CutSceneID": "EV_JUNOE_8220",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 80,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2050_00_PhaseChange01",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   },
+   {
+    "ActionIdType": 1,
+    "CutSceneID": "EV_JUNOE_8230",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 30,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2051_00_PhaseChange02",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2052_00_JenovaBirthTentacle_Standard_AIBP": {
+  "container": "pakchunk13-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2050_00_JenovaBirth_Standard/EB2052_00_JenovaBirthTentacle_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2052_00_JenovaBirthTentacle_Wall_AIBP": {
+  "container": "pakchunk13-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2050_00_JenovaBirth_Standard/EB2052_00_JenovaBirthTentacle_Wall_AIBP.uasset",
+  "phases": []
+ },
+ "EB2060_00_CatchMech_Standard_AIBP": {
+  "container": "pakchunk15-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2060_00_CatchMech_Standard/EB2060_00_CatchMech_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_CORLE_8020",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 50,
+    "HpPercent_Easy": 50,
+    "HpPercent_Heard": 70,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": true,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": true
+   },
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_CORLE_8030",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 30,
+    "HpPercent_Easy": 30,
+    "HpPercent_Heard": 50,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": true,
+    "bUseManualPhaseChange": true
+   }
+  ]
+ },
+ "EB2060_10_Hojo_Standard_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2060_10_Hojo_Standard/EB2060_10_Hojo_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2061_00_CatchMechContainer_Standard_AIBP": {
+  "container": "pakchunk15-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2061_00_CatchMechContainer_Standard/EB2061_00_CatchMechContainer_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2065_00_CatchMechDrone_Standard_AIBP": {
+  "container": "pakchunk15-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2065_00_CatchMechDrone_Standard/EB2065_00_CatchMechDrone_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2070_00_HeliGunnerCustom_Standard_AIBP": {
+  "container": "pakchunk15-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2070_00_HeliGunnerCustom_Standard/EB2070_00_HeliGunnerCustom_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_CORLE_8520",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 60,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2070_00_DmgPhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2080_00_Gigatolis_Standard_AIBP": {
+  "container": "pakchunk15-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2080_00_Gigatolis_Standard/EB2080_00_Gigatolis_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_CORLE_8620",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "ReinforceLoadCheck",
+    "FloatReactionID": "None",
+    "HPPercent": 70,
+    "HpPercent_Easy": 70,
+    "HpPercent_Heard": 70,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2090_00_Dyne_Standard_AIBP": {
+  "container": "pakchunk15-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2090_00_Dyne_Standard/EB2090_00_Dyne_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_GOLDE_8020",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "EB2090_00_DmgPhaseChangeAir",
+    "HPPercent": 80,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2090_00_DmgPhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": true,
+    "bUseManualPhaseChange": true
+   },
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_GOLDE_8030",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "EB2090_00_DmgPhaseChangeAir",
+    "HPPercent": 40,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2090_00_DmgPhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": true,
+    "bUseManualPhaseChange": true
+   }
+  ]
+ },
+ "EB2091_00_DyneTentacle_Standard_AIBP": {
+  "container": "pakchunk15-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2090_00_Dyne_Standard/EB2091_00_DyneTentacle_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2100_00_PalmerMech_Standard_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2100_00_PalmerMech_Standard/EB2100_00_PalmerMech_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_GOLDE_8120",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "PhaseChange",
+    "FloatReactionID": "None",
+    "HPPercent": 60,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2100_00_DmgPhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2100_01_Palmer_Standard_AIBP": {
+  "container": "pakchunk15-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2100_01_Palmer_Standard/EB2100_01_Palmer_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2110_00_BiologicalBoss_Standard_AIBP": {
+  "container": "pakchunk17-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2110_00_BiologicalBoss_Standard/EB2110_00_BiologicalBoss_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_GONGE_8020",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 55,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2110_00_DmgPhaseChange01",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2120_00_ScrMagArmorCustom_Standard_AIBP": {
+  "container": "pakchunk17-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2120_00_ScrMagArmorCustom_Standard/EB2120_00_ScrMagArmorCustom_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_GONGE_8120",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 40,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": 60,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": true,
+    "bUseManualPhaseChange": true
+   }
+  ]
+ },
+ "EB2120_01_Scarlet_Standard_AIBP": {
+  "container": "pakchunk15-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2120_01_Scarlet_Standard/EB2120_01_Scarlet_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2121_02_ScrMagArmorCustomRArm_PurgeKnuckleR_AIBP": {
+  "container": "pakchunk17-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2121_02_ScrMagArmorCustomRArm_PurgeKnuckleR/EB2121_02_ScrMagArmorCustomRArm_PurgeKnuckleR_AIBP.uasset",
+  "phases": []
+ },
+ "EB2122_02_ScrMagArmorCustomLArm_PurgeKnuckleL_AIBP": {
+  "container": "pakchunk17-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2122_02_ScrMagArmorCustomLArm_PurgeKnuckleL/EB2122_02_ScrMagArmorCustomLArm_PurgeKnuckleL_AIBP.uasset",
+  "phases": []
+ },
+ "EB2140_00_GiNattak_Standard_AIBP": {
+  "container": "pakchunk18-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2140_00_GiNattak_Standard/EB2140_00_GiNattak_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_COSME_8020",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 75,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2140_00_DmgPhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   },
+   {
+    "ActionIdType": 1,
+    "CutSceneID": "None",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "Doom",
+    "FloatReactionID": "None",
+    "HPPercent": 30,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2140_00_Doom",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2145_00_SoulFire_Hard_AIBP": {
+  "container": "pakchunk18-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2140_00_GiNattak_Standard/EB2145_00_SoulFire_Hard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2145_00_SoulFire_Standard_AIBP": {
+  "container": "pakchunk18-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2140_00_GiNattak_Standard/EB2145_00_SoulFire_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2150_00_LostNumber_Standard_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2150_00_LostNumber_Standard/EB2150_00_LostNumber_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_NIBLE_8220",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 45,
+    "HpPercent_Easy": 45,
+    "HpPercent_Heard": 60,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2150_00_PhaseChangeReaction",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2152_00_LostNumberMagicRArm_Break_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2152_00_LostNumberMagicRArm_Break/EB2152_00_LostNumberMagicRArm_Break_AIBP.uasset",
+  "phases": []
+ },
+ "EB2153_00_LostNumberPhysicLArm_Break_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2153_00_LostNumberPhysicLArm_Break/EB2153_00_LostNumberPhysicLArm_Break_AIBP.uasset",
+  "phases": []
+ },
+ "EB2160_00_VincentValentine_Standard_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2160_00_VincentValentine_Standard/EB2160_00_VincentValentine_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_NIBLE_8320",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 60,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2160_00_DmgPhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2170_00_RedDragon_Standard_AIBP": {
+  "container": "pakchunk20-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2170_00_RedDragon_Standard/EB2170_00_RedDragon_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_FOREE_8020",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 60,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2170_DmgPillarDown",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2180_00_DemonsGate_Standard_AIBP": {
+  "container": "pakchunk20-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2180_00_DemonsGate_Standard/EB2180_00_DemonsGate_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "None",
+    "CutSceneStateTrigger": "None",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 0,
+    "HpPercent_Easy": 0,
+    "HpPercent_Heard": 0,
+    "LastCutSceneID": "None",
+    "ReactionID": "/Game/BluePrint/AI/Enemy/EB2180_00_DemonsGate_Standard/Definition/Ability/DoNoghing/EB2180_00_DoNothing_65535",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EB2200_00_JenovaLife_Standard_AIBP": {
+  "container": "pakchunk20-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2200_00_JenovaLife_Standard/EB2200_00_JenovaLife_Standard_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "None",
+    "CutSceneStateTrigger": "None",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 85,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": true,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": true
+   },
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_FOREE_8520",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 75,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": true
+   },
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_FOREE_8530",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 36,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2200_01_DmgPhaseChange01",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   },
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_FOREE_8540",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 30,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": true
+   }
+  ]
+ },
+ "EB2210_00_BizarroSephiroth_Standard_AIBP": {
+  "container": "pakchunk20-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2210_00_BizarroSephiroth_Standard/EB2210_00_BizarroSephiroth_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EB2210_00_BizarroSephiroth_Standard_P2FA_AIBP": {
+  "container": "pakchunk20-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EB2210_00_BizarroSephiroth_Standard/EB2210_00_BizarroSephiroth_Standard_P2FA_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_FOREE_8650",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 85,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2210_00_DmgBindCounter",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   },
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_FOREE_8670",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 60,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "EV_FOREE_8672",
+    "ReactionID": "EB2210_00_DmgBindCounter",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": true
+   },
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_FOREE_8690",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 40,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2210_00_DmgBindCounterBreak",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   },
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_FOREE_8710",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "None",
+    "HPPercent": 1,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EB2210_00_DmgBindCounter",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EN0000_00_SecuritySoldier_Common_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0000_00_SecuritySoldier_Standard/EN0000_00_SecuritySoldier_Common_AIBP.uasset",
+  "phases": []
+ },
+ "EN0000_00_SecuritySoldier_Standard_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0000_00_SecuritySoldier_Standard/EN0000_00_SecuritySoldier_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EN0000_01_SecuritySoldier_Senior_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0000_01_SecuritySoldier_Senior/EN0000_01_SecuritySoldier_Senior_AIBP.uasset",
+  "phases": []
+ },
+ "EN0000_05_SecuritySoldier_SpecialForcesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0000_05_SecuritySoldier_SpecialForcesEnd2/EN0000_05_SecuritySoldier_SpecialForcesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN0000_06_SecuritySoldier_JunonEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0000_06_SecuritySoldier_JunonEnd2/EN0000_06_SecuritySoldier_JunonEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN0001_00_GrenadeSoldier_Standard_AIBP": {
+  "container": "pakchunk9-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0001_00_GrenadeSoldier_Standard/EN0001_00_GrenadeSoldier_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EN0001_01_GrenadeSoldier_Senior_AIBP": {
+  "container": "pakchunk9-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0001_01_GrenadeSoldier_Senior/EN0001_01_GrenadeSoldier_Senior_AIBP.uasset",
+  "phases": []
+ },
+ "EN0001_03_GrenadeSoldier_SeniorJunonEnd2_AIBP": {
+  "container": "pakchunk9-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0001_03_GrenadeSoldier_SeniorJunonEnd2/EN0001_03_GrenadeSoldier_SeniorJunonEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN0002_00_ShieldSoldier_Standard_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0002_00_ShieldSoldier_Standard/EN0002_00_ShieldSoldier_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EN0002_03_ShieldSoldier_Flame_AIBP": {
+  "container": "pakchunk9-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0002_03_ShieldSoldier_Flame/EN0002_03_ShieldSoldier_Flame_AIBP.uasset",
+  "phases": []
+ },
+ "EN0007_01_Soldier3rd_Locche_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0007_01_Soldier3rd_Locche/EN0007_01_Soldier3rd_Locche_AIBP.uasset",
+  "phases": []
+ },
+ "EN0007_02_Soldier3rd_LoccheSEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0007_02_Soldier3rd_LoccheSEnd2/EN0007_02_Soldier3rd_LoccheSEnd2_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 0,
+    "CutSceneID": "EV_NIBLE_8420",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "None",
+    "FloatReactionID": "EN0007_02_PhaseChangeAerial",
+    "HPPercent": 35,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "None",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": false,
+    "bUseManualPhaseChange": false
+   }
+  ]
+ },
+ "EN0007_03_Soldier3rd_2ndEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0007_03_Soldier3rd_2ndEnd2/EN0007_03_Soldier3rd_2ndEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN0008_00_Vice_Standard_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0008_00_Vice_Standard/EN0008_00_Vice_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EN0008_01_Vice_VariationA_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0008_01_Vice_VariationA/EN0008_01_Vice_VariationA_AIBP.uasset",
+  "phases": []
+ },
+ "EN0008_02_Vice_VariationB_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0008_02_Vice_VariationB/EN0008_02_Vice_VariationB_AIBP.uasset",
+  "phases": []
+ },
+ "EN0008_02_Vice_VariationB_DevilRider_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0008_02_Vice_VariationB/EN0008_02_Vice_VariationB_DevilRider_AIBP.uasset",
+  "phases": []
+ },
+ "EN0008_04_Vice_UniqueStandard_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0008_04_Vice_UniqueStandard/EN0008_04_Vice_UniqueStandard_AIBP.uasset",
+  "phases": []
+ },
+ "EN0008_04_Vice_UniqueStandard_QuestEatMeat_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0008_04_Vice_UniqueStandard/EN0008_04_Vice_UniqueStandard_QuestEatMeat_AIBP.uasset",
+  "phases": []
+ },
+ "EN0008_05_Vice_UniqueVariationA_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0008_05_Vice_UniqueVariationA/EN0008_05_Vice_UniqueVariationA_AIBP.uasset",
+  "phases": []
+ },
+ "EN0008_06_Vice_UniqueVariationB_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0008_06_Vice_UniqueVariationB/EN0008_06_Vice_UniqueVariationB_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_00_CorneoLackey_Standard_Knife_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_00_CorneoLackey_Standard_Knife/EN0009_00_CorneoLackey_Standard_Knife_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_01_CorneoLackey_Standard_KnifeB_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_01_CorneoLackey_Standard_KnifeB/EN0009_01_CorneoLackey_Standard_KnifeB_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_02_CorneoLackey_Standard_Pistol_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_02_CorneoLackey_Standard_Pistol/EN0009_02_CorneoLackey_Standard_Pistol_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_03_CorneoLackey_Standard_PistolB_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_03_CorneoLackey_Standard_PistolB/EN0009_03_CorneoLackey_Standard_PistolB_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_04_CorneoLackey_Standard_Uzi_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_04_CorneoLackey_Standard_Uzi/EN0009_04_CorneoLackey_Standard_Uzi_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_05_CorneoLackey_Standard_UziB_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_05_CorneoLackey_Standard_UziB/EN0009_05_CorneoLackey_Standard_UziB_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_06_CorneoLackey_Standard_Bayonet_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_06_CorneoLackey_Standard_Bayonet/EN0009_06_CorneoLackey_Standard_Bayonet_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_07_CorneoLackey_Standard_BayonetB_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_07_CorneoLackey_Standard_BayonetB/EN0009_07_CorneoLackey_Standard_BayonetB_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_11_CorneoLackey_Standard_Flamethrower_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_11_CorneoLackey_Standard_Flamethrower/EN0009_11_CorneoLackey_Standard_Flamethrower_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_12_CorneoLackey_Standard_FlamethrowerB_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_12_CorneoLackey_Standard_FlamethrowerB/EN0009_12_CorneoLackey_Standard_FlamethrowerB_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_13_CorneoLackey_Standard_FlamethrowerC_AIBP": {
+  "container": "pakchunk16-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_13_CorneoLackey_Standard_FlamethrowerC/EN0009_13_CorneoLackey_Standard_FlamethrowerC_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_20_CorneoLackey_GreedAEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_20_CorneoLackey_GreedAEnd2/EN0009_20_CorneoLackey_GreedAEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_21_CorneoLackey_GreedBEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_21_CorneoLackey_GreedBEnd2/EN0009_21_CorneoLackey_GreedBEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN0009_22_CorneoLackey_GreedCEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0009_22_CorneoLackey_GreedCEnd2/EN0009_22_CorneoLackey_GreedCEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN0010_00_ViceWrestler_Standard_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0010_00_ViceWrestler_Standard/EN0010_00_ViceWrestler_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EN0200_00_DevilRide_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0200_00_DevilRide_StandardEnd2/EN0200_00_DevilRide_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN0201_00_Goblin_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN0201_00_Goblin_StandardEnd2/EN0201_00_Goblin_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN1001_00_Sweeper_Standard_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN1001_00_Sweeper_Standard/EN1001_00_Sweeper_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EN1001_03_Sweeper_CustomEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN1001_03_Sweeper_CustomEnd2/EN1001_03_Sweeper_CustomEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN1008_00_StunRay_Standard_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN1008_00_StunRay_Standard/EN1008_00_StunRay_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EN1008_06_StunRay_GroundtypeEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN1008_06_StunRay_GroundtypeEnd2/EN1008_06_StunRay_GroundtypeEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN1100_00_Bullmotor_Standard_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN1100_00_Bullmotor_Standard/EN1100_00_Bullmotor_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EN2000_05_GuardHound_KalmFangEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2000_05_GuardHound_KalmFangEnd2/EN2000_05_GuardHound_KalmFangEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2000_06_GuardHound_KalmFangRareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2000_06_GuardHound_KalmFangRareEnd2/EN2000_06_GuardHound_KalmFangRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2000_07_GuardHound_KalmFangSubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2000_07_GuardHound_KalmFangSubspeciesEnd2/EN2000_07_GuardHound_KalmFangSubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2000_08_GuardHound_NibelWolfEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2000_08_GuardHound_NibelWolfEnd2/EN2000_08_GuardHound_NibelWolfEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2000_09_GuardHound_NibelWolfRareEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2000_09_GuardHound_NibelWolfRareEnd2/EN2000_09_GuardHound_NibelWolfRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2000_10_GuardHound_TestZeroEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2000_10_GuardHound_TestZeroEnd2/EN2000_10_GuardHound_TestZeroEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2001_02_WereRat_Poison_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2001_02_WereRat_Poison/EN2001_02_WereRat_Poison_AIBP.uasset",
+  "phases": []
+ },
+ "EN2001_03_WereRat_PoisonRareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2001_03_WereRat_PoisonRareEnd2/EN2001_03_WereRat_PoisonRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2003_02_PuzoCute_TropicalEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2003_02_PuzoCute_TropicalEnd2/EN2003_02_PuzoCute_TropicalEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2003_03_PuzoCute_TropicalRareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2003_03_PuzoCute_TropicalRareEnd2/EN2003_03_PuzoCute_TropicalRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2003_04_PuzoCute_BloatfloatEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2003_04_PuzoCute_BloatfloatEnd2/EN2003_04_PuzoCute_BloatfloatEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2004_01_ChuseTank_SeaEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2004_01_ChuseTank_SeaEnd2/EN2004_01_ChuseTank_SeaEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2004_02_ChuseTank_SeaRareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2004_02_ChuseTank_SeaRareEnd2/EN2004_02_ChuseTank_SeaRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2005_02_HedgehogPie_CoaltarEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2005_02_HedgehogPie_CoaltarEnd2/EN2005_02_HedgehogPie_CoaltarEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2008_01_Ceasar_Subspecies_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2008_01_Ceasar_Subspecies/EN2008_01_Ceasar_Subspecies_AIBP.uasset",
+  "phases": []
+ },
+ "EN2008_02_Ceasar_CastanetsEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2008_02_Ceasar_CastanetsEnd2/EN2008_02_Ceasar_CastanetsEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2009_02_Sahagin_DesertEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2009_02_Sahagin_DesertEnd2/EN2009_02_Sahagin_DesertEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2009_03_Sahagin_DesertRareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2009_03_Sahagin_DesertRareEnd2/EN2009_03_Sahagin_DesertRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2010_03_Deenglow_FlapbeatEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2010_03_Deenglow_FlapbeatEnd2/EN2010_03_Deenglow_FlapbeatEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2010_04_Deenglow_FlapbeatRareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2010_04_Deenglow_FlapbeatRareEnd2/EN2010_04_Deenglow_FlapbeatRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2015_00_Bomb_Phoenix_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2015_00_Bomb_Phoenix/EN2015_00_Bomb_Phoenix_AIBP.uasset",
+  "phases": []
+ },
+ "EN2015_00_Bomb_Standard_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2015_00_Bomb_Standard/EN2015_00_Bomb_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EN2015_05_Bomb_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2015_05_Bomb_SubspeciesEnd2/EN2015_05_Bomb_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2016_01_Morbol_GreatEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2016_01_Morbol_GreatEnd2/EN2016_01_Morbol_GreatEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2017_00_Tonberry_DonServant_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2017_00_Tonberry_DonServant/EN2017_00_Tonberry_DonServant_AIBP.uasset",
+  "phases": []
+ },
+ "EN2017_00_Tonberry_Minions_01_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2017_00_Tonberry_Minions_01/EN2017_00_Tonberry_Minions_01_AIBP.uasset",
+  "phases": []
+ },
+ "EN2017_00_Tonberry_Minions_02_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2017_00_Tonberry_Minions_02/EN2017_00_Tonberry_Minions_02_AIBP.uasset",
+  "phases": []
+ },
+ "EN2017_00_Tonberry_Minions_03_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2017_00_Tonberry_Minions_03/EN2017_00_Tonberry_Minions_03_AIBP.uasset",
+  "phases": []
+ },
+ "EN2017_00_Tonberry_Standard_VR_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2017_00_Tonberry_Standard_VR/EN2017_00_Tonberry_Standard_VR_AIBP.uasset",
+  "phases": []
+ },
+ "EN2017_02_Tonberry_KingEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2017_02_Tonberry_KingEnd2/EN2017_02_Tonberry_KingEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2017_03_Tonberry_DonEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2017_03_Tonberry_DonEnd2/EN2017_03_Tonberry_DonEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2100_00_Levrikon_Standard_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2100_00_Levrikon_Standard/EN2100_00_Levrikon_Standard_AIBP.uasset",
+  "phases": []
+ },
+ "EN2100_01_Levrikon_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2100_01_Levrikon_RareEnd2/EN2100_01_Levrikon_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2100_02_Levrikon_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2100_02_Levrikon_SubspeciesEnd2/EN2100_02_Levrikon_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2101_05_HereticRayleigh_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2101_05_HereticRayleigh_SubspeciesEnd2/EN2101_05_HereticRayleigh_SubspeciesEnd2_AIBP.uasset",
+  "phases": [
+   {
+    "ActionIdType": 1,
+    "CutSceneID": "None",
+    "CutSceneStateTrigger": "trgCmn_BossPhaseChange",
+    "ExtraConditionTag": "CheckPhaseChange",
+    "FloatReactionID": "None",
+    "HPPercent": 70,
+    "HpPercent_Easy": -1,
+    "HpPercent_Heard": -1,
+    "LastCutSceneID": "None",
+    "ReactionID": "EN2101_05_DeepMist_PhaseChange",
+    "bEnableHpLimitUIAlways": false,
+    "bManualPhaseChangeAndHpLimit": true,
+    "bUseManualPhaseChange": true
+   }
+  ]
+ },
+ "EN2101_05_HereticRayleigh_SubspeciesEnd2_Avatar_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2101_05_HereticRayleigh_SubspeciesEnd2/EN2101_05_HereticRayleigh_SubspeciesEnd2_Avatar_AIBP.uasset",
+  "phases": []
+ },
+ "EN2200_00_Zuu_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2200_00_Zuu_StandardEnd2/EN2200_00_Zuu_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2200_01_Zuu_RareEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2200_01_Zuu_RareEnd2/EN2200_01_Zuu_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2200_02_Zuu_TonaduEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2200_02_Zuu_TonaduEnd2/EN2200_02_Zuu_TonaduEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2200_03_Zuu_TonaduRareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2200_03_Zuu_TonaduRareEnd2/EN2200_03_Zuu_TonaduRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2200_04_Zuu_KingEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2200_04_Zuu_KingEnd2/EN2200_04_Zuu_KingEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2201_00_Formula_Phoenix_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2201_00_Formula_Phoenix/EN2201_00_Formula_Phoenix_AIBP.uasset",
+  "phases": []
+ },
+ "EN2201_00_Formula_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2201_00_Formula_StandardEnd2/EN2201_00_Formula_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2201_01_Formula_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2201_01_Formula_RareEnd2/EN2201_01_Formula_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2201_02_Formula_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2201_02_Formula_SubspeciesEnd2/EN2201_02_Formula_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2201_03_Formula_SonicSpeedEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2201_03_Formula_SonicSpeedEnd2/EN2201_03_Formula_SonicSpeedEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2202_00_Dragon_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2202_00_Dragon_StandardEnd2/EN2202_00_Dragon_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2202_01_Dragon_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2202_01_Dragon_SubspeciesEnd2/EN2202_01_Dragon_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2203_00_Kyuvilduns_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2203_00_Kyuvilduns_StandardEnd2/EN2203_00_Kyuvilduns_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2203_01_Kyuvilduns_RareEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2203_01_Kyuvilduns_RareEnd2/EN2203_01_Kyuvilduns_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2204_00_Mu_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2204_00_Mu_StandardEnd2/EN2204_00_Mu_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2204_01_Mu_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2204_01_Mu_RareEnd2/EN2204_01_Mu_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2205_00_Mandragora_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2205_00_Mandragora_StandardEnd2/EN2205_00_Mandragora_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2205_01_Mandragora_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2205_01_Mandragora_RareEnd2/EN2205_01_Mandragora_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2206_00_Elfadunk_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2206_00_Elfadunk_StandardEnd2/EN2206_00_Elfadunk_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2206_01_Elfadunk_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2206_01_Elfadunk_RareEnd2/EN2206_01_Elfadunk_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2206_01_Elfadunk_RareEnd2_Demo_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2206_01_Elfadunk_RareEnd2/EN2206_01_Elfadunk_RareEnd2_Demo_AIBP.uasset",
+  "phases": []
+ },
+ "EN2206_02_Elfadunk_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2206_02_Elfadunk_SubspeciesEnd2/EN2206_02_Elfadunk_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2207_00_Quetzalcoatl_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2207_00_Quetzalcoatl_StandardEnd2/EN2207_00_Quetzalcoatl_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2207_01_Quetzalcoatl_GriffinEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2207_01_Quetzalcoatl_GriffinEnd2/EN2207_01_Quetzalcoatl_GriffinEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2207_02_Quetzalcoatl_GriffinRareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2207_02_Quetzalcoatl_GriffinRareEnd2/EN2207_02_Quetzalcoatl_GriffinRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2207_03_Quetzalcoatl_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2207_03_Quetzalcoatl_SubspeciesEnd2/EN2207_03_Quetzalcoatl_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2208_00_Crawler_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2208_00_Crawler_StandardEnd2/EN2208_00_Crawler_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2208_01_Crawler_NidhoggEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2208_01_Crawler_NidhoggEnd2/EN2208_01_Crawler_NidhoggEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2209_00_ArkDragon_Phoenix_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2209_00_ArkDragon_Phoenix/EN2209_00_ArkDragon_Phoenix_AIBP.uasset",
+  "phases": []
+ },
+ "EN2209_00_ArkDragon_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2209_00_ArkDragon_StandardEnd2/EN2209_00_ArkDragon_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2209_01_ArkDragon_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2209_01_ArkDragon_SubspeciesEnd2/EN2209_01_ArkDragon_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2209_02_ArkDragon_AncientEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2209_02_ArkDragon_AncientEnd2/EN2209_02_ArkDragon_AncientEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2210_00_Flan_Phoenix_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2210_00_Flan_Phoenix/EN2210_00_Flan_Phoenix_AIBP.uasset",
+  "phases": []
+ },
+ "EN2210_00_Flan_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2210_00_Flan_StandardEnd2/EN2210_00_Flan_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2210_01_Flan_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2210_01_Flan_SubspeciesEnd2/EN2210_01_Flan_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2211_00_Ogre_Phoenix_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2211_00_Ogre_Phoenix/EN2211_00_Ogre_Phoenix_AIBP.uasset",
+  "phases": []
+ },
+ "EN2211_00_Ogre_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2211_00_Ogre_StandardEnd2/EN2211_00_Ogre_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2211_01_Ogre_OrcEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2211_01_Ogre_OrcEnd2/EN2211_01_Ogre_OrcEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2211_02_Ogre_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2211_02_Ogre_SubspeciesEnd2/EN2211_02_Ogre_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2212_00_Zemzelett_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2212_00_Zemzelett_StandardEnd2/EN2212_00_Zemzelett_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2212_01_Zemzelett_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2212_01_Zemzelett_RareEnd2/EN2212_01_Zemzelett_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2213_00_Nerosuferoth_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2213_00_Nerosuferoth_StandardEnd2/EN2213_00_Nerosuferoth_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2213_01_Nerosuferoth_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2213_01_Nerosuferoth_RareEnd2/EN2213_01_Nerosuferoth_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2214_00_Capparwire_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2214_00_Capparwire_StandardEnd2/EN2214_00_Capparwire_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2214_01_Capparwire_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2214_01_Capparwire_RareEnd2/EN2214_01_Capparwire_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2215_00_HellRiderGE_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2215_00_HellRiderGE_StandardEnd2/EN2215_00_HellRiderGE_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2216_00_Mindflayer_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2216_00_Mindflayer_StandardEnd2/EN2216_00_Mindflayer_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2216_00_Mindflayer_StandardEnd2_Avatar_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2216_00_Mindflayer_StandardEnd2/EN2216_00_Mindflayer_StandardEnd2_Avatar_AIBP.uasset",
+  "phases": []
+ },
+ "EN2217_00_Grangalan_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2217_00_Grangalan_StandardEnd2/EN2217_00_Grangalan_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2217_01_Grangalan_ChildEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2217_01_Grangalan_ChildEnd2/EN2217_01_Grangalan_ChildEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2217_02_Grangalan_GrandchildEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2217_02_Grangalan_GrandchildEnd2/EN2217_02_Grangalan_GrandchildEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2218_00_Beachplug_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2218_00_Beachplug_StandardEnd2/EN2218_00_Beachplug_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2218_01_Beachplug_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2218_01_Beachplug_RareEnd2/EN2218_01_Beachplug_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2219_00_CrownLance_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2219_00_CrownLance_StandardEnd2/EN2219_00_CrownLance_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2219_01_CrownLance_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2219_01_CrownLance_RareEnd2/EN2219_01_CrownLance_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2220_00_NeedleKiss_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2220_00_NeedleKiss_StandardEnd2/EN2220_00_NeedleKiss_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2220_01_NeedleKiss_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2220_01_NeedleKiss_RareEnd2/EN2220_01_NeedleKiss_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2221_00_Seadevil_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2221_00_Seadevil_StandardEnd2/EN2221_00_Seadevil_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2222_00_SearchCrown_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2222_00_SearchCrown_StandardEnd2/EN2222_00_SearchCrown_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2222_01_SearchCrown_BatteryCapEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2222_01_SearchCrown_BatteryCapEnd2/EN2222_01_SearchCrown_BatteryCapEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2222_02_SearchCrown_BatteryCapRareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2222_02_SearchCrown_BatteryCapRareEnd2/EN2222_02_SearchCrown_BatteryCapRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2223_00_Bagnadrana_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2223_00_Bagnadrana_StandardEnd2/EN2223_00_Bagnadrana_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2223_01_Bagnadrana_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2223_01_Bagnadrana_SubspeciesEnd2/EN2223_01_Bagnadrana_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2224_00_Cokatolis_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2224_00_Cokatolis_StandardEnd2/EN2224_00_Cokatolis_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2225_00_DeathClaw_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2225_00_DeathClaw_StandardEnd2/EN2225_00_DeathClaw_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2225_01_DeathClaw_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2225_01_DeathClaw_SubspeciesEnd2/EN2225_01_DeathClaw_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2226_00_2Faced_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2226_00_2Faced_StandardEnd2/EN2226_00_2Faced_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2227_00_LandWorm_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2227_00_LandWorm_StandardEnd2/EN2227_00_LandWorm_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2227_01_LandWorm_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2227_01_LandWorm_RareEnd2/EN2227_01_LandWorm_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2227_02_LandWorm_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2227_02_LandWorm_SubspeciesEnd2/EN2227_02_LandWorm_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2228_00_Spencer_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2228_00_Spencer_StandardEnd2/EN2228_00_Spencer_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2228_01_Spencer_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2228_01_Spencer_RareEnd2/EN2228_01_Spencer_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2229_00_Chimaera_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2229_00_Chimaera_StandardEnd2/EN2229_00_Chimaera_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2229_01_Chimaera_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2229_01_Chimaera_RareEnd2/EN2229_01_Chimaera_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2230_00_Joker_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2230_00_Joker_StandardEnd2/EN2230_00_Joker_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2231_00_GrandHorn_Phoenix_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2231_00_GrandHorn_Phoenix/EN2231_00_GrandHorn_Phoenix_AIBP.uasset",
+  "phases": []
+ },
+ "EN2231_00_GrandHorn_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2231_00_GrandHorn_StandardEnd2/EN2231_00_GrandHorn_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2231_01_GrandHorn_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2231_01_GrandHorn_RareEnd2/EN2231_01_GrandHorn_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2231_02_GrandHorn_SavageEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2231_02_GrandHorn_SavageEnd2/EN2231_02_GrandHorn_SavageEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2232_00_Gagighandi_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2232_00_Gagighandi_StandardEnd2/EN2232_00_Gagighandi_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2232_01_Gagighandi_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2232_01_Gagighandi_RareEnd2/EN2232_01_Gagighandi_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2232_02_Gagighandi_UnderLizardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2232_02_Gagighandi_UnderLizardEnd2/EN2232_02_Gagighandi_UnderLizardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2233_00_TouchMe_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2233_00_TouchMe_StandardEnd2/EN2233_00_TouchMe_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2233_01_TouchMe_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2233_01_TouchMe_RareEnd2/EN2233_01_TouchMe_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2233_02_TouchMe_ToxicFrogEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2233_02_TouchMe_ToxicFrogEnd2/EN2233_02_TouchMe_ToxicFrogEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2234_00_FlowerProng_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2234_00_FlowerProng_StandardEnd2/EN2234_00_FlowerProng_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2234_03_FlowerProng_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2234_03_FlowerProng_RareEnd2/EN2234_03_FlowerProng_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2235_00_Gigantoad_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2235_00_Gigantoad_StandardEnd2/EN2235_00_Gigantoad_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2236_00_KimaraBug_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2236_00_KimaraBug_StandardEnd2/EN2236_00_KimaraBug_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2236_01_KimaraBug_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2236_01_KimaraBug_SubspeciesEnd2/EN2236_01_KimaraBug_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2236_02_KimaraBug_GongagaEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2236_02_KimaraBug_GongagaEnd2/EN2236_02_KimaraBug_GongagaEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2237_00_HeavyTank_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2237_00_HeavyTank_StandardEnd2/EN2237_00_HeavyTank_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2237_01_HeavyTank_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2237_01_HeavyTank_SubspeciesEnd2/EN2237_01_HeavyTank_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2238_00_Skeeskee_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2238_00_Skeeskee_StandardEnd2/EN2238_00_Skeeskee_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2238_01_Skeeskee_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2238_01_Skeeskee_RareEnd2/EN2238_01_Skeeskee_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2240_00_Golem_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2240_00_Golem_StandardEnd2/EN2240_00_Golem_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2240_01_Golem_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2240_01_Golem_RareEnd2/EN2240_01_Golem_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2241_00_Bagrisk_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2241_00_Bagrisk_StandardEnd2/EN2241_00_Bagrisk_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2241_01_Bagrisk_RareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2241_01_Bagrisk_RareEnd2/EN2241_01_Bagrisk_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2242_00_Reapertail_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2242_00_Reapertail_StandardEnd2/EN2242_00_Reapertail_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2243_00_Jabberwock_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2243_00_Jabberwock_StandardEnd2/EN2243_00_Jabberwock_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2244_00_GiSpector_BowEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2244_00_GiSpector_BowEnd2/EN2244_00_GiSpector_BowEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2244_00_GiSpector_SpearEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2244_00_GiSpector_SpearEnd2/EN2244_00_GiSpector_SpearEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2244_00_GiSpector_WandEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2244_00_GiSpector_WandEnd2/EN2244_00_GiSpector_WandEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2245_00_Stinger_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2245_00_Stinger_StandardEnd2/EN2245_00_Stinger_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2246_00_Valron_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2246_00_Valron_StandardEnd2/EN2246_00_Valron_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2246_01_Valron_RareEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2246_01_Valron_RareEnd2/EN2246_01_Valron_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2246_02_Valron_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2246_02_Valron_SubspeciesEnd2/EN2246_02_Valron_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2247_00_VelcherTask_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2247_00_VelcherTask_StandardEnd2/EN2247_00_VelcherTask_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2247_01_VelcherTask_RareEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2247_01_VelcherTask_RareEnd2/EN2247_01_VelcherTask_RareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2248_00_KillerBee_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2248_00_KillerBee_StandardEnd2/EN2248_00_KillerBee_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2248_01_KillerBee_ChildEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2248_01_KillerBee_ChildEnd2/EN2248_01_KillerBee_ChildEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2249_00_BahbaVelamyu_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2249_00_BahbaVelamyu_StandardEnd2/EN2249_00_BahbaVelamyu_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2250_00_BlackBat_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2250_00_BlackBat_StandardEnd2/EN2250_00_BlackBat_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2251_00_Slaps_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2251_00_Slaps_StandardEnd2/EN2251_00_Slaps_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2252_00_Kelzmelzer_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2252_00_Kelzmelzer_StandardEnd2/EN2252_00_Kelzmelzer_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2254_00_Doorbull_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2254_00_Doorbull_StandardEnd2/EN2254_00_Doorbull_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2255_00_8eye_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2255_00_8eye_StandardEnd2/EN2255_00_8eye_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2256_00_Adamantaimai_Moss_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2256_00_Adamantaimai_StandardEnd2/EN2256_00_Adamantaimai_Moss_AIBP.uasset",
+  "phases": []
+ },
+ "EN2256_00_Adamantaimai_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2256_00_Adamantaimai_StandardEnd2/EN2256_00_Adamantaimai_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2257_00_IronMan_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2257_00_IronMan_StandardEnd2/EN2257_00_IronMan_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2258_00_Allemagne_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2258_00_Allemagne_StandardEnd2/EN2258_00_Allemagne_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2258_01_Allemagne_SubspeciesEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2258_01_Allemagne_SubspeciesEnd2/EN2258_01_Allemagne_SubspeciesEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2259_01_Cactuar_SapoEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2259_01_Cactuar_SapoEnd2/EN2259_01_Cactuar_SapoEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2259_02_Cactuar_SapoRareEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2259_02_Cactuar_SapoRareEnd2/EN2259_02_Cactuar_SapoRareEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2259_04_Cactuar_CorneoEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2259_04_Cactuar_CorneoEnd2/EN2259_04_Cactuar_CorneoEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN2259_05_Cactuar_JapoEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN2259_05_Cactuar_JapoEnd2/EN2259_05_Cactuar_JapoEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3000_02_MonoDrive_ScrutinEyeEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3000_02_MonoDrive_ScrutinEyeEnd2/EN3000_02_MonoDrive_ScrutinEyeEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3001_03_VagidPolice_TwinBrainEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3001_03_VagidPolice_TwinBrainEnd2/EN3001_03_VagidPolice_TwinBrainEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3001_04_VagidPolice_SephirothEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3001_04_VagidPolice_SephirothEnd2/EN3001_04_VagidPolice_SephirothEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3004_01_Zenene_SneakyStepEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3004_01_Zenene_SneakyStepEnd2/EN3004_01_Zenene_SneakyStepEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3007_01_DeepGroundMonster_FusionEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3007_01_DeepGroundMonster_FusionEnd2/EN3007_01_DeepGroundMonster_FusionEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3200_00_Screamer_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3200_00_Screamer_StandardEnd2/EN3200_00_Screamer_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3200_01_Screamer_FusionEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3200_01_Screamer_FusionEnd2/EN3200_01_Screamer_FusionEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3201_00_Fusant_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3201_00_Fusant_StandardEnd2/EN3201_00_Fusant_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3202_00_Bioweapon_StandardEnd2_AIBP": {
+  "container": "pakchunk10-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3202_00_Bioweapon_StandardEnd2/EN3202_00_Bioweapon_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3203_00_DorkyFace_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3203_00_DorkyFace_StandardEnd2/EN3203_00_DorkyFace_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3204_00_YingYang_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3204_00_YingYang_StandardEnd2/EN3204_00_YingYang_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN3205_00_Jersey_StandardEnd2_AIBP": {
+  "container": "pakchunk8-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN3205_00_Jersey_StandardEnd2/EN3205_00_Jersey_StandardEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN9000_10_Feeler_WhiteEnd2_AIBP": {
+  "container": "pakchunk17-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN9000_10_Feeler_WhiteEnd2/EN9000_10_Feeler_WhiteEnd2_AIBP.uasset",
+  "phases": []
+ },
+ "EN9000_20_Feeler_BlackEnd2_AIBP": {
+  "container": "pakchunk17-WindowsNoEditor.utoc",
+  "path": "End/Content/BluePrint/AI/Enemy/EN9000_20_Feeler_BlackEnd2/EN9000_20_Feeler_BlackEnd2_AIBP.uasset",
+  "phases": []
+ }
+}

@@ -1,0 +1,1368 @@
+[
+ {
+  "boss": "Materia Guardian",
+  "chapter": 1,
+  "rows": [
+   "Chapt_0001_070"
+  ],
+  "area": "2660-NIBLM",
+  "checkpoint": "7950a98fc006",
+  "notes": "Nibelheim flashback (Mt. Nibel reactor); Cloud and Sephiroth; checkpoint made 2026-11-26 by a step jump from 038ffefe7352 (1010) and a harness save at Start_Chapt_0001_070; the fight arms only after the boss door (obl2660_Door_BossInBefore, step 1071), then obl2660_Box_Boss01",
+  "fighters": [
+   {
+    "ai": "EB2000_00_MateriaKeeper_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 70,
+      "hp_percent_hard": 70,
+      "hp_percent_easy": 70,
+      "start": "hp",
+      "cutscene": "EV_NIBLE_8020",
+      "reaction": "EB2000_DmgPhaseChange",
+      "tag": null
+     },
+     {
+      "to_phase": 3,
+      "hp_percent": 50,
+      "hp_percent_hard": 50,
+      "hp_percent_easy": 50,
+      "start": "hp",
+      "cutscene": "EV_NIBLE_8030",
+      "reaction": "EB2000_00_HornDashCrash",
+      "tag": "Phase2to3"
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch01_020",
+   "members": {
+    "Cloud": "active",
+    "Sephiroth": "active",
+    "Barret": "away",
+    "Tifa": "away",
+    "Aerith": "away",
+    "RedXIII": "away",
+    "Yuffie": "not_joined",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 1070,
+  "party_action": "act2660_SetParty_Ch01_01"
+ },
+ {
+  "boss": "Midgardsormr",
+  "chapter": 2,
+  "rows": [
+   "Chapt_0002_180"
+  ],
+  "area": "1220-SWAMP",
+  "checkpoint": "63bb0dc943f5",
+  "notes": "proven: graft v3, fight, return (2026-11-23)",
+  "fighters": [
+   {
+    "ai": "EB2010_00_MidgarZolom_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 80,
+      "hp_percent_hard": 80,
+      "hp_percent_easy": 80,
+      "start": "hp",
+      "cutscene": "EV_GRASE_8020",
+      "reaction": "EB2010_DmgPhaseChange",
+      "tag": "Phase1to2"
+     },
+     {
+      "to_phase": 3,
+      "hp_percent": 40,
+      "hp_percent_hard": 40,
+      "hp_percent_easy": 40,
+      "start": "hp",
+      "cutscene": "EV_GRASE_8030",
+      "reaction": "EB2010_DmgPhaseChange",
+      "tag": "Phase2to3"
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_end2_subtest",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "Tifa": "active",
+    "Aerith": "reserve",
+    "RedXIII": "reserve",
+    "Yuffie": "not_joined",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 2180,
+  "party_action": "act1220_SetParty_Init"
+ },
+ {
+  "boss": "Rude and Elena (Mythril Mine)",
+  "chapter": 3,
+  "rows": [
+   "Chapt_0003_040"
+  ],
+  "area": "1230-MYTHM",
+  "checkpoint": "1b2faafd7532",
+  "notes": "proven: graft v3, fight, return (2026-11-23); the story ends it at 1 HP (staggered)",
+  "fighters": [
+   {
+    "ai": "EB0005_03_Rude_MythrilMine_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 70,
+      "hp_percent_hard": 70,
+      "hp_percent_easy": 70,
+      "start": "hp",
+      "cutscene": null,
+      "reaction": null,
+      "tag": "canPhaseChange"
+     }
+    ]
+   },
+   {
+    "ai": "EB2020_00_Elena_MythrilMine_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 70,
+      "hp_percent_hard": 70,
+      "hp_percent_easy": 70,
+      "start": "hp",
+      "cutscene": "EV_GRASE_8120",
+      "reaction": "EB2020_00_BackRolling01_PhaseChange",
+      "tag": "canPhaseChange"
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch03_010",
+   "members": {
+    "Cloud": "active",
+    "Tifa": "active",
+    "Aerith": "active",
+    "Barret": "away",
+    "RedXIII": "away",
+    "Yuffie": "not_joined",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 3040,
+  "party_action": "act1230_PartySet_020"
+ },
+ {
+  "boss": "Mythril Golem",
+  "chapter": 3,
+  "rows": [
+   "Chapt_0003_080"
+  ],
+  "area": "1230-MYTHM",
+  "checkpoint": "bac5fe36bf6d",
+  "notes": "checkpoint made 2026-11-26: step jump from 3040 + test teleport to the start point, game save",
+  "fighters": [
+   {
+    "ai": "EB2030_00_MythrilGolem_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 70,
+      "hp_percent_hard": 85,
+      "hp_percent_easy": 70,
+      "start": "hp",
+      "cutscene": "EV_GRASE_8220",
+      "reaction": null,
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch03_020",
+   "members": {
+    "Barret": "active",
+    "RedXIII": "active",
+    "Cloud": "away",
+    "Tifa": "away",
+    "Aerith": "away",
+    "Yuffie": "not_joined",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 3080,
+  "party_action": "act1230_PartySet_030"
+ },
+ {
+  "boss": "Terror of the Deep (Bottomswell)",
+  "chapter": 4,
+  "rows": [
+   "Chapt_0004_080"
+  ],
+  "area": "1310-JNONV",
+  "checkpoint": "097e752bb932",
+  "notes": "row number 080, step 4025; checkpoint made 2026-11-26 by Chapter Select Plus on the fixed row (core 736f12b): Yuffie at the boat, the cutscene plays",
+  "fighters": [
+   {
+    "ai": "EB2040_00_BottomSwell_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 60,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 60,
+      "start": "hp",
+      "cutscene": "EV_JUNOE_8020",
+      "reaction": "EB2040_DmgPhaseChange",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch04_010",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "RedXIII": "active",
+    "Tifa": "reserve",
+    "Aerith": "reserve",
+    "Yuffie": "not_joined",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 4025,
+  "party_action": "act1310_PartySet_010"
+ },
+ {
+  "boss": "Roche (Junon)",
+  "chapter": 4,
+  "rows": [
+   "Chapt_0004_660"
+  ],
+  "area": "1300-JUNOA",
+  "checkpoint": "5b6f0b4b2b8d",
+  "notes": "the Junon facility boss is Roche (deep review 2026-11-27: no Roche battle outside 1350-JNONT and 2600-NIBLA, so the old 'Roche (Junon outskirts)' entry was this fight; merged, owner 2026-11-27); prompt start at the boss-room lever, Cloud alone; no phase table found; checkpoint: CSP's vetted save at 4660 (2026-11-27)",
+  "fighters": [
+   {
+    "ai": "EN0007_01_Soldier3rd_Locche_AIBP",
+    "phases": []
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch04_510",
+   "members": {
+    "Cloud": "active",
+    "Barret": "away",
+    "Tifa": "away",
+    "Aerith": "away",
+    "RedXIII": "away",
+    "Yuffie": "not_joined",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 4660,
+  "party_action": "act1350_SetParty_CloudSolo",
+  "arrive": {
+   "x": -122612,
+   "y": 32296,
+   "z": 6320,
+   "yaw": 270
+  }
+ },
+ {
+  "boss": "Jenova Emergent",
+  "chapter": 5,
+  "rows": [
+   "Chapt_0005_080"
+  ],
+  "area": "1360-FERRY",
+  "checkpoint": "d170a21162e7",
+  "notes": "cargo ship; EB2051 JenovaBirthP2 is the second form; checkpoint: CSP's vetted save at 5080 (2026-11-27); the fight starts after a ~70 m walk through two boxes (EV_JUNOE_8210), which sets Cloud, Barret, Tifa (party_Ch05_040). Before it stands a Daemonic Entity lead-in fight in the hold's container aisle (after box ShipHold_03, then the aisle at _04). Owner 2026-11-28: \"Start Jenova after the warm up fight\": the checkpoint is to be remade just past the lead-in, right before Jenova's box (one making-run; test tools such as the Entities' HP set low are for making the checkpoint only), so the rematch starts there and skips the lead-in; turn 25: made library d57d37e8f661 past the warm-up (Entities' HP set to 1 % in the making-run; objective 'To Catch a Fiend', 5080); the boss's trigger from there not found yet (boxes _05, _06 and the objective point start nothing): the memory kept db81130e8497 until it is; 2026-11-30: CSP's d170a21162e7 (5080 as the jump leaves it, reload check passed; Yuffie, Aerith and Red XIII where the story has them; db81130e8497 had lost them) is the checkpoint, to try: walk the control room, ControlRoomCorridor_01, then EngineRoom_01",
+  "fighters": [
+   {
+    "ai": "EB2050_00_JenovaBirth_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 80,
+      "hp_percent_hard": 80,
+      "hp_percent_easy": 80,
+      "start": "hp",
+      "cutscene": "EV_JUNOE_8220",
+      "reaction": "EB2050_00_PhaseChange01",
+      "tag": null
+     },
+     {
+      "to_phase": 3,
+      "hp_percent": 30,
+      "hp_percent_hard": 30,
+      "hp_percent_easy": 30,
+      "start": "hp",
+      "cutscene": "EV_JUNOE_8230",
+      "reaction": "EB2051_00_PhaseChange02",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch05_030",
+   "members": {
+    "Cloud": "active",
+    "Barret": "away",
+    "RedXIII": "away_4",
+    "Tifa": "active",
+    "Aerith": "away_4",
+    "Yuffie": "not_joined",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 5080,
+  "party_action": "act1360_PartySet_030",
+  "fight_party": {
+   "party_entry": "party_Ch05_040",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "RedXIII": "away",
+    "Tifa": "active",
+    "Aerith": "away",
+    "Yuffie": "not_joined",
+    "CaitSith": "not_joined"
+   }
+  },
+  "arrive": {
+   "x": 22045,
+   "y": 2570,
+   "z": -2320,
+   "yaw": 0
+  }
+ },
+ {
+  "boss": "Grasptropod",
+  "chapter": 6,
+  "rows": [
+   "Chapt_0006_0600"
+  ],
+  "area": "2110-COSTT",
+  "checkpoint": "d38a22281724",
+  "notes": "Hojo's beach show at Costa del Sol; step row is a developer row (6600); turn 8: the in-place jump to 6600 works but walking up to Hojo starts a scene that freezes (no pawn); owner 2026-11-29: \"try from an earlier step, its basically all cutscenes anyway\": checkpoint d38a22281724 (CSP's verified 6411 round 3, core b3d5210 with post_flags, 2026-11-27 09:05; Aerith's part, TifaRoom) plus the story step Chapt_0006_0500 (before the fashion show), so the game's own chain runs AerithPart, ev_costa_0510, HojoArtifice, ev_costa_0600 into the fight (to try, turn 28)",
+  "fighters": [
+   {
+    "ai": "EB2060_00_CatchMech_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 50,
+      "hp_percent_hard": 70,
+      "hp_percent_easy": 50,
+      "start": "manual",
+      "cutscene": "EV_CORLE_8020",
+      "reaction": null,
+      "tag": null
+     },
+     {
+      "to_phase": 3,
+      "hp_percent": 30,
+      "hp_percent_hard": 50,
+      "hp_percent_easy": 30,
+      "start": "manual",
+      "cutscene": "EV_CORLE_8030",
+      "reaction": null,
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch06_010",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "Tifa": "active",
+    "Aerith": "reserve",
+    "RedXIII": "reserve",
+    "Yuffie": "away",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 6600,
+  "party_action": "act2100_partyset_location_start",
+  "arrive": {
+   "x": 219861,
+   "y": -111060,
+   "z": 1091,
+   "yaw": 270
+  },
+  "step_after": "Chapt_0006_0500"
+ },
+ {
+  "boss": "Custom Valkyrie",
+  "chapter": 7,
+  "rows": [
+   "Chapt_0007_090"
+  ],
+  "area": "2250-CORLM",
+  "checkpoint": "b6ff6c91d7d2",
+  "notes": "checkpoint made 2026-11-26: core jump from 7000 (Aerith and Red XIII moved to Cloud in memory), harness save",
+  "fighters": [
+   {
+    "ai": "EB2070_00_HeliGunnerCustom_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 60,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 60,
+      "start": "hp",
+      "cutscene": "EV_CORLE_8520",
+      "reaction": "EB2070_00_DmgPhaseChange",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch07_010",
+   "members": {
+    "Cloud": "active",
+    "Aerith": "active",
+    "RedXIII": "active",
+    "Yuffie": "away",
+    "Barret": "away",
+    "Tifa": "away",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 7090,
+  "party_action": "act2250_SetParty_InitCloud"
+ },
+ {
+  "boss": "Gigatrice",
+  "chapter": 7,
+  "rows": [
+   "Chapt_0007_350"
+  ],
+  "area": "2250-CORLM",
+  "checkpoint": "c40c447470cf",
+  "notes": "checkpoint made 2026-11-26: core jump from 7000 (unvetted gather: Tifa and Barret moved to Yuffie in memory), harness save",
+  "fighters": [
+   {
+    "ai": "EB2080_00_Gigatolis_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 70,
+      "hp_percent_hard": 70,
+      "hp_percent_easy": 70,
+      "start": "hp",
+      "cutscene": "EV_CORLE_8620",
+      "reaction": null,
+      "tag": "ReinforceLoadCheck"
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch07_020",
+   "members": {
+    "Yuffie": "active",
+    "Barret": "active",
+    "Tifa": "active",
+    "Cloud": "away",
+    "Aerith": "away",
+    "RedXIII": "away",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 7350,
+  "party_action": "act2250_SetParty_InitYuffie"
+ },
+ {
+  "boss": "Dyne",
+  "chapter": 8,
+  "rows": [
+   "Chapt_0008_600"
+  ],
+  "area": "2360-UNDRS",
+  "checkpoint": "409e64e2ca73",
+  "notes": "Cloud and Barret; checkpoint (to try, turn 28): CSP's slot-10 save after its core jump to 8600 (just before Dyne's hut, 2026-11-28 15:00, Evidence-20261128f, pawn 1803, 39467, 3500)",
+  "fighters": [
+   {
+    "ai": "EB2090_00_Dyne_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 80,
+      "hp_percent_hard": 80,
+      "hp_percent_easy": 80,
+      "start": "manual",
+      "cutscene": "EV_GOLDE_8020",
+      "reaction": "EB2090_00_DmgPhaseChange",
+      "tag": null
+     },
+     {
+      "to_phase": 3,
+      "hp_percent": 40,
+      "hp_percent_hard": 40,
+      "hp_percent_easy": 40,
+      "start": "manual",
+      "cutscene": "EV_GOLDE_8030",
+      "reaction": "EB2090_00_DmgPhaseChange",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch08_140",
+   "members": {
+    "Cloud": "active",
+    "Barret": "reserve",
+    "Tifa": "active",
+    "Aerith": "active",
+    "RedXIII": "reserve",
+    "Yuffie": "reserve",
+    "CaitSith": "away"
+   }
+  },
+  "step": 8600,
+  "party_action": "act2360_PartySet_140",
+  "fight_party": {
+   "party_entry": "party_Ch08_150",
+   "members": {
+    "Cloud": "away",
+    "Barret": "active",
+    "Tifa": "away",
+    "Aerith": "away",
+    "RedXIII": "away",
+    "Yuffie": "away",
+    "CaitSith": "away"
+   }
+  }
+ },
+ {
+  "boss": "Anuran Suppressor (Palmer)",
+  "chapter": 8,
+  "rows": [
+   "Chapt_0008_610"
+  ],
+  "area": "2360-UNDRS",
+  "checkpoint": "ebfdd6e35693",
+  "notes": "",
+  "fighters": [
+   {
+    "ai": "EB2100_00_PalmerMech_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 60,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 60,
+      "start": "hp",
+      "cutscene": "EV_GOLDE_8120",
+      "reaction": "EB2100_00_DmgPhaseChange",
+      "tag": "PhaseChange"
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch08_160",
+   "members": {
+    "Cloud": "active",
+    "Barret": "away",
+    "Tifa": "active",
+    "Aerith": "active",
+    "RedXIII": "reserve",
+    "Yuffie": "reserve",
+    "CaitSith": "away"
+   }
+  },
+  "step": 8610,
+  "party_action": "act2360_PartySet_160",
+  "arrive": {
+   "x": 1649,
+   "y": 39169,
+   "z": 3600,
+   "yaw": 329
+  }
+ },
+ {
+  "boss": "Specimen H1024",
+  "chapter": 9,
+  "rows": [
+   "Chapt_0009_420"
+  ],
+  "area": "2420-GONGM",
+  "checkpoint": "47059403f500",
+  "notes": "Cloud's part of the old reactor; checkpoint: CSP chapter-reset save at 9_420 (vet3, 2026-11-28); turn 25: won on Easy (an Amalgam fight first, then obl2420_Box_BOWBoss starts the boss)",
+  "fighters": [
+   {
+    "ai": "EB2110_00_BiologicalBoss_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 55,
+      "hp_percent_hard": 55,
+      "hp_percent_easy": 55,
+      "start": "hp",
+      "cutscene": "EV_GONGE_8020",
+      "reaction": "EB2110_00_DmgPhaseChange01",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch09_040",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "Tifa": "away",
+    "Aerith": "away",
+    "RedXIII": "reserve",
+    "Yuffie": "away",
+    "CaitSith": "active"
+   }
+  },
+  "step": 9420,
+  "party_action": "act2400_PartySet_Ch09_040"
+ },
+ {
+  "boss": "Crimson Mare Mk. II (Scarlet)",
+  "chapter": 9,
+  "rows": [
+   "Chapt_0009_630"
+  ],
+  "area": "2420-GONGM",
+  "checkpoint": "bedafb6a24ef",
+  "notes": "Tifa's part; the step row is a developer row; checkpoint (to try, turn 28): CSP's slot-10 save after its core jump to 9_620 (9620, after coming out above ground, 2026-11-29 21:33), plus the story step Chapt_0009_630 (before the mako pool)",
+  "fighters": [
+   {
+    "ai": "EB2120_00_ScrMagArmorCustom_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 40,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 40,
+      "start": "manual",
+      "cutscene": "EV_GONGE_8120",
+      "reaction": null,
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch09_050",
+   "members": {
+    "Tifa": "active",
+    "Barret": "away",
+    "Cloud": "away",
+    "Aerith": "active",
+    "RedXIII": "away",
+    "Yuffie": "active",
+    "CaitSith": "away"
+   }
+  },
+  "step": 9630,
+  "party_action": "act2400_PartySet_Ch09_050",
+  "arrive": {
+   "x": 145170,
+   "y": 321406,
+   "z": 5880,
+   "yaw": 108
+  },
+  "step_after": "Chapt_0009_630"
+ },
+ {
+  "boss": "Gi Nattak",
+  "chapter": 10,
+  "rows": [
+   "Chapt_0010_280"
+  ],
+  "area": "2550-GIZOK",
+  "checkpoint": "4eb025c9b1b5",
+  "notes": "phase 3 tag 'Doom'; checkpoint: CSP chapter-reset save at 10_270 (vet3, 2026-11-28); turn 25: 10_270 puts Red XIII at the gate puzzles (The Third Gate, Find a way across, The Broken Hook), not at the boss: needs a checkpoint at 10_280",
+  "fighters": [
+   {
+    "ai": "EB2140_00_GiNattak_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 75,
+      "hp_percent_hard": 75,
+      "hp_percent_easy": 75,
+      "start": "hp",
+      "cutscene": "EV_COSME_8020",
+      "reaction": "EB2140_00_DmgPhaseChange",
+      "tag": null
+     },
+     {
+      "to_phase": 3,
+      "hp_percent": 30,
+      "hp_percent_hard": 30,
+      "hp_percent_easy": 30,
+      "start": "hp",
+      "cutscene": null,
+      "reaction": "EB2140_00_Doom",
+      "tag": "Doom"
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch10_200",
+   "members": {
+    "RedXIII": "active",
+    "Cloud": "away",
+    "Barret": "active",
+    "Tifa": "away",
+    "Aerith": "away",
+    "Yuffie": "away",
+    "CaitSith": "away"
+   }
+  },
+  "step": 10280,
+  "party_action": "act2500_SetParty_Ch10_200",
+  "arrive": {
+   "x": -154769,
+   "y": 54230,
+   "z": -47500,
+   "yaw": 214
+  },
+  "step_after": "Chapt_0010_280"
+ },
+ {
+  "boss": "Forgotten Specimen (Lost Number)",
+  "chapter": 11,
+  "rows": [
+   "Chapt_0011_545_Debug"
+  ],
+  "area": "2650-NIBLS",
+  "checkpoint": "c582a01536bf",
+  "notes": "the only row before it is a developer row; turn 24 (2026-11-28): a cross-chapter core jump from the Ch12 save (library 7d4c54920058) places Cait Sith, Aerith and Barret at the B2 vault door, but the battle box obl2650_Box_LostnumberBattle then hangs on a scripted camera with no pawn: needs a checkpoint made after a chapter reset (CSP's location jump); checkpoint c582a01536bf (turn 25): the core's same-chapter jump from CSP's 11_550 save 0c5f02847aed (core said not_ready at stage=ready, set-up right: Cait Sith leading, Aerith and Barret at the vault door); stepping into obl2650_Box_LostnumberBattle starts the fight",
+  "fighters": [
+   {
+    "ai": "EB2150_00_LostNumber_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 45,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 45,
+      "start": "hp",
+      "cutscene": "EV_NIBLE_8220",
+      "reaction": "EB2150_00_PhaseChangeReaction",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch11_030",
+   "members": {
+    "CaitSith": "active",
+    "Barret": "active",
+    "Aerith": "active",
+    "RedXIII": "away",
+    "Cloud": "away",
+    "Tifa": "away",
+    "Yuffie": "away"
+   }
+  },
+  "step": 11545,
+  "party_action": "act2650_SetParty_Ch11_030",
+  "arrive": {
+   "x": -29558,
+   "y": -233407,
+   "z": 165
+  }
+ },
+ {
+  "boss": "Galian Beast (Vincent)",
+  "chapter": 11,
+  "rows": [
+   "Chapt_0011_560"
+  ],
+  "area": "2650-NIBLS",
+  "checkpoint": "0c5f02847aed",
+  "notes": "checkpoint row: Chapt_0011_550 (Cloud rejoined), as 11_560 arrives in the fight itself (CSP); the turn-24 cross-chapter save (library eb066ccb5856) is untried and made the same unusable way as Lost Number's; checkpoint: CSP chapter-reset save at 11_550 (vet3, 2026-11-28); turn 25: from 0c5f02847aed Cloud is at the terminal search (Step160), several scenes before Vincent: needs a later checkpoint",
+  "fighters": [
+   {
+    "ai": "EB2160_00_VincentValentine_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 60,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 60,
+      "start": "hp",
+      "cutscene": "EV_NIBLE_8320",
+      "reaction": "EB2160_00_DmgPhaseChange",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch11_040",
+   "members": {
+    "Cloud": "active",
+    "CaitSith": "active",
+    "Barret": "active",
+    "Aerith": "reserve",
+    "RedXIII": "reserve",
+    "Yuffie": "reserve",
+    "Tifa": "reserve"
+   }
+  },
+  "step": 11560,
+  "party_action": "act2650_SetParty_Ch11_040",
+  "step_after": "Chapt_0011_560"
+ },
+ {
+  "boss": "Roche (Nibelheim)",
+  "chapter": 11,
+  "rows": [
+   "Chapt_0011_800"
+  ],
+  "area": "2600-NIBLA",
+  "checkpoint": "cda4f87d1eae",
+  "notes": "turn 24 (2026-11-28): a cross-chapter core jump from the Ch12 save (library e1f797aaa4d4) puts Cloud alone at the manor gate, but walking toward the village starts a scene that hangs ('Skipping', no pawn, 3+ min): needs a checkpoint made after a chapter reset; checkpoint: CSP chapter-reset save at 11_800 (vet3, 2026-11-28); turn 25: won on Easy (walking from the gate toward the village starts it)",
+  "fighters": [
+   {
+    "ai": "EN0007_02_Soldier3rd_LoccheSEnd2_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 35,
+      "hp_percent_hard": 35,
+      "hp_percent_easy": 35,
+      "start": "hp",
+      "cutscene": "EV_NIBLE_8420",
+      "reaction": null,
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch11_040",
+   "members": {
+    "Cloud": "active",
+    "CaitSith": "active",
+    "Barret": "active",
+    "Aerith": "reserve",
+    "RedXIII": "reserve",
+    "Yuffie": "reserve",
+    "Tifa": "reserve"
+   }
+  },
+  "step": 11800,
+  "party_action": "act2600_SetParty_Ch11_040",
+  "fight_party": {
+   "party_entry": "party_Ch11_060",
+   "members": {
+    "Cloud": "active",
+    "Barret": "away",
+    "Tifa": "away",
+    "Aerith": "away",
+    "RedXIII": "away",
+    "Yuffie": "away",
+    "CaitSith": "away"
+   }
+  },
+  "arrive": {
+   "x": -24362,
+   "y": -220934,
+   "z": 5600,
+   "yaw": 77
+  }
+ },
+ {
+  "boss": "Abzu (colosseum)",
+  "chapter": 12,
+  "rows": [
+   "Chapt_0012_138debug1"
+  ],
+  "area": "2350-GOLDS",
+  "checkpoint": "5f344d74840c",
+  "notes": "colosseum rows are developer rows ('boss team only'); checkpoint made 2026-11-26 from real play: the Tifa 12130 save at the colosseum entrance (raw ChangeChapter to Chapt_0012_130 from ebaf38a7469d); the counter's Yes starts the gauntlet, Aps is its 4th match (lead-ins shortened)",
+  "fighters": [
+   {
+    "ai": "EB0007_10_Aps_ColosseumEnd2_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 50,
+      "hp_percent_hard": 70,
+      "hp_percent_easy": 50,
+      "start": "hp",
+      "cutscene": "EV_GOLDE_8610",
+      "reaction": null,
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch12_043",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "Tifa": "active",
+    "Aerith": "reserve",
+    "RedXIII": "reserve",
+    "Yuffie": "reserve",
+    "CaitSith": "reserve"
+   }
+  },
+  "step": 12138,
+  "party_action": "act2350_setParty_ch12_043",
+  "arrive": {
+   "x": 30176,
+   "y": -22438,
+   "z": 51282,
+   "yaw": 251
+  }
+ },
+ {
+  "boss": "Rude and Elena (colosseum)",
+  "chapter": 12,
+  "rows": [
+   "Chapt_0012_138debug2"
+  ],
+  "area": "2350-GOLDS",
+  "checkpoint": "25982146ee21",
+  "notes": "Elena's colosseum AI has no phase table; checkpoint made 2026-11-26 from real play: saved in the arena after the Aps win; talk to Dio, Yes",
+  "fighters": [
+   {
+    "ai": "EB0005_04_Rude_Colosseum_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 60,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 60,
+      "start": "hp",
+      "cutscene": "EV_GOLDE_8710",
+      "reaction": "EB0005_04_StepB01_PhaseChange",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch12_043",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "Tifa": "active",
+    "Aerith": "reserve",
+    "RedXIII": "reserve",
+    "Yuffie": "reserve",
+    "CaitSith": "reserve"
+   }
+  },
+  "step": 12138,
+  "party_action": "act2350_setParty_ch12_043",
+  "arrive": {
+   "x": 22605,
+   "y": -18521,
+   "z": 50780,
+   "yaw": 144
+  }
+ },
+ {
+  "boss": "Rufus and Darkstar (colosseum)",
+  "chapter": 12,
+  "rows": [
+   "Chapt_0012_138debug3"
+  ],
+  "area": "2350-GOLDS",
+  "checkpoint": "25982146ee21",
+  "notes": "checkpoint (to try, turn 28): the Turks checkpoint; Rufus follows the Turks' end by himself (EV_GOLDE_8800, Cloud alone); the Turks are shortened in steps (59 %, then 1 %) so Rude's 60 % change plays",
+  "fighters": [
+   {
+    "ai": "EB0016_00_Rufus_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 50,
+      "hp_percent_hard": 50,
+      "hp_percent_easy": 50,
+      "start": "hp",
+      "cutscene": "EV_GOLDE_8810",
+      "reaction": null,
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch12_043",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "Tifa": "active",
+    "Aerith": "reserve",
+    "RedXIII": "reserve",
+    "Yuffie": "reserve",
+    "CaitSith": "reserve"
+   }
+  },
+  "step": 12138,
+  "party_action": "act2350_setParty_ch12_043",
+  "arrive": {
+   "x": 22605,
+   "y": -18521,
+   "z": 50780,
+   "yaw": 144
+  }
+ },
+ {
+  "boss": "Red Dragon",
+  "chapter": 13,
+  "rows": [
+   "Chapt_0013_180"
+  ],
+  "area": "3110-TEMPL",
+  "checkpoint": "ab95f1c98354",
+  "notes": "checkpoint: CSP chapter-reset save at 13_180 (vet3, 2026-11-28)",
+  "fighters": [
+   {
+    "ai": "EB2170_00_RedDragon_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 60,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 60,
+      "start": "hp",
+      "cutscene": "EV_FOREE_8020",
+      "reaction": "EB2170_DmgPillarDown",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch13_010",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "Tifa": "active",
+    "Aerith": "reserve",
+    "RedXIII": "reserve",
+    "Yuffie": "reserve",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 13180,
+  "party_action": "act3110_PartySet_010",
+  "arrive": {
+   "x": -33291,
+   "y": -70683,
+   "z": -2225,
+   "yaw": 270
+  }
+ },
+ {
+  "boss": "Reno and Rude (Temple)",
+  "chapter": 13,
+  "rows": [
+   "Chapt_0013_265"
+  ],
+  "area": "3110-TEMPL",
+  "checkpoint": "cfbda2c0e672",
+  "notes": "EM mines EB0004: decoded 21 %, doubtful; checkpoint: CSP chapter-reset save at 13_265 (vet3, 2026-11-28); turn 25: won on Easy (the fight starts at the 13_268 start point, about 23 m on)",
+  "fighters": [
+   {
+    "ai": "EB0003_00_Reno_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 60,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 60,
+      "start": "hp",
+      "cutscene": null,
+      "reaction": "EB0003_00_PhaseChange",
+      "tag": null
+     }
+    ]
+   },
+   {
+    "ai": "EB0005_05_Rude_Temple_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 60,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 60,
+      "start": "hp",
+      "cutscene": "EV_FOREE_8120",
+      "reaction": "EB0005_05_PhaseChange",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch13_230",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "Tifa": "active",
+    "Aerith": "away",
+    "RedXIII": "away",
+    "Yuffie": "away",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 13265,
+  "party_action": "act3110_PartySet_230",
+  "arrive": {
+   "x": -30280,
+   "y": -135861,
+   "z": -7211,
+   "yaw": 90
+  }
+ },
+ {
+  "boss": "Tseng and Elena (Temple)",
+  "chapter": 13,
+  "rows": [
+   "Chapt_0013_285"
+  ],
+  "area": "3110-TEMPL",
+  "checkpoint": "c4d45464cebc",
+  "notes": "; checkpoint: CSP chapter-reset save at 13_282 (vet3, 2026-11-28); turn 25: 13_282 stands at Aerith's lifestream puzzle (Harness the lifestream), so the checkpoint moves to CSP's 13_285 save c4d45464cebc (untried)",
+  "fighters": [
+   {
+    "ai": "EB2020_03_Elena_Temple_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 70,
+      "hp_percent_hard": 70,
+      "hp_percent_easy": 70,
+      "start": "hp",
+      "cutscene": null,
+      "reaction": "EB2020_03_PhaseChange",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch13_240",
+   "members": {
+    "Aerith": "active",
+    "RedXIII": "active",
+    "Yuffie": "active",
+    "Cloud": "away",
+    "Barret": "away",
+    "Tifa": "away",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 13285,
+  "party_action": "act3110_PartySet_240",
+  "arrive": {
+   "x": -30290,
+   "y": -132702,
+   "z": -38835,
+   "yaw": 270
+  }
+ },
+ {
+  "boss": "Demon Gate",
+  "chapter": 13,
+  "rows": [
+   "Chapt_0013_440"
+  ],
+  "area": "3110-TEMPL",
+  "checkpoint": "b1ce35794039",
+  "notes": "spec has P1/P2 rows (Phase2); the AI's decoded table (0 %) looks spurious: measure live; checkpoint: CSP chapter-reset save at 13_440 (vet3, 2026-11-28); turn 25: won on Easy from b1ce35794039 (the walk to the objective starts it)",
+  "fighters": [
+   {
+    "ai": "EB2180_00_DemonsGate_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 0,
+      "hp_percent_hard": 0,
+      "hp_percent_easy": 0,
+      "start": "hp",
+      "cutscene": null,
+      "reaction": "/Game/BluePrint/AI/Enemy/EB2180_00_DemonsGate_Standard/Definition/Ability/DoNoghing/EB2180_00_DoNothing_65535",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": {
+   "party_entry": "party_Ch13_390",
+   "members": {
+    "Cloud": "active",
+    "Barret": "active",
+    "Tifa": "active",
+    "Aerith": "reserve",
+    "RedXIII": "reserve",
+    "Yuffie": "reserve",
+    "CaitSith": "not_joined"
+   }
+  },
+  "step": 13440,
+  "party_action": "act3110_PartySet_390",
+  "arrive": {
+   "x": -61026,
+   "y": -212138,
+   "z": -18650
+  }
+ },
+ {
+  "boss": "Jenova Lifeclinger",
+  "chapter": 14,
+  "rows": [
+   "Chapt_0014_060"
+  ],
+  "area": "3120-CAPTL",
+  "checkpoint": "32231293cd18",
+  "notes": "final battle part 1; spec rows P1, P3, P4, P5; developer rows only; checkpoint (to try, turn 28): CSP's slot-10 save after its core jump to 14_040 (14400, the reunioned world, 2026-11-30 00:36); CSP's 14_050 jump was held (party far)",
+  "fighters": [
+   {
+    "ai": "EB2200_00_JenovaLife_Standard_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 85,
+      "hp_percent_hard": 85,
+      "hp_percent_easy": 85,
+      "start": "manual",
+      "cutscene": null,
+      "reaction": null,
+      "tag": null
+     },
+     {
+      "to_phase": 3,
+      "hp_percent": 75,
+      "hp_percent_hard": 75,
+      "hp_percent_easy": 75,
+      "start": "manual",
+      "cutscene": "EV_FOREE_8520",
+      "reaction": null,
+      "tag": null
+     },
+     {
+      "to_phase": 4,
+      "hp_percent": 36,
+      "hp_percent_hard": 36,
+      "hp_percent_easy": 36,
+      "start": "hp",
+      "cutscene": "EV_FOREE_8530",
+      "reaction": "EB2200_01_DmgPhaseChange01",
+      "tag": null
+     },
+     {
+      "to_phase": 5,
+      "hp_percent": 30,
+      "hp_percent_hard": 30,
+      "hp_percent_easy": 30,
+      "start": "manual",
+      "cutscene": "EV_FOREE_8540",
+      "reaction": null,
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": null,
+  "step": 14600,
+  "party_action": null,
+  "arrive": {
+   "x": 45754,
+   "y": -243196,
+   "z": -29150,
+   "yaw": 0,
+   "via": {
+    "x": 36359,
+    "y": -235927,
+    "z": -29600
+   }
+  },
+  "step_after": "Chapt_0014_050"
+ },
+ {
+  "boss": "Sephiroth Reborn",
+  "chapter": 14,
+  "rows": [
+   "Chapt_0014_065_Debug"
+  ],
+  "area": "3120-CAPTL",
+  "checkpoint": "32231293cd18",
+  "notes": "final battle; developer rows only; checkpoint as Lifeclinger (to try, turn 28)",
+  "fighters": [
+   {
+    "ai": "EB2210_00_BizarroSephiroth_Standard_P2FA_AIBP",
+    "phases": [
+     {
+      "to_phase": 2,
+      "hp_percent": 85,
+      "hp_percent_hard": 85,
+      "hp_percent_easy": 85,
+      "start": "hp",
+      "cutscene": "EV_FOREE_8650",
+      "reaction": "EB2210_00_DmgBindCounter",
+      "tag": null
+     },
+     {
+      "to_phase": 3,
+      "hp_percent": 60,
+      "hp_percent_hard": 60,
+      "hp_percent_easy": 60,
+      "start": "manual",
+      "cutscene": "EV_FOREE_8670",
+      "reaction": "EB2210_00_DmgBindCounter",
+      "tag": null
+     },
+     {
+      "to_phase": 4,
+      "hp_percent": 40,
+      "hp_percent_hard": 40,
+      "hp_percent_easy": 40,
+      "start": "hp",
+      "cutscene": "EV_FOREE_8690",
+      "reaction": "EB2210_00_DmgBindCounterBreak",
+      "tag": null
+     },
+     {
+      "to_phase": 5,
+      "hp_percent": 1,
+      "hp_percent_hard": 1,
+      "hp_percent_easy": 1,
+      "start": "hp",
+      "cutscene": "EV_FOREE_8710",
+      "reaction": "EB2210_00_DmgBindCounter",
+      "tag": null
+     }
+    ]
+   }
+  ],
+  "party": null,
+  "step": 14620,
+  "party_action": null,
+  "step_after": "Chapt_0014_065_Debug"
+ }
+]

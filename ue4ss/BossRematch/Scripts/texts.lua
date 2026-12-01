@@ -1,0 +1,47 @@
+-- Boss Rematch: player-facing text, in one place for the Relive Memories menu.
+return {
+    MENU_TITLE = "Relive Memories",
+    -- Owner, 2026-11-23: a rematch is pure practice. Shown in the menu and before every rematch starts.
+    PRACTICE_NOTE = "Practice only: nothing you earn is kept.",
+    PRACTICE_DETAIL = "EXP, AP, gil, items and everything else earned in a rematch are left behind. "
+        .. "Your saves return exactly as they were, even if the game closes mid-rematch.",
+    MEMORY_ROW = "Chapter %d: %s",
+    -- The short menu (owner, 2026-11-28): chapters, then a chapter's bosses, then the start screen with Begin first.
+    CHAPTER_ROW = "Chapter %d (%d bosses)",
+    CHAPTER_TITLE = "Chapter %d",
+    MORE_CHAPTERS = "More chapters",
+    EARLIER_CHAPTERS = "Earlier chapters",
+    START_TITLE = "Chapter %d: %s",
+    START_ROW = "Start: %s",
+    DIFFICULTY_ROW = "Difficulty: %s",
+    PRACTICE_SHORT = "Practice only: nothing earned is kept, and progress since your last save is lost.",
+    NO_MEMORIES = "No memories are ready yet.",
+    CLOSE = "Close",
+    BACK = "Back",
+    WHERE_TO_BEGIN = "Where to begin?",
+    FROM_START = "From the start",
+    PHASE_FROM = "From phase %d (%d%% HP)",
+    DIFFICULTY_TITLE = "Difficulty",
+    YOUR_SETTING = "Your setting: %s",
+    DIFFICULTY_CURRENT = "%s (your setting)",
+    CONFIRM = "%s\n%s, %s",
+    BEGIN = "Begin",
+    RETURN_PENDING = "A rematch's return is still pending. Return to the title screen to finish it first.",
+    CORE_REFUSED = "Relive Memories can't start here: %s",
+    -- Starting: the graft is in the autosave slot, every save file is backed up.
+    READY = "The memory is ready. Operate the machine again to go to it (by way of the title screen).\nProgress since your last save is not kept: save first if you need it.",
+    JUMP_FAILED = "The memory couldn't start: %s\nYour saves are as they were until you cancel or the game returns to the title.",
+    NATIVE_MISSING = "Relive Memories can't start a memory here: %s\nNothing was changed.",
+    READY_OK = "OK",
+    -- After the fight (owner, 2026-11-28).
+    AFTER_FIGHT = "%s: the memory is over.",
+    FIGHT_AGAIN = "Fight again",
+    RETURN_TO_GAME = "Return to your game",
+    STAY = "Stay here for now",
+    LEAVE_FAILED = "The way back couldn't start: %s\nUse the game's menu: System > Title Screen. Your saves come back as they were.",
+    STAY_NOTE = "Return any time from the game's menu: System > Title Screen. Your saves come back as they were.",
+    CANCEL_START = "Cancel",
+    START_FAILED = "The memory couldn't be prepared: %s\nNothing was changed.",
+    START_CANCELLED = "Cancelled. Your saves are as they were.",
+    NO_HARD_YET = "Difficulty: your own setting (%s) for now.",
+}
