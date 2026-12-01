@@ -1,0 +1,17 @@
+# Game data, saves and generated artifacts stay outside source control.
+build/
+artifacts/
+SaveBackups/
+*.sav
+*.sav.gz
+*.pak
+*.ucas
+*.utoc
+*.uasset
+*.uexp
+*.dll
+*.dmp
+__pycache__/
+*.pyc
+ue4ss/BossRematch/checkpoints/
+tools/build-config.local.json
