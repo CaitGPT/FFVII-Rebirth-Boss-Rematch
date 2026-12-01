@@ -2,8 +2,8 @@
 
 Boss Rematch was built by an AI (Claude) for the project's owner, with the game itself as the test bench: a test
 harness drives FINAL FANTASY VII REBIRTH (Epic 1.005) with the same inputs a player has, and every claim below was
-either read from the game's data or code (📖) or tried in the running game (🧪). `DESIGN.md` has the full record, with
-dates and evidence paths. This page is the short story, dead ends included.
+either read from the game's data or code (📖) or tried in the running game (🧪). This page is the short story, dead
+ends included.
 
 ## The rules we were given
 
@@ -59,18 +59,32 @@ showed it, but the settings file was never written. The player's own setting is 
 just under a threshold doesn't change the phase by itself; the next hit does, cutscene included. So a phase start
 sets the HP, and the first hit does the rest.
 
-**Chadley's machine.** 🧪 Chadley's little machine gets a prompt from the game's own vending-machine interaction,
-spawned on it. A press runs one Resident Action row. The row only sets a resident work number, which the mod watches
-and puts back within a quarter second. The menu is the game's own message window, so the keyboard and pad keys are
-the game's.
+**Chadley's machine.** 🧪 The first version spawned one of the game's vending-machine interaction points on the
+machine. It worked, but a spawned point stays registered after it is destroyed, even through loads, and once took a
+later Talk press: Dio's conversation at the Gold Saucer ran our row. So the mod spawns nothing now. It shows the HUD's
+own field-action prompt with a button glyph on the machine, and reads the interact key itself. The menu is the game's
+own message window, so the keyboard and pad keys are the game's.
 
-**Getting there and back.** 📖🧪 There is no reflected call to load a save. But the title menu's Continue handler
-(`OnLoadLatest`) can be called from Lua, and the graft is stamped as the newest save. So the mod sends the player to
-the title, and there it calls Continue. The game itself then asks "Resume playing from where you left off?",
-naming the graft's place, and Yes loads it. The way to the title is the game's own Resident jump, the one the trial
-version used at its end, on the machine's next press. *(The jump is still untested; System > Title Screen works.)*
-Back at the title after the fight, the mod puts every file back and clears the difficulty. Proven on 2026-11-26 with
-Midgardsormr, from Begin to the return, and the player's save came back byte for byte.
+**Getting there and back.** 📖🧪 There is no reflected call to load a save. Reading the game's code offline, we found
+the tick the pause menu's Load uses: it loads slot 000 from the field and restarts the world. A small native helper
+(BossRematchNative) does the same two steps. So Begin writes the graft into the autosave slot and loads it straight
+from the field, with no trip to the title screen. After the fight a window offers **Fight again** (the graft is built
+again and loaded), **Return to your game** (every file is put back and the player's own save loads the same way) or
+**Stay here for now**. System > Title Screen also returns, and so does the next start after a crash.
+
+**Story steps and arrival points.** 📖🧪 Many fights don't start from a checkpoint save on their own: a scene has to
+play, a trigger area has to be walked into, or the story has to be one step further. So each memory can carry a story
+step, the game's own non-debug `ChangeChapter` row, which keeps the player's loadout, and an arrival point taken from
+the game's tables and confirmed in the game: Red Dragon starts at the dragon room's door, Rufus beside Dio, Jenova
+Lifeclinger at the altar after passing the box that wakes the finale's story manager.
+
+**Shortened lead-ins.** 🧪 Abzu ends the colosseum gauntlet and Rufus follows the Turks. In those memories every fight
+before the chosen boss starts with its enemies at very low HP. The game's own prompts and scenes still play. For the
+Turks the HP is lowered in two steps, so the scene at Rude's 60 % still plays and the game counts the fight as won.
+
+**Testing.** 🧪 All 27 memories were won in the game through the machine, each with every save file put back
+afterwards. Forced closes and crashes in the middle of a rematch were put back at the next start. The two finale
+memories play on through the rest of the finale, the ending and the credits, as the story does.
 
 ## Bugs the game found for us
 
@@ -80,3 +94,10 @@ Midgardsormr, from Begin to the return, and the player's save came back byte for
 - **Quick pad taps were missed.** 🧪 The menu read the pad every 250 ms, and a tap lasts about 100 ms. Now the pad
   is read every 30 ms while the menu is open.
 - **A save library entry was labelled with the wrong step.** 🧪 One "7410" save loaded at step 2000.
+- **One press did two things.** 🧪 Our zone reached into the area where the game offers Chadley's Talk, and both use
+  the same button: one press opened our menu, then Chadley's conversation once it closed. Across 8 machines the game
+  offered Talk up to 2.25 m from Chadley and never from 2.36 m, so the Operate zone now starts 2.45 m from him (and ends
+  3 m from the machine).
+- **The glyph floated beside the machine.** 🧪 It was drawn over the stand spot, 1 m out. Now it sits on the machine.
+- **One stand spot couldn't be reached.** 🧪 At Cosmo Canyon the ground in front of the machine stopped 1.6 m short of
+  it. Measuring the zone from the machine fixed that too; we checked six locations.
