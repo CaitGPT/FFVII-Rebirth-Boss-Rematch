@@ -12,6 +12,10 @@
     "menus, commands and equipment changes the player has unlocked"
    ],
    [
+    "^stf_LimitAbility(Useable|HasLearned)_",
+    "level 3 limit breaks learned in the Folio (PCReinforced *_6-3 sets them; BattlePlayerParameter gates each character's third limit on them). Player report 2026-12-03: a rematch capped the limit level at 2"
+   ],
+   [
     "^stfComn_Disped_",
     "tutorials already shown: keeps the rematch free of tutorial pop-ups"
    ],

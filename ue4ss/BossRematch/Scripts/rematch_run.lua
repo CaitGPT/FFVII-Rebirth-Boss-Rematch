@@ -15,7 +15,8 @@
 -- The difficulty is cleared by the return (and dropped by a restart).
 --
 -- deps.game: pawn() -> bool, in_battle() -> bool, boss(spec) -> enemy or nil, hp_percent(e), set_hp_percent(e, pct),
--- set_difficulty(name) -> ok, why, cover(on) -> ok, why, teleport(at) -> ok, why. deps.log(...). Pure logic;
+-- set_difficulty(name) -> ok, why, cover(on) -> ok, why, teleport(at) -> ok, why, face(at) -> ok, why and
+-- release_face() -> ok, why (optional: the camera behind the party from the placement until the cover comes down). deps.log(...). Pure logic;
 -- tested offline.
 local M = {}
 M.__index = M
@@ -76,6 +77,25 @@ function M:note(what, ...)
     self.log("rematch", what, ...)
 end
 
+-- The camera behind the party at the arrival point (game.face, optional): the game's look-at layer, held from the
+-- placement until the cover comes down. "camera set" or why not, for the log.
+function M:face(at)
+    local g = self.game
+    if not g.face then return "" end
+    local ok, why = g.face(at)
+    self.faced = self.faced or ok
+    return ok and "camera set" or ("camera not set: " .. tostring(why))
+end
+
+-- The look-at layer off again (game.release_face), once a face was set: "camera released" or why not.
+function M:release_face()
+    local g = self.game
+    if not (self.faced and g.release_face) then return "" end
+    self.faced = nil
+    local ok, why = g.release_face()
+    return ok and "camera released" or ("camera not released: " .. tostring(why))
+end
+
 -- After the difficulty (and the story step, if any): the arrival point, or straight to the field. A cover still up from
 -- the story step stays up for the arrival, or comes down here.
 function M:after_step(now)
@@ -105,7 +125,7 @@ function M:after_step(now)
         local covered = self.covered or (g.cover and g.cover(true))
         local placed, pwhy = g.teleport(at)
         self:note(placed and "arrived" or "not placed", string.format("%.0f %.0f %.0f", at.x, at.y, at.z),
-            covered and "covered" or "no cover", tostring(pwhy or ""))
+            covered and "covered" or "no cover", tostring(pwhy or ""), placed and self:face(at) or "")
         self.arrive_started, self.arrive_last, self.arrive_tries, self.covered = now, now, 1, covered
         self.stable_since = nil
         self.state = "arrive"
@@ -176,9 +196,12 @@ function M:tick(now)
         end
         local settled = started or (self.stable_since and now - self.stable_since >= M.ARRIVE_SETTLE)
         if not settled and now - self.arrive_started < M.ARRIVE_MAX then return self.state end
+        -- The look-at layer comes off just before the cover comes down (also when the fight has started), so the player
+        -- has the camera, now behind the party.
+        local faced = self:release_face()
         if self.covered and g.cover then g.cover(false) end
         self:note(settled and "arrival settled" or "arrival not settled", self.arrive_tries .. " placements",
-            string.format("%.0f s", now - self.arrive_started))
+            string.format("%.0f s", now - self.arrive_started), faced)
         self.state = "field"
     elseif self.state == "field" then
         if not g.in_battle() then

@@ -220,6 +220,56 @@ function M.teleport(at)
     return res ~= false, res == false and "teleport refused" or nil
 end
 
+-- The camera behind the party after the placement (2026-12-03, crash triage's Lifeclinger arrivals: the camera pitched
+-- up at the sky in 6 of 16, with its yaw about 180 degrees from the level runs, though the mod's sequence was the same).
+-- K2_TeleportTo turns the pawn only. The field camera is the game's native module stack (FEndFieldCameraOperator); it
+-- does not follow the controller's control rotation (4232956 set it, logged "camera set", and the camera stayed at the
+-- sky, CAM-LC-1/2), and its rotation is not exposed. What is exposed is the stack's own look-at layer, which the game's
+-- scenes use: UEndCameraAPI.ActivateLookAtCamera(target, CameraModule row, input rotation, deactivate type, turn back)
+-- and DeactivateFieldCameraModule(layer). So: under the cover, look at a point LOOK_AHEAD cm ahead along the arrival's
+-- yaw (the pawn's own yaw for a point without one), LOOK_RISE cm above the pawn's middle, with the CameraModule row
+-- LOOK_ROW; just before the cover comes down, deactivate the LookAt layer so the player has the camera again.
+-- LOOK_DEACTIVATE is EEndCameraLookAtDeactivateType (0 ReturnPitch, 1 KeepPitch, 2 ResetPitch). New in the game as of
+-- the next batch: check it on the arrival frames; tools/live/lookat.lua.template tries other rows and settings.
+local CAMERA_API = "/Script/EndGame.Default__EndCameraAPI"
+M.LOOK_ROW = "LookAt_Immediately"
+M.LOOK_AHEAD = 1000
+M.LOOK_RISE = 30
+M.LOOK_INPUT = false
+M.LOOK_DEACTIVATE = 2
+M.LOOK_TURN_BACK = false
+M.LAYER_LOOK_AT = 16 -- EEndCameraModuleLayer::LookAt
+
+function M.face(at)
+    local p = pawn_actor()
+    if not p then return false, "no pawn" end
+    local api = w.cdo(CAMERA_API)
+    if not api then return false, "no camera API" end
+    -- From the point itself (the pawn's middle stands about 90 cm over its floor), or where the pawn is.
+    local loc = at and at.x and {X = at.x, Y = at.y, Z = at.z + 90} or safe(function() return p:K2_GetActorLocation() end)
+    if not loc then return false, "no location" end
+    local yaw = at and at.yaw
+    if yaw == nil then
+        local rot = safe(function() return p:K2_GetActorRotation() end)
+        yaw = rot and rot.Yaw or 0
+    end
+    local r = math.rad(yaw)
+    local target = {X = loc.X + M.LOOK_AHEAD * math.cos(r), Y = loc.Y + M.LOOK_AHEAD * math.sin(r), Z = loc.Z + M.LOOK_RISE}
+    local ok, err = pcall(function()
+        api:ActivateLookAtCamera(target, FName(M.LOOK_ROW), M.LOOK_INPUT, M.LOOK_DEACTIVATE, M.LOOK_TURN_BACK)
+    end)
+    return ok, ok and nil or tostring(err)
+end
+
+-- The look-at layer off again, so the player turns the camera (before the cover comes down; also once a fight has
+-- started, so no look-at is left over).
+function M.release_face()
+    local api = w.cdo(CAMERA_API)
+    if not api then return false, "no camera API" end
+    local ok, err = pcall(function() api:DeactivateFieldCameraModule(M.LAYER_LOOK_AT) end)
+    return ok, ok and nil or tostring(err)
+end
+
 -- Loading a save from the field, with no title screen (owner, 2026-11-28; native/src/field_load.hpp): the Load menu's
 -- own request, then the world restart the game's field load does. "ok" or why not.
 function M.field_load_status()
@@ -246,7 +296,13 @@ function M.field_load_tick()
 end
 
 -- The title's "press any button" splash: UEndTitleMenu.OnPressedAnyButton (reflected; reads no input, found offline
--- 2026-11-28). For the way by the title, when the field load isn't available.
+-- 2026-11-28). For the way by the title, when the field load isn't available. Pressing it is when the game checks its
+-- save slots ("Checking saved data...", 2026-12-03), so the title's Continue offers whatever is newest at that moment.
+function M.title_splash_shown()
+    local m = FindFirstOf("EndTitleMenu")
+    return w.valid(m) and safe(function() return m:IsVisible() end) == true
+end
+
 function M.press_title_splash()
     local m = FindFirstOf("EndTitleMenu")
     if not w.valid(m) or safe(function() return m:IsVisible() end) ~= true then return false, "no title splash" end
