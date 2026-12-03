@@ -470,6 +470,7 @@ end
 local load_rematch -- below: the native title jump
 local offer_after -- below: Fight again / Return to your game
 local field_back = false -- the player's save loading after Return to your game
+local continue_at_title = false -- Return to your game by the title: files back at the splash, Continue once the menu shows
 
 local function start_rematch(choice)
     log("native helper", rematch_game.native_status())
@@ -699,6 +700,21 @@ local function tick_rematch(now)
         end
         return
     end
+    if continue_at_title then
+        -- The files went back at the splash (below), so the title's Continue now names the player's own newest save.
+        local m = title_menu(now)
+        if m then
+            title_seen_at = title_seen_at or now
+            if now - title_seen_at < 2 then return end -- let the title settle first
+            continue_at_title = false
+            local cok, err = pcall(function() m:OnLoadLatest() end)
+            log("rematch", "player's game continued", tostring(cok), tostring(err or ""))
+            return
+        end
+        title_seen_at = nil
+        if rematch_game.pawn() then continue_at_title = false end -- something was loaded another way
+        return
+    end
     if not rematch then return end
     if rematch.field_loading then
         local busy, state, why = tick_field_load()
@@ -717,6 +733,18 @@ local function tick_rematch(now)
         rematch.splash_pressed = nil
     elseif not rematch.splash_pressed and now >= (rematch.next_splash or 0) and not title_menu(now) then
         rematch.next_splash = now + 1
+        if rematch.stage == "running" and rematch_game.title_splash_shown() then
+            -- Back at the title from the rematch (Return to your game by the title, System > Title Screen, or Game
+            -- Over): every file back before the splash is pressed, since the press is when the game checks its saves.
+            -- Put back after it (2026-12-03), the title's Continue still named the rematch's own autosave: it loads
+            -- slot 000 as it is on disk, which was the player's again, but not their newest save if that was another
+            -- slot. If the player presses the splash first, at_title() still puts everything back.
+            local leaving = rematch.leaving
+            local ok = put_back(leaving and "Return to your game" or "returned to the title")
+            continue_at_title = leaving and ok or false
+            if rematch_game.press_title_splash() then log("rematch", "title splash pressed") end
+            return
+        end
         local pressed = rematch_game.press_title_splash()
         if pressed then rematch.splash_pressed = true; log("rematch", "title splash pressed") end
     end

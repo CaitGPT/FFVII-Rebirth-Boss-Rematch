@@ -8,7 +8,7 @@ exactly as they were. Replaying story sections is a separate mod, Chapter Select
 behind. Your save files return exactly as they were, even if the game closes mid-rematch: they are put back at the
 next start.
 
-Version 1.0.0. An AI (Claude) built it for the project's owner. All 27 story bosses on the list have a memory that
+Version 1.0.1. An AI (Claude) built it for the project's owner. All 27 story bosses on the list have a memory that
 has been won in the game through the machine, with every save file put back afterwards. Changes are in
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -34,6 +34,13 @@ Lifeclinger starts at the altar; walk on, crawl through the whispers, and the fi
 **Compatibility.** Chapter Select Plus works alongside (with both installed, Relive Memories follows their shared
 Story Steps core's rules). With Biome Randomizer on, the game crashed in both Jenova Lifeclinger fights we tried; with
 it off, the fight and the finale ran cleanly. Until we know more, turn Biome Randomizer off for the finale's memories.
+
+**Known issues.**
+
+- With Biome Randomizer on, the game crashed in both Jenova Lifeclinger fights we tried (above).
+- Don't use UE4SS hot reload (Ctrl+R): it crashes this game.
+- Not compatible with Final Foliage (`FinalFoliage.asi`) for now: with both installed, the game crashes, usually
+  before the title screen. Move `FinalFoliage.asi` out of `End/Binaries/Win64` to use this mod.
 
 While a rematch runs, a copy of every save file waits in
 `Documents\My Games\FINAL FANTASY VII REBIRTH\BossRematch-return`, with a README on putting it back by hand.

@@ -336,3 +336,63 @@ do
     eq(r:tick(run.VIA_WAIT + 1), "arrive", "standing"); eq(r:tick(run.VIA_WAIT + 1 + run.ARRIVE_SETTLE), "field", "arrived")
     eq(covers[2], false, "cover down"); eq(#spots, 2, "two placements")
 end
+
+-- 19. The camera (2026-12-03, Lifeclinger arrivals pitched at the sky): the game's look-at layer is set after the
+--     placement and released just before the cover comes down, also when the fight has started; a failure is
+--     logged, never fatal; a refused placement sets nothing.
+do
+    local calls, at_now
+    local function game()
+        local g = fake()
+        g.cover = function(on) calls[#calls + 1] = on and "cover up" or "cover down"; return true end
+        g.teleport = function(at) calls[#calls + 1] = "teleport"; at_now = {x = at.x, y = at.y, z = at.z + 90}; return true end
+        g.face = function(at) calls[#calls + 1] = "face " .. tostring(at.yaw); return true end
+        g.release_face = function() calls[#calls + 1] = "release"; return true end
+        g.location = function() return at_now end
+        return g
+    end
+    local m = {spec = golem.spec, phases = golem.phases, arrive = {x = 1000, y = 2000, z = 300, yaw = 90}}
+
+    calls, at_now = {}, nil
+    local g = game()
+    local r = run.new({phase = 1, difficulty = "Easy"}, m, {game = g})
+    g.pawn_up = true
+    eq(r:tick(0), "arrive", "arriving")
+    eq(table.concat(calls, ","), "cover up,teleport,face 90", "camera set after the placement")
+    eq(r:tick(1), "arrive", "standing"); eq(r:tick(1 + run.ARRIVE_SETTLE), "field", "settled")
+    eq(table.concat(calls, ","), "cover up,teleport,face 90,release,cover down", "released before the cover comes down")
+
+    -- The fall's put-backs keep the look-at; it is released once.
+    calls, at_now = {}, nil
+    g = game(); r = run.new({phase = 1, difficulty = "Easy"}, m, {game = g})
+    g.pawn_up = true; r:tick(0)
+    at_now = {x = 1000, y = 2000, z = -9000}; r:tick(1.5)
+    r:tick(2); r:tick(2 + run.ARRIVE_SETTLE)
+    eq(table.concat(calls, ","), "cover up,teleport,face 90,teleport,release,cover down", "one look-at, one release")
+
+    -- The battle began during the arrival: the look-at is still released.
+    calls, at_now = {}, nil
+    g = game(); r = run.new({phase = 1, difficulty = "Easy"}, m, {game = g})
+    g.pawn_up = true; r:tick(0); g.battle = true
+    eq(r:tick(0.5), "field", "battle: arrival over")
+    eq(table.concat(calls, ","), "cover up,teleport,face 90,release,cover down", "released when the fight started")
+
+    -- Refused: noted on the arrival line, nothing to release, the arrival goes on as usual.
+    calls, at_now = {}, nil
+    local lines = {}
+    g = game(); g.face = function() calls[#calls + 1] = "face"; return false, "no camera API" end
+    r = run.new({phase = 1, difficulty = "Easy"}, m, {game = g, log = function(...) lines[#lines + 1] = table.concat({...}, "|") end})
+    g.pawn_up = true
+    eq(r:tick(0), "arrive", "arriving"); eq(r:tick(1), "arrive", "standing")
+    eq(r:tick(1 + run.ARRIVE_SETTLE), "field", "settled anyway")
+    eq(table.concat(lines, " ; "):find("camera not set: no camera API", 1, true) ~= nil, true, "the failure is in the log")
+    eq(table.concat(calls, ","), "cover up,teleport,face,cover down", "nothing released")
+
+    -- A placement that was refused sets no camera.
+    calls, at_now = {}, nil
+    g = game(); g.teleport = function() return false, "teleport refused" end
+    g.location = function() return {x = 0, y = 0, z = -9000} end
+    r = run.new({phase = 1, difficulty = "Easy"}, m, {game = g})
+    g.pawn_up = true; r:tick(0)
+    eq(table.concat(calls, ","), "cover up", "no camera for a refused placement")
+end

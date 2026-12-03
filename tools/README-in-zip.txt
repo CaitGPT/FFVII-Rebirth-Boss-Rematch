@@ -47,6 +47,10 @@ COMPATIBILITY
   fights we tried with Biome Randomizer on; with it off, the fight and the rest
   of the finale ran cleanly. Until we know more, turn Biome Randomizer off for
   the finale's memories (rename its enabled.txt).
+- Final Foliage (FinalFoliage.asi): not compatible for now. With both
+  installed, the game crashes, usually before the title screen. Move
+  FinalFoliage.asi out of End/Binaries/Win64 to use this mod.
+- Don't use UE4SS hot reload (Ctrl+R): it crashes this game.
 
 INSTALL
 1. Close the game.
