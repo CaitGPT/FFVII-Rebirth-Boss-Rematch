@@ -16,8 +16,9 @@
 --
 -- deps.game: pawn() -> bool, in_battle() -> bool, boss(spec) -> enemy or nil, hp_percent(e), set_hp_percent(e, pct),
 -- set_difficulty(name) -> ok, why, cover(on) -> ok, why, teleport(at) -> ok, why, face(at) -> ok, why and
--- release_face() -> ok, why (optional: the camera behind the party from the placement until the cover comes down). deps.log(...). Pure logic;
--- tested offline.
+-- release_face() -> ok, why (optional: the camera behind the party from the placement until the cover comes down). deps.log(...).
+-- deps.frames (optional): a frame_meter fed from the game thread; with it the cover is held through the load's hitches
+-- (see HOLD_QUIET) and the hitches after the lift are logged. Pure logic; tested offline.
 local M = {}
 M.__index = M
 
@@ -42,7 +43,89 @@ M.SHORTEN_STEP_WAIT = 25
 M.ARRIVE_SETTLE = 3
 M.ARRIVE_NEAR = 300
 M.ARRIVE_RETRY = 1
-M.ARRIVE_MAX = 40
+M.ARRIVE_MAX = 60
+-- ... and the area must have streamed in (game.streaming, optional): a native field load shows the old world's last
+-- frame, frozen and fading, well after the party stands (Lost Number's Begin, 2026-12-05: 24 s after "arrival
+-- settled"). Streamed in: the streaming-level counts unchanged STREAM_QUIET seconds, the visible levels within STREAM_GAP
+-- of those that should be loaded (the Story Steps core's test). After STREAM_MAX seconds of standing, the cover comes
+-- down anyway if that gap is closed (or the counts can't be read), and the note says so; with it open, at ARRIVE_MAX. A memory without an arrival point holds the cover the same way (state "reveal").
+M.STREAM_QUIET = 5
+M.STREAM_GAP = 2
+M.STREAM_MAX = 30
+
+-- A streaming-level watch: w:settled(now) is true once the counts read() gives have held STREAM_QUIET seconds with the
+-- gap closed. read() -> {sig, visible, should} | nil, read at most once a second. No read function: settled at once.
+function M.stream_watch(read)
+    local w = {sig = nil, since = nil, read_at = nil, closed = false, last = "unread"}
+    function w:settled(now)
+        if not read then return true end
+        if self.read_at == nil or now - self.read_at >= 1 then
+            self.read_at = now
+            local s = read()
+            if not s then
+                self.sig, self.since, self.last = nil, nil, "unreadable"
+            elseif s.sig ~= self.sig then
+                self.sig, self.since, self.last = s.sig, now, s.sig
+                self.closed = math.abs((s.should or 0) - (s.visible or 0)) <= M.STREAM_GAP
+            end
+        end
+        return self.since ~= nil and self.closed and now - self.since >= M.STREAM_QUIET
+    end
+    return w
+end
+-- The hitches after a load. Turn 2 (2026-12-05, audit): the cover came down onto Reno and Rude's lead-in fight, then
+-- the picture froze 0.3-1.1 s at a time for several seconds. Once the arrival (or the reveal) would take the cover
+-- down, it stays up until HOLD_QUIET seconds pass with no game-thread gap of LONG_FRAME or more, at most HOLD_MAX
+-- seconds (the fight or scene runs on under it). Every gap of SPIKE or more in the AFTER_LOG seconds after the lift is
+-- logged, so the frames after the lift have numbers.
+M.LONG_FRAME = 0.2
+M.HOLD_QUIET = 1
+M.HOLD_MAX = 5
+M.SPIKE = 0.15 -- normal gaps reach ~0.1 s: the 30 ms cadence plus up to one frame (20-27 fps here)
+M.AFTER_LOG = 20
+M.SPIKES_KEPT = 200
+
+-- Game-thread gaps: sample() is called on the game thread, about every 30 ms while a run wants it (main.lua); the
+-- time between two calls is how long the game thread went without serving one, so a frame that held it 0.5 s shows
+-- as a 0.5 s gap. clock() is the same clock the samples use (os.clock: wall time in UE4SS on Windows).
+function M.frame_meter(clock)
+    -- cost: seconds spent inside the meter's own game-thread calls (main.lua adds them); stopped: set once, after which
+    -- no call is made (wants_frames() is false), and late counts any that still arrive.
+    local m = {clock = clock, n = 0, first = nil, last = nil, last_long = nil, spikes = {}, cost = 0, stopped = nil, late = 0}
+    function m:sample(at)
+        at = at or self.clock()
+        if self.last then
+            local gap = at - self.last
+            if gap >= M.SPIKE and #self.spikes < M.SPIKES_KEPT then self.spikes[#self.spikes + 1] = {at = at, gap = gap} end
+            if gap >= M.LONG_FRAME then self.last_long = at end
+        else
+            self.first = at
+        end
+        self.last, self.n = at, self.n + 1
+    end
+    -- Seconds since the last long gap (or since sampling began); 0 with no samples yet.
+    function m:quiet_for(at)
+        at = at or self.clock()
+        local from = self.last_long or self.first
+        return from and at - from or 0
+    end
+    -- "N gaps >= SPIKE s since t0, longest X s: +a.a s 0.31, ..." (offsets from t0, at most 12 listed).
+    function m:summary(t0)
+        local list, longest = {}, 0
+        for _, s in ipairs(self.spikes) do
+            if s.at >= t0 then
+                longest = math.max(longest, s.gap)
+                if #list < 12 then list[#list + 1] = string.format("+%.1f s %.2f", s.at - t0, s.gap) end
+            end
+        end
+        local n = 0
+        for _, s in ipairs(self.spikes) do if s.at >= t0 then n = n + 1 end end
+        return string.format("%d gaps >= %.2f s, longest %.2f s%s%s", n, M.SPIKE, longest, n > 0 and ": " or "",
+            table.concat(list, ", "))
+    end
+    return m
+end
+
 -- Seconds in a memory's arrive_via box before going on to the arrival (its overlap fires on the next frames).
 M.VIA_WAIT = 2
 -- The story step: the row's step (rswChapterProgress) must be set and the party standing STEP_SETTLE seconds; after
@@ -69,7 +152,48 @@ end
 
 function M.new(plan, memory, deps)
     return setmetatable({plan = plan, memory = memory, game = deps.game, log = deps.log or function() end,
-        state = "loading", events = {}}, M)
+        frames = deps.frames, state = "loading", events = {}}, M)
+end
+
+-- The cover comes down: held first while the load still hitches (frames), else at once.
+function M:lift(now)
+    local g = self.game
+    if self.covered and self.frames then
+        self.hold = {at = self.frames.clock()}
+        return
+    end
+    if self.covered and g.cover then g.cover(false) end
+    self.covered = false
+end
+
+-- Timed by the meter's clock (wall time), not the loop's count, which falls behind when the game thread hitches.
+function M:tend_hold()
+    local h, f, g = self.hold, self.frames, self.game
+    local t = f.clock()
+    local held, quiet = t - h.at, f:quiet_for(t)
+    local why = (f.n > 0 and quiet >= M.HOLD_QUIET and string.format("%.1f s without a gap of %.1f s", quiet, M.LONG_FRAME))
+        or (f.n == 0 and held >= M.HOLD_QUIET and "no frame samples")
+        or (held >= M.HOLD_MAX and ("after " .. M.HOLD_MAX .. " s, still hitching"))
+    if not why then return end
+    if g.cover then g.cover(false) end
+    self.covered, self.hold = false, nil
+    self.lifted_at = t
+    self:note("cover down after the hold", why, string.format("held %.1f s", held), f:summary(h.at))
+end
+
+-- The meter stops (once): "meter stopped <why>, N calls, X ms of game-thread time in them".
+function M:stop_frames(why)
+    local f = self.frames
+    if not f or f.stopped then return end
+    f.stopped = why
+    self:note("meter stopped", why, string.format("%d calls, %.1f ms of game-thread time in them", f.n, f.cost * 1000))
+end
+
+-- True while the frame meter should be fed: from the load until AFTER_LOG seconds after the cover came down.
+function M:wants_frames()
+    if not self.frames or self.frames.stopped or self.after_logged then return false end
+    if self.lifted_at then return true end
+    return self.covered == true or self.hold ~= nil or self.state == "loading"
 end
 
 function M:note(what, ...)
@@ -131,21 +255,33 @@ function M:after_step(now)
         self.state = "arrive"
         return self.state
     end
-    if self.covered and g.cover then g.cover(false) end
-    self.covered = false
+    if self.covered then
+        self.reveal_started, self.stream = now, M.stream_watch(g.streaming)
+        if not self.stream:settled(now) then
+            self.state = "reveal"
+            return self.state
+        end
+    end
+    self:lift(now)
     self.state = "field"
     return self.state
 end
 
 function M:tick(now)
     local g = self.game
+    if self.hold then self:tend_hold() end
+    if self.lifted_at and not self.after_logged and self.frames.clock() - self.lifted_at >= M.AFTER_LOG then
+        self.after_logged = true
+        self:note("frames after the lift", self.frames:summary(self.lifted_at))
+        self:stop_frames(M.AFTER_LOG .. " s after the lift")
+    end
     if self.state == "loading" then
         if not g.pawn() then return self.state end
         local ok, why = g.set_difficulty(self.plan.difficulty)
         self:note(ok and "difficulty set" or "difficulty not set", tostring(self.plan.difficulty), tostring(why or ""))
         local row = self.memory.step_after
         if row and g.change_chapter then
-            local covered = g.cover and g.cover(true)
+            local covered = self.covered or (g.cover and g.cover(true))
             local moved, cwhy = g.change_chapter(row)
             self:note(moved and "story step" or "story step failed", row, covered and "covered" or "no cover",
                 tostring(cwhy or ""))
@@ -154,7 +290,7 @@ function M:tick(now)
                 self.state = "step"
                 return self.state
             end
-            if covered and g.cover then g.cover(false) end
+            self.covered = covered -- kept up: after_step places the party or holds it until the area streams in
         end
         return self:after_step(now)
     elseif self.state == "step" then
@@ -164,8 +300,7 @@ function M:tick(now)
         local standing = g.pawn() and (want == nil or now_step == nil or now_step >= want)
         if g.in_battle() then
             self:note("story step reached", "the battle began", string.format("%.0f s", now - self.step_started))
-            if self.covered and g.cover then g.cover(false) end
-            self.covered = false
+            self:lift(now)
             self.state = "field"
             return self.state
         end
@@ -194,14 +329,42 @@ function M:tick(now)
         else
             self.stable_since = self.stable_since or now
         end
-        local settled = started or (self.stable_since and now - self.stable_since >= M.ARRIVE_SETTLE)
+        self.stream = self.stream or M.stream_watch(g.streaming)
+        local streamed = self.stream:settled(now)
+        -- STREAM_MAX of standing ends the wait only once the visible levels are within STREAM_GAP of those that should
+        -- be loaded (the counts may still move) or the counts can't be read. With the gap still open, the old world can
+        -- still be what draws: Lost Number's first arrival (cover turn 3, 2026-12-06) lifted at 30 s with 249 of 296
+        -- levels visible onto the player's own field, half drawn, for ~10 s. Then the cover waits for the scene, the
+        -- battle, the gap or ARRIVE_MAX.
+        local drawn = self.stream.closed or self.stream.sig == nil
+        local stood = self.stable_since ~= nil and now - self.stable_since >= M.ARRIVE_SETTLE
+            and (streamed or (now - self.stable_since >= M.STREAM_MAX and drawn))
+        local settled = started or stood
         if not settled and now - self.arrive_started < M.ARRIVE_MAX then return self.state end
         -- The look-at layer comes off just before the cover comes down (also when the fight has started), so the player
         -- has the camera, now behind the party.
         local faced = self:release_face()
-        if self.covered and g.cover then g.cover(false) end
-        self:note(settled and "arrival settled" or "arrival not settled", self.arrive_tries .. " placements",
-            string.format("%.0f s", now - self.arrive_started), faced)
+        self:lift(now)
+        -- Which rule ended it. Turn 2 (2026-12-05): all three arrivals ended because the memory's scene or lead-in
+        -- battle began (Lost Number's scene, Reno and Rude's lead-in fight), with the streaming counts still moving,
+        -- and the note only said "streaming not settled".
+        local why = (started and (g.in_battle() and "the battle began" or "a scene took the party"))
+            or (stood and (streamed and "stood, streamed in" or ("stood " .. M.STREAM_MAX .. " s, streaming not settled")))
+            or ("after " .. M.ARRIVE_MAX .. " s" .. (drawn and "" or ", levels still not visible"))
+        self:note(settled and "arrival settled" or "arrival not settled", why, self.arrive_tries .. " placements",
+            string.format("%.0f s", now - self.arrive_started), faced,
+            "streaming " .. (streamed and "settled " or "not settled ") .. tostring(self.stream.last))
+        self.state = "field"
+    elseif self.state == "reveal" then
+        -- No arrival point: the cover from Begin (or the story step) stays until the party stands and the area has
+        -- streamed in, the battle starts, a scene takes the pawn, or STREAM_MAX seconds.
+        self.stream = self.stream or M.stream_watch(g.streaming)
+        local streamed = self.stream:settled(now)
+        local started = g.in_battle() or not g.pawn()
+        if not (streamed or started) and now - self.reveal_started < M.STREAM_MAX then return self.state end
+        self:lift(now)
+        self:note(self.hold and "cover to come down" or "cover down", started and "the scene or battle began" or (streamed and "streamed in" or ("after " .. M.STREAM_MAX .. " s, streaming not settled")),
+            string.format("%.0f s", now - self.reveal_started), tostring(self.stream.last))
         self.state = "field"
     elseif self.state == "field" then
         if not g.in_battle() then

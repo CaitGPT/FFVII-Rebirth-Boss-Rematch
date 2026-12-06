@@ -8,7 +8,7 @@ exactly as they were. Replaying story sections is a separate mod, Chapter Select
 behind. Your save files return exactly as they were, even if the game closes mid-rematch: they are put back at the
 next start.
 
-Version 1.0.1. An AI (Claude) built it for the project's owner. All 27 story bosses on the list have a memory that
+Version 1.0.2. An AI (Claude) built it for the project's owner. All 27 story bosses on the list have a memory that
 has been won in the game through the machine, with every save file put back afterwards. Changes are in
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -25,7 +25,8 @@ has been won in the game through the machine, with every save file put back afte
    you arrive right where the fight begins.
 5. Fight. A later phase starts with the first hit: the boss's HP is set just under that phase's threshold.
 6. Once the fight is over, choose **Fight again**, **Return to your game** (every save file is put back and your own
-   game continues), or stay. You can always come back through the game's menu: System > Title Screen.
+   game continues), or stay. You can always come back through the game's menu: System > Title Screen. Every save
+   file is put back and the title screen stays, so you choose what to load.
 
 **The finale.** Jenova Lifeclinger's and Sephiroth Reborn's memories play on through the rest of the finale, the
 ending and the credits, as the story does, with no window in between: return with System > Title Screen. Jenova

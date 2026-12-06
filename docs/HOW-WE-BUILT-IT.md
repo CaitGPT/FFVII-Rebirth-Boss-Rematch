@@ -70,7 +70,9 @@ the tick the pause menu's Load uses: it loads slot 000 from the field and restar
 (BossRematchNative) does the same two steps. So Begin writes the graft into the autosave slot and loads it straight
 from the field, with no trip to the title screen. After the fight a window offers **Fight again** (the graft is built
 again and loaded), **Return to your game** (every file is put back and the player's own save loads the same way) or
-**Stay here for now**. System > Title Screen also returns, and so does the next start after a crash.
+**Stay here for now**. System > Title Screen also returns: every file is put back and the player stays at the title
+menu, with no automatic Continue (owner, 2026-12-06: "Stay at the title screen"). The next start after a crash
+returns too.
 
 **Story steps and arrival points.** 📖🧪 Many fights don't start from a checkpoint save on their own: a scene has to
 play, a trigger area has to be walked into, or the story has to be one step further. So each memory can carry a story
