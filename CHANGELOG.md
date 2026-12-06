@@ -1,5 +1,38 @@
 # Changelog: Boss Rematch
 
+## 1.0.2
+
+- **Smoother rematches.** During a rematch the picture stuttered about once a second, in scenes and fights alike. The
+  mod looked for the title screen once a second, and in the game each look held the game for 0.4 to 0.6 seconds.
+  Looking only while no party was on screen was not enough: in the game the lookups went on through the memory. The
+  mod now takes the title screen's menu and its "press any button" screen as the game makes them, and looks for each
+  at most once per game session. Checked in the game: the once-a-second freeze is gone in scenes and fights, and
+  game-thread stalls there fell from 200-270 to under 20 ms a second. 1.0.1 has the same lookups.
+- **Voices after a rematch.** A player reported voice lines going missing at random. Chapter Select Plus found that a
+  loading screen raised by a mod can leave the game's voice sound category silent. The mod now resets the game's sound
+  categories once whenever its loading screen comes down, at Begin, Fight again, Return to your game and the title
+  screen. Checked in the game (Reno and Rude with Fight again): voices played after each loading screen both before
+  and after this change, so the reported problem was not reproduced; the reset runs at all three and changes nothing
+  else we measured.
+- **Black screen right at Begin.** The screen went black 0.7 to 2.1 seconds after you chose Begin, showing your own
+  field in between. The black now goes up as the window closes. Checked in the game: black within half a second, with
+  0.1 to 0.3 seconds of your field still showing first.
+- **No glimpse of your own field at Lost Number.** Arriving at Lost Number from another area, the loading screen could
+  lift onto your own field, half drawn, for about 10 seconds. It now stays up until the memory's area is drawn, its
+  scene begins, or a minute passes. Checked in the game: no frame of your field in later Lost Number arrivals; each
+  time the scene began before the longer wait was needed.
+- **No Combat Simulator banners after a rematch.** After the first fight in a rematch, the game announced Combat
+  Simulator Region Intel levels you had already unlocked, one banner after another (seen after Demon Gate, Lost
+  Number and the opening fight before Reno and Rude), and in a memory set in a world region, World Intel entries you
+  had already opened. A rematch took that progress from the boss's point in the
+  story, including the enemy-encounter goals that open the Region Intel courses, which the game checks after every
+  battle. It now keeps your own simulator, summon, intel, Chadley report and battle report progress, so nothing is
+  announced again. Checked offline on every memory: only those flags change, and each keeps your value. Checked in
+  the game: no banners after Demon Gate, Lost Number or Reno and Rude.
+- **No freeze on Return to your game.** Putting your save files back froze the picture for 7 to 9 seconds before your
+  game loaded. A loading screen now shows first, and the files go back in steps. Checked in the game: black within
+  0.3 seconds of the window closing, then your own field.
+
 ## 1.0.1
 
 - **Level 3 Limit Breaks kept.** A rematch took the flags that the Folio's level 3 Limit Break node sets from the

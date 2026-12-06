@@ -74,3 +74,9 @@ assert(not logic.at_prompt(nil, spot) and not logic.at_prompt(spot, nil))
 assert(logic.press_edge(false, true), "a key goes down")
 assert(not logic.press_edge(true, true), "held from before")
 assert(not logic.press_edge(false, false) and not logic.press_edge(true, false))
+-- The cover has drawn (turn 2, 2026-12-05): work that holds the game thread waits COVER_DRAW_CALLS loop calls and
+-- COVER_DRAW_S seconds after the black goes up.
+assert(not logic.cover_drawn(0, 1), "the call that put it up")
+assert(not logic.cover_drawn(1, 1), "one call later")
+assert(not logic.cover_drawn(logic.COVER_DRAW_CALLS, logic.COVER_DRAW_S - 0.01), "too soon")
+assert(logic.cover_drawn(logic.COVER_DRAW_CALLS, logic.COVER_DRAW_S), "drawn")

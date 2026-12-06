@@ -81,6 +81,22 @@ do
 end
 do
     local ticket = require("return_ticket")
+    -- Our own marker left in the core's folder while the core is gone (a rematch begun with the core installed, the core
+    -- then removed): recovered from there too, so it can't sit pending unseen (follow-up, 2026-12-05: a pending marker
+    -- from a rematch abandoned at 01:00 stayed in the core's folder while the core was out).
+    local core = MOD_DIR:gsub("[\\/]$", ""):gsub("BossRematch$", "StoryStepsCore")
+    if MARKER_DIR ~= core then
+        local m = ticket.read_marker(core)
+        if m and m.owner == "BossRematch" then
+            local cok, rok, rres = pcall(ticket.recover_at_start, core)
+            local f = io.open(MOD_DIR .. "return-log.txt", "ab")
+            if f then
+                f:write(os.date("!%Y-%m-%dT%H:%M:%SZ") .. "\tstart-up return (core folder)\t" .. tostring(cok and rok) .. "\t"
+                    .. tostring(cok and (type(rres) == "table" and "restored" or rres) or rok) .. "\n")
+                f:close()
+            end
+        end
+    end
     local called, ok, result = pcall(ticket.recover_at_start, MARKER_DIR)
     if not called then ok, result = false, ok end
     pcall(function() ModRef:SetSharedVariable("StoryStepsCore.ReturnPending", ticket.state(MARKER_DIR)) end)
@@ -115,9 +131,12 @@ local texts = require("texts")
 local rematch_start = require("rematch_start")
 local rematch_run = require("rematch_run")
 local rematch_game = require("rematch_game")
+rematch_game.sound.log = function(...) log("rematch", ...) end -- sound categories reset (sound_reset.lua)
 -- A chosen memory waiting for the next tick; then the rematch: {stage = "ready" | "running", plan, memory, return_dir,
 -- run}. Ready: the graft is in the autosave slot and every file is backed up, waiting for the player to load it.
 local pending_start, rematch = nil, nil
+local begin_cover = nil -- the black put up at Begin's press: {covered, at, calls}, until start_rematch runs
+local again_cover = nil -- the same for Fight again: {covered, at, calls}, until the graft is rebuilt and loaded
 local menu
 do
     local ticket = require("return_ticket")
@@ -138,9 +157,17 @@ do
             return true
         end,
         -- Begin: the start runs on the next tick, with the menu closed (rematch_start: graft, backup, autosave slot).
+        -- The black goes up here, in the game-thread call that read the choice and hid the window. From the next loop
+        -- (250 ms later, longer when the game hitched) it trailed the window by 0.7-2.1 s (cover turn 3, 2026-12-06).
         on_start = function(choice)
             log("rematch requested", choice.memory, "phase", choice.phase, choice.difficulty)
             pending_start = choice
+            if not begin_cover and settings.press == "prompt" and settings.field_load then
+                local covered, cwhy = rematch_game.cover(true)
+                begin_cover = {covered = covered, at = os.clock(), calls = 0}
+                log("rematch", "begin cover", tostring(covered), tostring(cwhy or ""), "at the choice",
+                    string.format("t=%.2f", os.clock()))
+            end
         end,
         log = function(...) log("menu", ...) end,
     }
@@ -455,21 +482,37 @@ local function memory_by_id(id)
     return nil
 end
 
-local function put_back(why)
-    -- The rematch's difficulty first: nothing in the game clears the override on a load.
+-- Every file back: the difficulty first (nothing in the game clears the override on a load), then the files, in steps
+-- (return_ticket.restorer), then the plan file and the shared flag. put_back does it all in one call; Return to your
+-- game runs the steps from its own loop under the cover (put_back_steps), so the picture doesn't freeze.
+local function put_back_begin()
     local cleared, cwhy = rematch_game.clear_difficulty()
     log("rematch", "difficulty override cleared", tostring(cleared), tostring(cwhy or ""))
-    local ok, result = require("return_ticket").restore(rematch.return_dir, MARKER_DIR, true)
+    return require("return_ticket").restorer(rematch.return_dir, MARKER_DIR, true)
+end
+
+local function put_back_end(why, ok, result)
     if ok then os.remove(rematch.return_dir .. "\\" .. rematch_start.PLAN) end
     log("rematch", "files put back", why, tostring(ok), type(result) == "table" and result.restored or tostring(result))
+    if rematch.run then rematch.run:stop_frames("the rematch ended") end
     rematch = nil
     pcall(function() ModRef:SetSharedVariable("StoryStepsCore.ReturnPending", "") end)
     return ok
 end
 
+local function put_back(why)
+    local r = put_back_begin()
+    while true do
+        local done, ok, result = r:step()
+        if done then return put_back_end(why, ok, result) end
+    end
+end
+
 local load_rematch -- below: the native title jump
 local offer_after -- below: Fight again / Return to your game
 local field_back = false -- the player's save loading after Return to your game
+local returning = nil -- Return to your game by the field load: the files going back in steps, under the cover
+local uncover_after_load = nil -- the cover from Return to your game, down once the player's party stands again
 local continue_at_title = false -- Return to your game by the title: files back at the splash, Continue once the menu shows
 
 local function start_rematch(choice)
@@ -566,11 +609,35 @@ local function by_title()
     return ok, why
 end
 
+-- The native field load shows no loading screen: the old world's last frame stays, frozen and fading, until the new
+-- world draws (follow-up recording, 2026-12-05: 6 s at Demon Gate, 40 s at Lost Number). So the cover goes up at
+-- the press, and the graft counts as loaded only once a party stands at least NEW_WORLD_CM from where it stood then
+-- (every memory is far from where a player can stand), or after NEW_WORLD_MAX seconds. Fight again starts in the memory
+-- itself, so it has no such point. The run takes the cover down after the arrival (rematch_run: streamed in).
+local NEW_WORLD_CM, NEW_WORLD_MAX, BEGIN_COVER_MAX = 5000, 45, 120
+local function cover_down(why)
+    if rematch and rematch.covered then
+        local ok, err = rematch_game.cover(false)
+        log("rematch", "begin cover down", why, tostring(ok), tostring(err or ""))
+        rematch.covered = false
+    end
+end
+local function far_from(here, from)
+    if not (here and from) then return false end
+    return logic.distance({X = here.x, Y = here.y, Z = here.z}, {X = from.x, Y = from.y, Z = from.z}) >= NEW_WORLD_CM
+end
+
 load_rematch = function()
     if settings.field_load and rematch_game.field_load_status() == "ok" then
+        rematch.from = (not rematch.again) and rematch_game.location() or nil
+        rematch.begin_at = os.clock()
+        local covered, cwhy = rematch_game.cover(true)
+        rematch.covered = covered and true or false
+        log("rematch", "begin cover", tostring(covered), tostring(cwhy or ""))
         local ok, why = rematch_game.field_load(0)
         log("rematch", "field load (native)", tostring(ok), tostring(why or ""))
         if ok then rematch.field_loading = "in"; return end
+        cover_down("field load refused")
     end
     local ok, why = by_title()
     if ok then return end
@@ -593,18 +660,55 @@ local function on_prompt_press()
     if not opened then log("menu error", err) end
 end
 
--- The title screen's menu (UEndStartMenu, Startmenu_00_C on the game instance), looked for at most once a second:
--- its OnLoadLatest is the title's Continue (found offline; in the game it opens "Resume playing from where you left
--- off?" with the newest save's place, 2026-11-26). It lives on the game instance, so only a visible one means the title.
-local title_seen_at, next_title_look, title_cached = nil, 0, nil
-local function title_menu(now)
-    if now < next_title_look then return title_cached end
-    next_title_look = now + 1
-    local m = FindFirstOf("EndStartMenu")
-    local shown = valid(m) and select(2, pcall(function() return m:IsVisible() end)) == true
-    title_cached = shown and m or nil
-    return title_cached
+-- The title screen's menu (UEndStartMenu, Startmenu_00_C on the game instance): its OnLoadLatest is the title's
+-- Continue (found offline; in the game it opens "Resume playing from where you left off?" with the newest save's place,
+-- 2026-11-26). It lives on the game instance, so only a visible one means the title. Taken as the game makes it
+-- (NotifyOnNewObject), with one look at most per game session for a menu made before the mod loaded (title_watch.lua:
+-- the once-a-second look held the game thread 360-610 ms, cover turn 3 and the stall A/B, 2026-12-06).
+local title_seen_at = nil
+local title_watch = require("title_watch")
+local function widget_visible(o) return select(2, pcall(function() return o:IsVisible() end)) end
+local function party_stands() return rematch_game.pawn() == true end
+local title = title_watch.new{
+    find = function() return FindFirstOf("EndStartMenu") end,
+    valid = function(o) return valid(o) end, visible = widget_visible, party = party_stands,
+}
+-- The title's "press any button" splash (UEndTitleMenu), for the way by the title. Caught the same way: looking for it
+-- once a second while the party check read false kept the ~1.1 s hitch through every memory (stall A/B 2, 2026-12-06).
+local splash = title_watch.new{
+    class = title_watch.SPLASH_CLASS,
+    find = function() return FindFirstOf("EndTitleMenu") end,
+    valid = function(o) return valid(o) end, visible = widget_visible, party = party_stands,
+}
+-- Registered at load: no game-thread call (the callback only keeps the reference and logs its name). Class defaults
+-- are skipped.
+local function watch_new(watch, what)
+    local ok, err = pcall(NotifyOnNewObject, watch.class, function(obj)
+        local nok, name = pcall(function() return obj:GetFName():ToString() end)
+        if nok and type(name) == "string" and name:find("^Default__") then return end
+        watch:caught(obj)
+        log(what, "caught", tostring(nok and name or "?"), watch.caught_count)
+    end)
+    watch:notifying(ok)
+    log(what, ok and "notify registered" or "notify not registered; looking", tostring(ok and "" or err))
 end
+do
+    -- Registered at load.
+    watch_new(title, "title menu")
+    watch_new(splash, "title splash")
+end
+local function title_menu(now)
+    return title:menu(now)
+end
+local function titles()
+    return "title " .. title:summary() .. "; splash " .. splash:summary()
+end
+
+-- During a rematch: each change of the party check, with the pawn's class (party_watch.lua).
+local party_watch = require("party_watch").new{
+    read = function() return rematch_game.pawn(), rematch_game.pawn_why() end,
+    log = log,
+}
 
 -- At the title: Ready -> Continue (the graft is the newest save); running -> the return (every file back).
 local function at_title(now, menu_obj)
@@ -622,14 +726,15 @@ local function at_title(now, menu_obj)
         end
         log("rematch", "graft at the title", tostring(rwhy))
         local ok, err = pcall(function() menu_obj:OnLoadLatest() end)
-        log("rematch", "title Continue", tostring(ok), tostring(err or ""))
+        log("rematch", "title Continue", tostring(ok), tostring(err or ""), titles())
     elseif rematch.stage == "running" then
         local leaving = rematch.leaving
         local ok = put_back(leaving and "Return to your game" or "returned to the title")
+        rematch_game.sound_settle("at the title")
         if leaving and ok then
             -- The player's own newest save is the newest again: the title's Continue loads it (owner, 2026-11-28).
             local cok, err = pcall(function() menu_obj:OnLoadLatest() end)
-            log("rematch", "player's game continued", tostring(cok), tostring(err or ""))
+            log("rematch", "player's game continued", tostring(cok), tostring(err or ""), titles())
         end
     end
 end
@@ -637,27 +742,72 @@ end
 -- After the fight (owner, 2026-11-28): Fight again (the same memory, by the same way in), Return to your game (the
 -- way back to the title, every file back, then the player's own Continue), or stay (the game's menu still leads back:
 -- System > Title Screen).
-local function fight_again()
-    log("rematch", "fight again", rematch.memory.id)
+local function again_load()
+    if rematch.run then rematch.run:stop_frames("Fight again") end
     -- The game may have autosaved over the graft since: build it again from the player's backed-up save.
     local rok, rresult, rwhy = pcall(rematch_start.at_title, rematch.prepared, rematch.memory, {
         mod_dir = MOD_DIR, now = os.time, log = function(...) log(...) end,
     })
     log("rematch", "graft for the next try", tostring(rok and rresult), tostring(rok and rwhy or rresult))
     rematch.stage, rematch.continued, rematch.run, rematch.pawn_seen = "ready", false, nil, true
+    rematch.again = true
     load_rematch()
 end
 
+-- The black goes up at the choice, and the graft rebuild (the same file work as Begin's, holding the game thread)
+-- waits until it has drawn (logic.cover_drawn, from the 250 ms loop): done first, it would leave the memory on screen,
+-- frozen, before any cover, as Begin's did (turn 2, 2026-12-05). load_rematch keeps the black up.
+local function fight_again()
+    log("rematch", "fight again", rematch.memory.id, string.format("t=%.2f", os.clock()))
+    if settings.field_load and rematch_game.field_load_status() == "ok" then
+        local covered, cwhy = rematch_game.cover(true)
+        log("rematch", "again cover", tostring(covered), tostring(cwhy or ""), "at the choice",
+            string.format("t=%.2f", os.clock()))
+        if covered then
+            again_cover = {covered = true, at = os.clock(), calls = 0}
+            return
+        end
+    end
+    again_load()
+end
+
+-- From the 250 ms loop: Fight again's graft and load, once its black has drawn.
+local function tend_again_cover()
+    local ac = again_cover
+    if not ac then return end
+    ac.calls = ac.calls + 1
+    if not logic.cover_drawn(ac.calls, os.clock() - ac.at) then return end
+    again_cover = nil
+    log("rematch", "again under the cover", string.format("t=%.2f", os.clock()), ac.calls .. " calls")
+    if not rematch then
+        local ok, err = rematch_game.cover(false)
+        log("rematch", "again cover down", "no rematch", tostring(ok), tostring(err or ""))
+        return
+    end
+    local ok, err = pcall(again_load)
+    if not ok then log("rematch again error", err) end
+    if not (rematch and rematch.covered) then
+        local dok, derr = rematch_game.cover(false)
+        log("rematch", "again cover down", "the load stopped before it began", tostring(dok), tostring(derr or ""))
+    end
+end
+
 local function leave()
-    log("rematch", "return to the player's game")
+    log("rematch", "return to the player's game", "title looks " .. title.looks + splash.looks, titles())
+    if rematch.run then rematch.run:stop_frames("Return to your game") end
     if settings.field_load and rematch_game.field_load_status() == "ok" then
         local slot = rematch.prepared and rematch.prepared.return_slot
-        -- Every file back first, then the player's own save is loaded from here (no title screen).
-        if slot and put_back("Return to your game (field load)") then
-            local ok, why = rematch_game.field_load(slot)
-            log("rematch", "field load of the player's save (native)", "slot " .. tostring(slot), tostring(ok), tostring(why or ""))
-            if ok then field_back = true; return end
-            menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(why)), {texts.CLOSE})
+        -- Every file back first, then the player's own save is loaded from here (no title screen). The files take
+        -- 7-9 s (~2.5 GB read): done in one call, the picture froze that long (owner's Lost Number run, 2026-12-04).
+        -- So the cover goes up first, and the steps run from their own loop (put_back_steps) with frames between them.
+        if slot then
+            local covered, cwhy = rematch_game.cover(true)
+            log("rematch", "return cover", tostring(covered), tostring(cwhy or ""), string.format("t=%.2f", os.clock()))
+            -- The steps start only once the black has had frames to draw (put_back_steps: COVER_DRAW). Started at once,
+            -- the first copies held the game thread before a frame showed the cover: the memory stayed on screen,
+            -- frozen, 2.5 s (Lost Number) and 2.2 s (Reno and Rude) after the window closed (turn 2, 2026-12-05).
+            returning = { slot = slot, steps = nil, covered = covered, started = os.clock(), n = 0, waits = 0,
+                max_step = 0, from = rematch_game.location() }
             return
         end
     end
@@ -690,13 +840,92 @@ local function tick_field_load()
     return false, state, why
 end
 
+-- Return to your game's files, in steps on the game thread (from the loop at the bottom): steps for up to
+-- RETURN_STEP_BUDGET seconds per call, at least one, then a frame. Once done, the player's save loads by the field load.
+local RETURN_STEP_BUDGET = 0.1
+local function uncover(why)
+    local ok, err = rematch_game.cover(false)
+    log("rematch", "return cover down", why, tostring(ok), tostring(err or ""))
+    uncover_after_load = nil
+end
+
+local function put_back_steps()
+    local r = returning
+    if not r then return end
+    if not r.steps then
+        -- Give the cover its frames first: this loop's calls are separate game-thread calls, with frames between them.
+        r.waits = r.waits + 1
+        if not logic.cover_drawn(r.waits, os.clock() - r.started) then return end
+        r.steps = put_back_begin()
+        log("rematch", "return steps start", string.format("t=%.2f", os.clock()), r.waits .. " waits")
+    end
+    local t0 = os.clock()
+    repeat
+        local s0 = os.clock()
+        local done, ok, result = r.steps:step()
+        r.max_step = math.max(r.max_step, os.clock() - s0)
+        r.n = r.n + 1
+        if done then
+            returning = nil
+            put_back_end("Return to your game (field load)", ok, result)
+            log("rematch", "return steps", r.n, string.format("%.1f s", os.clock() - r.started),
+                string.format("longest step %.2f s", r.max_step))
+            if not ok then
+                if r.covered then uncover("files not back") end
+                menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(result)), {texts.CLOSE})
+                return
+            end
+            local lok, why = rematch_game.field_load(r.slot)
+            log("rematch", "field load of the player's save (native)", "slot " .. tostring(r.slot), tostring(lok), tostring(why or ""))
+            if lok then
+                field_back = true
+                if r.covered then
+                    uncover_after_load = { seen = nil, since = os.clock(), from = r.from,
+                        stream = rematch_run.stream_watch(rematch_game.streaming) }
+                end
+                return
+            end
+            if r.covered then uncover("field load refused") end
+            menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(why)), {texts.CLOSE})
+            return
+        end
+    until os.clock() - t0 >= RETURN_STEP_BUDGET
+end
+
+-- After Return to your game's field load: the cover down once the player's party has stood for a second at least
+-- NEW_WORLD_CM from where the memory's party stood, and the area has streamed in; or after UNCOVER_MAX seconds whatever
+-- happens. The memory's own pawn stays for seconds after the load starts (Demon Gate, 2026-12-05), and its world can get
+-- another pawn before the load (Lost Number). A new world at another address never showed (7bb3dde: "after 30 s" in all
+-- three Returns of the follow-up, 2026-12-05), and the game's own loading screen went before it.
+local UNCOVER_MAX = 45
+local function tick_uncover()
+    local u = uncover_after_load
+    if not u or field_back then return end
+    local t = os.clock()
+    if t - u.since >= UNCOVER_MAX then uncover("after " .. UNCOVER_MAX .. " s, streaming " .. tostring(u.stream.last)) return end
+    local away = rematch_game.pawn() and (u.from == nil or far_from(rematch_game.location(), u.from))
+    if away then
+        u.seen = u.seen or t
+        if t - u.seen >= 1 and u.stream:settled(t) then
+            uncover(string.format("the party stands away from the memory, streamed in (%s, %.0f s)", tostring(u.stream.last), t - u.since))
+        end
+    else
+        u.seen = nil
+    end
+end
+
 local function tick_rematch(now)
+    if returning then return end -- the files are going back (put_back_steps)
+    tick_uncover()
     if field_back then
         -- The player's own save loading after Return to your game (the files are already back).
         local busy, state, why = tick_field_load()
         if not busy then
             field_back = false
-            if state ~= "restarted" then menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(why)), {texts.CLOSE}) end
+            if state ~= "restarted" then
+                if uncover_after_load then uncover("field load " .. tostring(state)) end
+                menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(why)), {texts.CLOSE})
+            end
         end
         return
     end
@@ -708,20 +937,26 @@ local function tick_rematch(now)
             if now - title_seen_at < 2 then return end -- let the title settle first
             continue_at_title = false
             local cok, err = pcall(function() m:OnLoadLatest() end)
-            log("rematch", "player's game continued", tostring(cok), tostring(err or ""))
+            log("rematch", "player's game continued", tostring(cok), tostring(err or ""), titles())
             return
         end
         title_seen_at = nil
         if rematch_game.pawn() then continue_at_title = false end -- something was loaded another way
         return
     end
-    if not rematch then return end
+    if not rematch then
+        if party_watch.last ~= nil then party_watch:reset() end
+        return
+    end
+    party_watch:tick(rematch.stage, os.clock())
+    if again_cover then return end -- Fight again waits for its black to draw (tend_again_cover)
     if rematch.field_loading then
         local busy, state, why = tick_field_load()
         if busy then return end
         rematch.field_loading = nil
         if state ~= "restarted" then
             -- The field load didn't take: the title way instead (the graft is still in slot 000).
+            cover_down("field load " .. tostring(state))
             local ok, twhy = by_title()
             if not ok then put_back("neither way in started: " .. tostring(why) .. "; " .. tostring(twhy)) end
         end
@@ -733,7 +968,8 @@ local function tick_rematch(now)
         rematch.splash_pressed = nil
     elseif not rematch.splash_pressed and now >= (rematch.next_splash or 0) and not title_menu(now) then
         rematch.next_splash = now + 1
-        if rematch.stage == "running" and rematch_game.title_splash_shown() then
+        local shown = splash:menu(now) -- the caught splash if it shows; no object search (title_watch.lua)
+        if rematch.stage == "running" and shown then
             -- Back at the title from the rematch (Return to your game by the title, System > Title Screen, or Game
             -- Over): every file back before the splash is pressed, since the press is when the game checks its saves.
             -- Put back after it (2026-12-03), the title's Continue still named the rematch's own autosave: it loads
@@ -741,30 +977,43 @@ local function tick_rematch(now)
             -- slot. If the player presses the splash first, at_title() still puts everything back.
             local leaving = rematch.leaving
             local ok = put_back(leaving and "Return to your game" or "returned to the title")
+            rematch_game.sound_settle("at the title")
             continue_at_title = leaving and ok or false
-            if rematch_game.press_title_splash() then log("rematch", "title splash pressed") end
+            if rematch_game.press_title_splash(shown) then log("rematch", "title splash pressed") end
             return
         end
-        local pressed = rematch_game.press_title_splash()
+        local pressed = shown and rematch_game.press_title_splash(shown)
         if pressed then rematch.splash_pressed = true; log("rematch", "title splash pressed") end
     end
     local m = title_menu(now)
     if m then at_title(now, m); return end
     title_seen_at = nil
     if rematch.stage == "ready" then
+        if rematch.covered and os.clock() - (rematch.begin_at or 0) >= BEGIN_COVER_MAX then cover_down("after " .. BEGIN_COVER_MAX .. " s") end
         local pawn = rematch_game.pawn()
         if not pawn then rematch.pawn_seen, rematch.pawn_since = false, nil; return end
         if rematch.pawn_seen then return end
+        -- The old world's party can stay, go and come back before the new world (Lost Number's Begin): wait for one
+        -- standing away from where Begin was pressed.
+        if rematch.from and not far_from(rematch_game.location(), rematch.from)
+            and os.clock() - (rematch.begin_at or 0) < NEW_WORLD_MAX then
+            rematch.pawn_since = nil
+            return
+        end
         rematch.pawn_since = rematch.pawn_since or now
         if now - rematch.pawn_since < PAWN_SETTLE then return end
         rematch.pawn_seen = true
         local step = rematch_game.step()
         if step == rematch.memory.step then
             rematch.stage = "running"
-            rematch.run = rematch_run.new(rematch.plan, rematch.memory, {game = rematch_game, log = log})
-            log("rematch", "graft loaded", "step " .. tostring(step))
+            rematch.run = rematch_run.new(rematch.plan, rematch.memory,
+                {game = rematch_game, log = log, frames = rematch_run.frame_meter(os.clock)})
+            rematch.run.covered, rematch.covered = rematch.covered, false -- the run takes the cover down
+            log("rematch", "graft loaded", "step " .. tostring(step),
+                rematch.from and (far_from(rematch_game.location(), rematch.from) and "away from Begin" or "near Begin") or "")
         else
             -- Another save was loaded: the rematch is off, and nothing the player saves from now may be undone.
+            cover_down("another save loaded")
             put_back("another save loaded (step " .. tostring(step) .. ")")
         end
         return
@@ -790,11 +1039,38 @@ LoopAsync(PRESS_POLL_MS, function()
         menu_clock = menu_clock + PRESS_POLL_MS / 1000 -- seconds from the loop's own count (os.clock is CPU time)
         ok, err = pcall(tick_rematch, menu_clock)
         if not ok then log("rematch tick error", err) end
+        if again_cover then
+            ok, err = pcall(tend_again_cover)
+            if not ok then
+                again_cover = nil
+                log("again cover error", err)
+                if not (rematch and rematch.covered) then rematch_game.cover(false) end
+            end
+        end
         if pending_start and not menu:busy() then
-            local choice = pending_start
-            pending_start = nil
-            ok, err = pcall(start_rematch, choice)
-            if not ok then log("rematch start error", err) end
+            -- The black goes up at the press, and the graft and backup (7-15 s holding the game thread) wait until it
+            -- has drawn: done first, they left the player's field on screen, almost frozen, 12-15 s before any cover
+            -- (turn 2, 2026-12-05). load_rematch keeps it up; if the start stops before that, it comes down again.
+            if not begin_cover and settings.press == "prompt" and settings.field_load then
+                local covered, cwhy = rematch_game.cover(true)
+                begin_cover = {covered = covered, at = os.clock(), calls = 0}
+                log("rematch", "begin cover", tostring(covered), tostring(cwhy or ""), "at the press",
+                    string.format("t=%.2f", os.clock()))
+            elseif begin_cover then
+                begin_cover.calls = begin_cover.calls + 1
+            end
+            if not begin_cover or not begin_cover.covered
+                or logic.cover_drawn(begin_cover.calls, os.clock() - begin_cover.at) then
+                local choice, bc = pending_start, begin_cover
+                pending_start, begin_cover = nil, nil
+                if bc then log("rematch", "start under the cover", string.format("t=%.2f", os.clock()), bc.calls .. " calls") end
+                ok, err = pcall(start_rematch, choice)
+                if not ok then log("rematch start error", err) end
+                if bc and bc.covered and not (rematch and rematch.covered) then
+                    local dok, derr = rematch_game.cover(false)
+                    log("rematch", "begin cover down", "the start stopped before the load", tostring(dok), tostring(derr or ""))
+                end
+            end
         end
         if menu:busy() then
             ok, err = pcall(function() menu:tick(menu_clock) end)
@@ -847,6 +1123,55 @@ LoopAsync(PAD_POLL_MS, function()
         end)
         if not ok then log("press key error", err) end
     end)
+    return false
+end)
+
+-- The run's frame meter (rematch_run.frame_meter): one game-thread call at a time, as often as pad B above, from the
+-- load until AFTER_LOG seconds after the cover comes down. The gap between two calls is a frame that held the game
+-- thread: the cover is held through them, and those after the lift are logged.
+local frames_queued = false
+LoopAsync(PAD_POLL_MS, function()
+    local run = rematch and rematch.run
+    if frames_queued or not (run and run:wants_frames()) then return false end
+    frames_queued = true
+    local queued = gate.run(function()
+        frames_queued = false
+        local r = rematch and rematch.run
+        local f = r and r.frames
+        if not f then return end
+        if f.stopped then
+            -- At most one call can be in flight when the meter stops; any more means it did not stop.
+            f.late = f.late + 1
+            log("rematch", "meter call after stop", f.late)
+            return
+        end
+        local t0 = os.clock()
+        f:sample(t0)
+        f.cost = f.cost + (os.clock() - t0)
+        if f.n == 1 then log("rematch", "meter started", string.format("t=%.2f", t0)) end
+    end)
+    if queued == false then frames_queued = false end
+    return false
+end)
+
+-- Return to your game's file steps (put_back_steps): one game-thread call at a time, as often as pad B above.
+local return_queued = false
+LoopAsync(PAD_POLL_MS, function()
+    if not returning or return_queued then return false end
+    return_queued = true
+    local queued = gate.run(function()
+        return_queued = false
+        local ok, err = pcall(put_back_steps)
+        if not ok then
+            -- Stop stepping: the ticket stays, so the files go back at the next start if not before.
+            log("return steps error", err)
+            local r = returning
+            returning = nil
+            if r and r.covered then uncover("error") end
+            menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(err)), {texts.CLOSE})
+        end
+    end)
+    if queued == false then return_queued = false end
     return false
 end)
 

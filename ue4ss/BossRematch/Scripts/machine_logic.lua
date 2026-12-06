@@ -138,4 +138,14 @@ function M.unlocked(has_flag, step)
     return false
 end
 
+-- The black cover is a fade filter: it shows only once a frame has drawn after it went up. Work that holds the game
+-- thread (Begin's graft and backup, 7-15 s; Return's file copies) waits until the loop has come round COVER_DRAW_CALLS
+-- times (separate game-thread calls, frames between them) and COVER_DRAW_S seconds have passed. Turn 2 (2026-12-05):
+-- done in the same call, the black came 12-15 s late at Begin and up to 2.5 s late at Return.
+M.COVER_DRAW_CALLS = 2
+M.COVER_DRAW_S = 0.25
+function M.cover_drawn(calls, elapsed)
+    return calls >= M.COVER_DRAW_CALLS and elapsed >= M.COVER_DRAW_S
+end
+
 return M

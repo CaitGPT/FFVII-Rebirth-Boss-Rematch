@@ -86,6 +86,38 @@
    [
     "^stfHubGroup_.*VRSummon|_VROpen_",
     "summon battles unlocked at Chadley"
+   ],
+   [
+    "^stfHubGroup_[A-Z]+_(VRCource_\\d|SummonAll|AreaReport_\\d|ReportAll|ExBattle|ExSubjugation|Subjugation_\\d|Craft_\\d)_(Open|Clear)$",
+    "HubGroup.csv results for the player's own progress: combat simulator Region Intel courses (Usage 3: the 'Combat Simulator Updated' banner), summons, region reports (Usage 1, report actions), Chadley's extra battles and calls (actCmn_Chadley_PV*), fiend intel, transmuter recipes. Taken from a checkpoint that lacks them, the game set them again and announced each one (owner, 2026-12-04: Region Intel banners after Demon Gate and Lost Number). Towers, StoryPoint, field BGM and lifespring steps stay the story's: they follow world objects"
+   ],
+   [
+    "^stfChadleyCall_[A-Z]+_AnyVRCource_Open$|^stfComn_ChadleyVR_",
+    "Chadley's call when a region's first simulator course opens, and the simulator's first use"
+   ],
+   [
+    "^stfBattleReport_",
+    "battle reports opened, new and read"
+   ],
+   [
+    "^stfCOL_Is(Encount|Assess|MCOM\\d+)_\\d+_Clear$",
+    "ColosseumCondition.csv results: the game sets these after a battle once the player's own enemy encounter and assessment counts for an area are met, and each opens a Region Intel simulator course (COL30_<region>_05/06/07). Taken as 0 from a checkpoint, the first fight in a rematch set them again and announced each one: 'Combat Simulator Updated to Ver. 3.3.3 / <Region> Region Intel: Level N' after Demon Gate, Lost Number and the Reno and Rude opening fight (owner, 2026-12-05). The nine announced courses are exactly those the player had and the checkpoint lacked"
+   ],
+   [
+    "^stfWorldReport_(New|Start|Visit|Finish|Chadlie)_(GRASA_0(19|23|31)|JUNOA_0(10|26)|CORLA_0(04|19|31)|GONGA_0(10|20|26)|CSMOA_0(19|30|31)|NIBLA_0(21|25))$",
+    "World Intel entries (WorldReport.csv) whose view condition is a HubGroup result the player keeps (Craft_N_Open, report type 7, and ExBattle_Open, type 8 = Classified Intel). With the view condition from the player and these from a checkpoint without them, the game opened and announced the region's entries after a fight there: 'World Intel: Excavation Intel: Island Base' and 'Classified Intel: Avian Tyrant' at Lost Number (Nibel; NIBLA_21 and NIBLA_25; coordinator's audit 2026-12-05). Every entry whose ViewFlag matches a player rule, except GRASA_10_Media (the Quest menu release)"
+   ],
+   [
+    "^stfArea(1200_Hub(4_03|5_02)|1300_Hub2_04|2200_Hub(1_03|4_03)|2400_Hub(2_04|4_04)|2500_Hub(4_04|6_05)|2600_Hub4_03|(1200|1300|2200|2400|2500|2600)_HubEx_00)_Clear$",
+    "Hub.csv clear flags of the excavation sites and Classified Intel hubs whose World Intel entries and HubGroup Craft_N_Open/ExBattle_Open results the player keeps (the 16 Hub rows naming those WorldReport entries). With the site open from the player and its Clear from a checkpoint that predates the region, the game added the site again and announced it: 'World Intel / Excavation Intel: Island Base / New excavation site located.' ($menu_field_worldreport_notice_add_craft_point) after the Lost Number win, with 6d38bf6 installed (follow-up recording 2026-12-05 03:23:56Z). Other hubs (towers, lifesprings, chocobo stops) stay the story's"
+   ],
+   [
+    "^stfAreaReport_(View|Unread)_[A-Z]+_\\d+$|^stfVRBattle_Complete_ALL$",
+    "region reports shown and read (AreaReport.csv), set with the HubGroup AreaReport results above, and every simulator course cleared"
+   ],
+   [
+    "^stfWorldReport_Complete_ALL$|^stfWorldMap_(Subjugation|MoogleGame)_(Clear|Complete)$|^stfWorldMap_MoogleShop_Release_",
+    "the world-wide completion results (all intel, all fiend intel, all Moogle missions) and the Moogle shop's ranks"
    ]
   ],
   "story_first": [

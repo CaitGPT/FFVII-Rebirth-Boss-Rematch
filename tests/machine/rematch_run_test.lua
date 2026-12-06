@@ -396,3 +396,213 @@ do
     g.pawn_up = true; r:tick(0)
     eq(table.concat(calls, ","), "cover up", "no camera for a refused placement")
 end
+
+-- 12. Streaming (follow-up recording, 2026-12-05: Lost Number's old world stayed on screen, frozen, 24 s after the
+--     arrival settled): the cover stays until the streaming-level counts have held STREAM_QUIET seconds with the visible
+--     levels within STREAM_GAP of those that should be loaded, or STREAM_MAX seconds of standing; a memory without an
+--     arrival point holds it in "reveal" the same way, until a scene takes the pawn or the battle starts.
+do
+    local w = run.stream_watch(nil)
+    eq(w:settled(0), true, "nothing to read: settled at once")
+    local s = {sig = "300/10/40", visible = 10, should = 40}
+    w = run.stream_watch(function() return s end)
+    eq(w:settled(0), false, "first read"); eq(w:settled(run.STREAM_QUIET + 1), false, "the gap is open")
+    s = {sig = "300/39/40", visible = 39, should = 40}
+    eq(w:settled(10), false, "gap closed, counts just changed")
+    eq(w:settled(10 + run.STREAM_QUIET - 1), false, "not quiet long enough")
+    eq(w:settled(10 + run.STREAM_QUIET), true, "streamed in")
+    local unread = run.stream_watch(function() return nil end)
+    eq(unread:settled(0), false, "unreadable: never settled by itself")
+
+    -- The arrival holds the cover until streamed in.
+    local g = fake()
+    local covers, at_now = {}, nil
+    local m = {spec = golem.spec, phases = golem.phases, arrive = {x = 1000, y = 2000, z = 300}}
+    g.cover = function(on) covers[#covers + 1] = on; return true end
+    g.teleport = function(at) at_now = {x = at.x, y = at.y, z = at.z + 90}; return true end
+    g.location = function() return at_now end
+    local st = {sig = "300/5/40", visible = 5, should = 40}
+    g.streaming = function() return st end
+    local r = run.new({phase = 1, difficulty = "Easy"}, m, {game = g})
+    g.pawn_up = true
+    eq(r:tick(0), "arrive", "arriving"); eq(r:tick(1), "arrive", "standing")
+    eq(r:tick(1 + run.ARRIVE_SETTLE), "arrive", "stood, but the area hasn't streamed in"); eq(#covers, 1, "cover still up")
+    st = {sig = "300/40/40", visible = 40, should = 40}
+    eq(r:tick(6), "arrive", "streamed, not quiet yet")
+    eq(r:tick(6 + run.STREAM_QUIET), "field", "streamed in: cover down"); eq(covers[2], false, "cover down")
+
+    -- Never settles: STREAM_MAX seconds of standing.
+    g = fake(); covers, at_now = {}, nil
+    g.cover = function(on) covers[#covers + 1] = on; return true end
+    g.teleport = function(at) at_now = {x = at.x, y = at.y, z = at.z + 90}; return true end
+    g.location = function() return at_now end
+    g.streaming = function() return nil end
+    r = run.new({phase = 1, difficulty = "Easy"}, m, {game = g})
+    g.pawn_up = true; r:tick(0); r:tick(1)
+    eq(r:tick(1 + run.STREAM_MAX - 1), "arrive", "still waiting")
+    eq(r:tick(1 + run.STREAM_MAX), "field", "STREAM_MAX: down anyway"); eq(covers[2], false, "cover down")
+
+    -- No arrival point, covered from Begin: "reveal" until a scene takes the pawn.
+    g = fake(); covers = {}
+    g.cover = function(on) covers[#covers + 1] = on; return true end
+    g.streaming = function() return {sig = "1/0/9", visible = 0, should = 9} end
+    r = run.new({phase = 1, difficulty = "Easy"}, {spec = golem.spec, phases = golem.phases}, {game = g})
+    r.covered = true
+    g.pawn_up = true
+    eq(r:tick(0), "reveal", "held under the cover"); eq(r:tick(5), "reveal", "still held")
+    g.pawn_up = false
+    eq(r:tick(6), "field", "a scene took the pawn: cover down"); eq(covers[1], false, "cover down")
+end
+
+-- 13. The arrival's note names the rule that ended it (turn 2, 2026-12-05: all three said only "streaming not
+--     settled", though the memory's scene or lead-in battle had begun).
+do
+    local m = {spec = golem.spec, phases = golem.phases, arrive = {x = 1000, y = 2000, z = 300, yaw = 90}}
+    local function arrival(setup)
+        local g, lines, at_now = fake(), {}, nil
+        g.cover = function() return true end
+        g.teleport = function(at) at_now = {x = at.x, y = at.y, z = at.z + 90}; return true end
+        g.location = function() return at_now end
+        -- Never settles: the counts keep moving, with the gap closed (Lost Number's Fight again, cover turn 3).
+        local n = 0
+        g.streaming = function() n = n + 1; return {sig = "300/9/9#" .. n, visible = 9, should = 9} end
+        local r = run.new({phase = 1, difficulty = "Easy"}, m, {game = g,
+            log = function(_, what, why) if what == "arrival settled" or what == "arrival not settled" then lines[#lines + 1] = why end end})
+        g.pawn_up = true
+        r:tick(0)
+        setup(g, function() at_now = nil end)
+        return r, lines
+    end
+    local r, lines = arrival(function(g) g.battle = true end)
+    eq(r:tick(1), "field", "battle"); eq(lines[1], "the battle began", "battle named")
+    r, lines = arrival(function(_, gone) gone() end)
+    eq(r:tick(1), "field", "scene"); eq(lines[1], "a scene took the party", "scene named")
+    r, lines = arrival(function() end)
+    eq(r:tick(1), "arrive", "standing from here")
+    eq(r:tick(1 + run.STREAM_MAX - 0.5), "arrive", "not yet STREAM_MAX of standing")
+    eq(r:tick(1 + run.STREAM_MAX), "field", "STREAM_MAX of standing")
+    eq(lines[1], "stood " .. run.STREAM_MAX .. " s, streaming not settled", "the time limit named")
+end
+
+-- 13b. The gap still open at STREAM_MAX (cover turn 3, 2026-12-06: Lost Number's first arrival lifted at 30 s with 249 of
+--      296 levels visible, onto the player's own field): the cover stays for the scene, the battle, the gap or ARRIVE_MAX.
+do
+    local m = {spec = golem.spec, phases = golem.phases, arrive = {x = 1000, y = 2000, z = 300}}
+    local function arrival()
+        local g, lines, covers, at_now = fake(), {}, {}, nil
+        local st = {sig = "297/249/296", visible = 249, should = 296}
+        g.cover = function(on) covers[#covers + 1] = on; return true end
+        g.teleport = function(at) at_now = {x = at.x, y = at.y, z = at.z + 90}; return true end
+        g.location = function() return at_now end
+        g.streaming = function() return st end
+        local r = run.new({phase = 1, difficulty = "Easy"}, m, {game = g,
+            log = function(_, what, why) if what == "arrival settled" or what == "arrival not settled" then lines[#lines + 1] = why end end})
+        g.pawn_up = true
+        r:tick(0)
+        return r, lines, covers, g, function(s) st = s end, function() at_now = nil end
+    end
+    local r, lines, covers = arrival()
+    eq(r:tick(1), "arrive", "standing")
+    eq(r:tick(1 + run.STREAM_MAX), "arrive", "STREAM_MAX of standing, gap open: still covered"); eq(#covers, 1, "cover up")
+    eq(r:tick(run.ARRIVE_MAX - 1), "arrive", "still covered before ARRIVE_MAX")
+    eq(r:tick(run.ARRIVE_MAX), "field", "ARRIVE_MAX: down"); eq(covers[2], false, "cover down")
+    eq(lines[1], "after " .. run.ARRIVE_MAX .. " s, levels still not visible", "ARRIVE_MAX named, with the open gap")
+
+    local set, gone
+    r, lines, covers, _, set = arrival()
+    r:tick(1); r:tick(1 + run.STREAM_MAX)
+    set({sig = "330/327/328", visible = 327, should = 328})
+    eq(r:tick(2 + run.STREAM_MAX), "field", "gap closed after STREAM_MAX of standing: down at once")
+    eq(lines[1], "stood " .. run.STREAM_MAX .. " s, streaming not settled", "the time limit named")
+
+    r, lines, covers, _, _, gone = arrival()
+    r:tick(1); r:tick(1 + run.STREAM_MAX)
+    gone()
+    eq(r:tick(2 + run.STREAM_MAX), "field", "the scene took the party"); eq(lines[1], "a scene took the party", "scene named")
+end
+
+-- 20. The hold (turn 2 audit, 2026-12-05: the cover came down onto the lead-in fight, then 0.3-1.1 s freezes): with a
+--     frame meter, the arrival's cover stays up until HOLD_QUIET seconds pass with no gap of LONG_FRAME, at most
+--     HOLD_MAX; the gaps after the lift are logged once, AFTER_LOG seconds later. Without a meter, it comes down at once.
+do
+    local t = 0
+    local clock = function() return t end
+    local mtr = run.frame_meter(clock)
+    eq(mtr:quiet_for(), 0, "no samples: not quiet")
+    mtr:sample(0); mtr:sample(0.03); mtr:sample(0.06)
+    eq(mtr.last_long, nil, "short gaps"); eq(#mtr.spikes, 0, "no spikes")
+    mtr:sample(0.56)
+    eq(mtr.last_long, 0.56, "a 0.5 s gap is long"); eq(#mtr.spikes, 1, "and a spike")
+    mtr:sample(0.72)
+    eq(#mtr.spikes, 2, "0.16 s: a spike, not long"); eq(mtr.last_long, 0.56, "still the last long one")
+    eq(mtr:quiet_for(1.56), 1.0, "quiet since the long gap")
+    eq(mtr:summary(0.6), "1 gaps >= 0.15 s, longest 0.16 s: +0.1 s 0.16", "summary from a time")
+
+    local m = {spec = golem.spec, phases = golem.phases, arrive = {x = 1000, y = 2000, z = 300, yaw = 90}}
+    local function held(with_meter)
+        t = 0
+        local g, covers, lines, at_now = fake(), {}, {}, nil
+        g.cover = function(on) covers[#covers + 1] = on; return true end
+        g.teleport = function(at) at_now = {x = at.x, y = at.y, z = at.z + 90}; return true end
+        g.location = function() return at_now end
+        local f = with_meter and run.frame_meter(clock) or nil
+        local r = run.new({phase = 1, difficulty = "Easy"}, m, {game = g, frames = f,
+            log = function(_, what, why, a, b) lines[#lines + 1] = {what, why, a, b} end})
+        r.covered = true
+        g.pawn_up = true
+        r:tick(0)
+        return r, g, f, covers, lines
+    end
+    local function line(lines, what) for _, l in ipairs(lines) do if l[1] == what then return l end end end
+
+    -- Without a meter: down at once when the battle begins.
+    local r, g, f, covers, lines = held(false)
+    g.battle = true; eq(r:tick(1), "field", "battle"); eq(covers[#covers], false, "down at once")
+    eq(r:wants_frames(), false, "no meter, no frames")
+
+    -- Hitching: held; down once HOLD_QUIET passes with no long gap.
+    r, g, f, covers, lines = held(true)
+    eq(r:wants_frames(), true, "covered: frames wanted")
+    t = 10; f:sample(10); f:sample(10.6) -- a 0.6 s hitch
+    g.battle = true; t = 10.6; eq(r:tick(1), "field", "battle: field logic goes on")
+    eq(covers[#covers] == false, false, "cover still up: hitching")
+    t = 11.0; f:sample(11.0); r:tick(1.25); eq(covers[#covers] == false, false, "a 0.4 s gap at 11.0: held")
+    t = 12.33; f:sample(12.33); r:tick(1.5); eq(covers[#covers] == false, false, "a 1.33 s gap at 12.33: held")
+    for i = 1, 33 do t = 12.33 + i * 0.03; f:sample(t) end -- 30 ms frames to 13.32
+    r:tick(1.75); eq(covers[#covers] == false, false, "0.99 s quiet: still held")
+    t = 13.35; f:sample(t); r:tick(2)
+    eq(covers[#covers], false, "1.02 s with no long gap: down")
+    local l = line(lines, "cover down after the hold")
+    eq(l ~= nil, true, "noted"); eq(l[3], "held 2.8 s", "held time")
+    eq(l[4], "3 gaps >= 0.15 s, longest 1.33 s: +0.0 s 0.60, +0.4 s 0.40, +1.7 s 1.33", "the gaps in the hold")
+    eq(r:wants_frames(), true, "frames after the lift")
+    t = 13.35 + run.AFTER_LOG - 1; r:tick(3); eq(line(lines, "frames after the lift"), nil, "not yet")
+    t = 13.35 + run.AFTER_LOG; r:tick(4)
+    eq(line(lines, "frames after the lift")[2], "0 gaps >= 0.15 s, longest 0.00 s", "logged once")
+    eq(r:wants_frames(), false, "done")
+    local st = line(lines, "meter stopped")
+    eq(st[2], run.AFTER_LOG .. " s after the lift", "the meter says it stopped, and why")
+    eq(st[3], string.format("%d calls, 0.0 ms of game-thread time in them", f.n), "with its calls and cost")
+    local n_notes = #lines
+    r:stop_frames("again"); r:tick(5)
+    eq(#lines, n_notes, "stops once, nothing after")
+
+    -- Stopped early (Return or Fight again before AFTER_LOG): no more frames wanted.
+    r, g, f, covers, lines = held(true)
+    eq(r:wants_frames(), true, "covered")
+    r:stop_frames("Return to your game")
+    eq(r:wants_frames(), false, "stopped"); eq(line(lines, "meter stopped")[2], "Return to your game", "named")
+
+    -- Hitching on and on: down after HOLD_MAX.
+    r, g, f, covers, lines = held(true)
+    t = 20; f:sample(20); g.battle = true; r:tick(1)
+    for i = 1, 12 do t = 20 + i * 0.5; f:sample(t); r:tick(1 + i * 0.25) end
+    eq(covers[#covers], false, "down after HOLD_MAX")
+    eq(line(lines, "cover down after the hold")[2], "after " .. run.HOLD_MAX .. " s, still hitching", "named")
+
+    -- No samples at all (the meter loop not running): down after HOLD_QUIET.
+    r, g, f, covers, lines = held(true)
+    t = 30; g.battle = true; r:tick(1); eq(covers[#covers] == false, false, "held")
+    t = 31; r:tick(1.25); eq(covers[#covers], false, "no samples: down after HOLD_QUIET")
+    eq(line(lines, "cover down after the hold")[2], "no frame samples", "named")
+end

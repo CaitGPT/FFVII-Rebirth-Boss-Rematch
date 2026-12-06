@@ -3,6 +3,7 @@
 -- object lacks breaks this game's Lua state, so nothing here is new.
 local w = require("relive_window")
 local graft_build = require("graft_build")
+local sound_reset = require("sound_reset")
 
 local M = {}
 
@@ -31,13 +32,22 @@ function M.change_chapter(row)
 end
 
 local engine
+-- M.pawn_why(): why the last M.pawn() answered as it did: the pawn's class name (as read once per address by
+-- party_class), "no pawn" or "no engine". For party_watch's log only.
+local last_why = nil
 function M.pawn()
     if not w.valid(engine) then engine = FindFirstOf("GameEngine") end
     local statics = w.cdo(STATICS)
-    if not (w.valid(engine) and statics) then return false end
+    if not (w.valid(engine) and statics) then last_why = "no engine"; return false end
     local pawn = safe(function() return statics:GetPlayerPawn(engine.GameViewport, 0) end)
-    if not w.valid(pawn) then return false end
-    return M.party_class(pawn)
+    if not w.valid(pawn) then last_why = "no pawn"; return false end
+    local party = M.party_class(pawn)
+    last_why = M.pawn_class_name()
+    return party
+end
+
+function M.pawn_why()
+    return last_why
 end
 
 -- Whether a pawn is a party character (PC0000 Cloud...) or what they ride (VE0009...): the title screen has a pawn of
@@ -52,14 +62,27 @@ function M.class_name(o)
     return safe(function() return c:GetFName():ToString() end)
 end
 
-local class_of = {address = nil, party = false}
+local class_of = {address = nil, party = false, name = nil}
 function M.party_class(pawn)
     local address = safe(function() return pawn:GetAddress() end)
     if address ~= nil and address == class_of.address then return class_of.party end
     local class = M.class_name(pawn) or ""
     class_of.address = address
+    class_of.name = class ~= "" and class or "unnamed class"
     class_of.party = class:match("^PC%d%d%d%d_") ~= nil or class:match("^VE%d%d%d%d_") ~= nil
     return class_of.party
+end
+
+-- The class name party_class last read (with the address it was read at, as a hex string), for the log.
+function M.pawn_class_name()
+    local a = class_of.address
+    return tostring(class_of.name) .. (a and string.format(" @%x", a) or "")
+end
+
+-- The address of the pawn M.pawn() last answered for (read right after a true M.pawn()), to tell a new world's pawn
+-- from the one before a load.
+function M.pawn_address()
+    return class_of.address
 end
 
 M.in_battle = w.in_battle
@@ -186,18 +209,90 @@ local function pawn_actor()
     return pawn
 end
 
+local function player_controller()
+    if not w.valid(engine) then engine = FindFirstOf("GameEngine") end
+    local statics = w.cdo(STATICS)
+    if not (w.valid(engine) and statics) then return nil end
+    local pc = safe(function() return statics:GetPlayerController(engine.GameViewport, 0) end)
+    return w.valid(pc) and pc or nil
+end
+
+-- The cover is two layers. The game's loading screen alone came up late and went early (follow-up recording,
+-- 2026-12-05): 1.3 s (Demon Gate) and 3.4 s (Reno and Rude, over the post-fight scene) after it was asked for, and the
+-- game takes it down itself once a load ends, while a native field load shows the last frame of the old world, frozen
+-- and fading (Lost Number's Begin: 40 s). Under it, a black fade filter of the game's own (UEndMenuAPI.AddFadeFilter,
+-- the overlay its menus fade with): on at once and off at once, above the field and its HUD, under the loading screen's
+-- spinner (ZOrder 1000), and it stays until we take it down. The Story Steps core holds the same filter under its
+-- location jumps (seen in the game, CSP 2026-12-01: 9000 hid the spinner, 1000 kept it).
+local BLACK, BLACK_ZORDER, BLACK_RGBA = "BossRematchBlack", 1000, {R = 0, G = 0, B = 0, A = 1}
+local black_up = false
+
+-- The voice category after our loading screen (sound_reset.lua): reset once whenever a cover that raised it ends.
+local SEAD_STATICS = "/Script/SQEXSEAD.Default__SQEXSEADStatics"
+M.sound = sound_reset.new{
+    reset = function(fade)
+        local st = w.cdo(SEAD_STATICS)
+        if not st then return false, "no SEAD statics" end
+        local ok, err = pcall(function() st:ResetAllCategoryTemporarySettings(fade) end)
+        return ok, ok and nil or tostring(err)
+    end,
+}
+-- A way out that ends the cover without cover(false) (the title way): the reset still owed, if any.
+function M.sound_settle(why) return M.sound:ended(why) end
 function M.cover(on)
     local m = w.cdo(MENU_API)
     if not m then return false, "no menu API" end
-    local ok, err
     if on then
         local p = pawn_actor()
         if not p then return false, "no pawn" end
-        ok, err = pcall(function() m:ShowLoadingScreen(p, FName("None"), false) end)
-    else
-        ok, err = pcall(function() m:HideLoadingScreen() end)
+        local bok, berr = true, nil
+        if not black_up then
+            local pc = player_controller()
+            if pc then
+                bok, berr = pcall(function()
+                    m:AddFadeFilter(pc, FName(BLACK), BLACK_ZORDER, BLACK_RGBA, BLACK_RGBA, 0.0, false, false)
+                end)
+                black_up = bok
+            else
+                bok, berr = false, "no player controller"
+            end
+        end
+        local ok, err = pcall(function() m:ShowLoadingScreen(p, FName("None"), false) end)
+        if ok then M.sound:raised() end
+        if ok and bok then return true end
+        return ok or bok, "loading screen " .. (ok and "ok" or tostring(err)) .. "; black " .. (bok and "ok" or tostring(berr))
     end
-    return ok, ok and nil or tostring(err)
+    local bok, berr = pcall(function() m:RemoveFadeFilter(FName(BLACK), 0) end)
+    black_up = false
+    local ok, err = pcall(function() m:HideLoadingScreen() end)
+    M.sound:ended("cover down")
+    if ok and bok then return true end
+    return false, "loading screen " .. (ok and "ok" or tostring(err)) .. "; black " .. (bok and "ok" or tostring(berr))
+end
+
+-- The pawn's world's streaming levels: {total, visible, should, sig}, or nil (no pawn, or not readable). The Story
+-- Steps core reads the same calls to know an area has streamed in (seen in the game, CSP 2026-11-25). Each call walks
+-- ~300 levels: read at most once a second.
+function M.streaming()
+    local p = pawn_actor()
+    local world = p and safe(function() return p:GetWorld() end) or nil
+    if not w.valid(world) then return nil end
+    local arr = safe(function() return world.StreamingLevels end)
+    if not arr then return nil end
+    local s = {total = 0, visible = 0, should = 0}
+    local ok = pcall(function()
+        arr:ForEach(function(_, e)
+            local l = e:get()
+            if w.valid(l) then
+                s.total = s.total + 1
+                if safe(function() return l:IsLevelVisible() end) == true then s.visible = s.visible + 1 end
+                if safe(function() return l:ShouldBeLoaded() end) == true then s.should = s.should + 1 end
+            end
+        end)
+    end)
+    if not ok then return nil end
+    s.sig = string.format("%d/%d/%d", s.total, s.visible, s.should)
+    return s
 end
 
 -- The party's place now: {x, y, z}, or nil.
@@ -298,13 +393,15 @@ end
 -- The title's "press any button" splash: UEndTitleMenu.OnPressedAnyButton (reflected; reads no input, found offline
 -- 2026-11-28). For the way by the title, when the field load isn't available. Pressing it is when the game checks its
 -- save slots ("Checking saved data...", 2026-12-03), so the title's Continue offers whatever is newest at that moment.
-function M.title_splash_shown()
-    local m = FindFirstOf("EndTitleMenu")
+-- m: the splash main.lua's watch caught (title_watch.lua). Without one these search the object array, which held the
+-- game thread for a few hundred ms (stall A/B 2, 2026-12-06): main.lua always passes it.
+function M.title_splash_shown(m)
+    m = m or FindFirstOf("EndTitleMenu")
     return w.valid(m) and safe(function() return m:IsVisible() end) == true
 end
 
-function M.press_title_splash()
-    local m = FindFirstOf("EndTitleMenu")
+function M.press_title_splash(m)
+    m = m or FindFirstOf("EndTitleMenu")
     if not w.valid(m) or safe(function() return m:IsVisible() end) ~= true then return false, "no title splash" end
     local ok, err = pcall(function() m:OnPressedAnyButton() end)
     return ok, ok and nil or tostring(err)

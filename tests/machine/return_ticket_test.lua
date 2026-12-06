@@ -98,3 +98,26 @@ os.remove(ret .. "\\ff7rebirth013.sav")
 local ok7, err = rt.restore(ret, mod)
 eq(ok7, false, "restore refused with a backup missing"); assert(err:find("ff7rebirth013"), err)
 assert(rt.pending(ret), "ticket kept")
+
+-- 7. The same restore in steps (Return to your game: the game draws frames between them). One file per copy step,
+--    one set-aside step, one file per check step, the close, the same result, and done stays done.
+put(ret .. "\\ff7rebirth013.sav", original["ff7rebirth013.sav"]) -- the backup test 6 removed
+put(saves .. "\\ff7rebirth000.sav", "the rematch's autosave")
+put(saves .. "\\ff7rebirth027.sav", "another save made during the rematch")
+local r = rt.restorer(ret, mod)
+local steps, done, ok11, res11 = 0, false, nil, nil
+while not done do
+    steps = steps + 1
+    done, ok11, res11 = r:step()
+    if not done and steps == 3 then eq(get(saves .. "\\ff7rebirth027.sav"), "another save made during the rematch", "nothing set aside yet") end
+end
+assert(ok11, res11)
+eq(steps, 1 + 5 + 1 + 5 + 1, "open, 4 files + end, set-aside, 4 checks + end, close")
+eq(res11.restored, 1, "stepped: files restored"); eq(res11.set_aside, 1, "stepped: created file set aside")
+check_original("after the stepped return")
+assert(not rt.pending(ret), "stepped: ticket removed")
+local d2, ok12, res12 = r:step()
+assert(d2 and ok12 and res12 == res11, "done stays done")
+local d3, ok13, none13 = rt.restorer(ret, mod):step()
+assert(d3 and ok13); eq(none13, "nothing_pending", "stepped: nothing pending")
+rt.clear(mod)

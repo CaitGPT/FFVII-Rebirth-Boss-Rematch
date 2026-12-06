@@ -171,52 +171,88 @@ end
 
 -- Put every file back as it was, set aside save files the rematch created, and close the ticket. In the game (at the
 -- title) the marker becomes state=restored until the player's save is loaded; at start (at_start) it is cleared.
+--
+-- The same work in steps (M.restorer): each step() handles one save file (compare, and rewrite if it differs), the
+-- set-aside, one file's final check, or the close. Each file is ~23 MB, and the whole restore reads ~2.5 GB, which
+-- froze the picture for 7-9 s when it ran in one game-thread call (Return to your game, 2026-12-04). In steps, the
+-- game draws frames between them. The order and every check are those of M.restore, which runs the steps to the end.
+-- step() -> done, ok, result: done false while more steps remain; once done, ok and result are restore's.
+function M.restorer(return_dir, marker_dir, at_start)
+    local r = { phase = "open", i = 0, restored = 0, set_aside = 0, listed = {} }
+    local t
+    local function finish(ok, result) r.phase, r.ok, r.result = "done", ok, result; return true, ok, result end
+    function r:step()
+        if self.phase == "done" then return true, self.ok, self.result end
+        if self.phase == "open" then
+            t = M.read_ticket(return_dir)
+            if not t then return finish(true, "nothing_pending") end
+            self.phase, self.i, self.total = "copy", 0, #t.files
+            return false
+        end
+        local save_dir = t.save_dir
+        if self.phase == "copy" then
+            self.i = self.i + 1
+            local f = t.files[self.i]
+            if not f then self.phase = "aside"; return false end
+            self.listed[f.name] = true
+            local data = read(join(return_dir, f.name))
+            if not data or #data ~= f.size then return finish(false, "backup missing or wrong size: " .. f.name) end
+            if read(join(save_dir, f.name)) ~= data then
+                local ok, err = write_checked(join(save_dir, f.name), data)
+                if not ok then return finish(false, err) end
+                self.restored = self.restored + 1
+            end
+            return false
+        end
+        if self.phase == "aside" then
+            -- A save file that wasn't there before the rematch came from it: moved into the return folder, not deleted.
+            for _, name in ipairs(M.save_files(save_dir)) do
+                if not self.listed[name] then
+                    local target = join(return_dir, "created-" .. tostring(t.time) .. "-" .. name)
+                    local ok, err = os.rename(join(save_dir, name), target)
+                    if not ok then return finish(false, "set aside " .. name .. ": " .. tostring(err)) end
+                    self.set_aside = self.set_aside + 1
+                end
+            end
+            self.phase, self.i = "check", 0
+            return false
+        end
+        if self.phase == "check" then
+            -- Check everything once more before the ticket goes.
+            self.i = self.i + 1
+            local f = t.files[self.i]
+            if not f then self.phase = "close"; return false end
+            if read(join(save_dir, f.name)) ~= read(join(return_dir, f.name)) then
+                return finish(false, "still differs after restore: " .. f.name)
+            end
+            return false
+        end
+        -- close
+        local ok, err = os.remove(join(return_dir, M.TICKET))
+        if not ok then return finish(false, "remove ticket: " .. tostring(err)) end
+        if marker_dir then
+            local m = M.read_marker(marker_dir)
+            if at_start or not m or m.unparsed then
+                M.clear(marker_dir)
+            else
+                m.state = "restored"
+                local wok, werr = write_marker(marker_dir, m)
+                if not wok then return finish(false, "marker: " .. tostring(werr)) end
+            end
+        end
+        for _, f in ipairs(t.files) do os.remove(join(return_dir, f.name)) end
+        os.remove(join(return_dir, M.README)) -- it explains the backups, which are gone now
+        return finish(true, { restored = self.restored, set_aside = self.set_aside, files = #t.files })
+    end
+    return r
+end
+
 function M.restore(return_dir, marker_dir, at_start)
-    local t = M.read_ticket(return_dir)
-    if not t then return true, "nothing_pending" end
-    local save_dir = t.save_dir
-    local listed, restored = {}, 0
-    for _, f in ipairs(t.files) do
-        listed[f.name] = true
-        local data = read(join(return_dir, f.name))
-        if not data or #data ~= f.size then return false, "backup missing or wrong size: " .. f.name end
-        if read(join(save_dir, f.name)) ~= data then
-            local ok, err = write_checked(join(save_dir, f.name), data)
-            if not ok then return false, err end
-            restored = restored + 1
-        end
+    local r = M.restorer(return_dir, marker_dir, at_start)
+    while true do
+        local done, ok, result = r:step()
+        if done then return ok, result end
     end
-    -- A save file that wasn't there before the rematch came from it: moved into the return folder, not deleted.
-    local set_aside = 0
-    for _, name in ipairs(M.save_files(save_dir)) do
-        if not listed[name] then
-            local target = join(return_dir, "created-" .. tostring(t.time) .. "-" .. name)
-            local ok, err = os.rename(join(save_dir, name), target)
-            if not ok then return false, "set aside " .. name .. ": " .. tostring(err) end
-            set_aside = set_aside + 1
-        end
-    end
-    -- Check everything once more before the ticket goes.
-    for _, f in ipairs(t.files) do
-        if read(join(save_dir, f.name)) ~= read(join(return_dir, f.name)) then
-            return false, "still differs after restore: " .. f.name
-        end
-    end
-    local ok, err = os.remove(join(return_dir, M.TICKET))
-    if not ok then return false, "remove ticket: " .. tostring(err) end
-    if marker_dir then
-        local m = M.read_marker(marker_dir)
-        if at_start or not m or m.unparsed then
-            M.clear(marker_dir)
-        else
-            m.state = "restored"
-            local wok, werr = write_marker(marker_dir, m)
-            if not wok then return false, "marker: " .. tostring(werr) end
-        end
-    end
-    for _, f in ipairs(t.files) do os.remove(join(return_dir, f.name)) end
-    os.remove(join(return_dir, M.README)) -- it explains the backups, which are gone now
-    return true, { restored = restored, set_aside = set_aside, files = #t.files }
 end
 
 -- At game start, before anything is loaded: a pending marker left by a crash restores; a restored one (or one whose
