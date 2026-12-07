@@ -35,6 +35,8 @@ Lifeclinger starts at the altar; walk on, crawl through the whispers, and the fi
 **Compatibility.** Chapter Select Plus works alongside (with both installed, Relive Memories follows their shared
 Story Steps core's rules). With Biome Randomizer on, the game crashed in both Jenova Lifeclinger fights we tried; with
 it off, the fight and the finale ran cleanly. Until we know more, turn Biome Randomizer off for the finale's memories.
+The native helper finds the game code it needs by name, so it works on any build of the game; if it can't find
+something, that part stays off and the mod says why.
 
 **Known issues.**
 

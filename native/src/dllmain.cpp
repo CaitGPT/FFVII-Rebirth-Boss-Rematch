@@ -1,7 +1,7 @@
 // Boss Rematch Native: an in-memory difficulty override for Boss Rematch's Lua side.
 //
-// A UE4SS C++ mod, built for UE4SS 3.0.1. Every difficulty check in the game calls GetDifficulty(bool ignoreOverride)
-// (Epic 1.005: 0x140C215E8), found here by the byte signature tools/live/difficulty_live.py uses. It reads G = *global;
+// A UE4SS C++ mod, built for UE4SS 3.0.1. Every difficulty check in the game calls GetDifficulty(bool ignoreOverride),
+// found here by name through the address map library on any build of the game (sites.hpp). It reads G = *global;
 // G+0xBC9/+0xBCA is a TOptional<EDifficulty> (value, then is-set flag) that the game's own Colosseum/VR code sets and
 // resets. Setting it makes the game play that difficulty without touching the player's Options value or any file;
 // clearing the flag brings the player's difficulty back. Proven in the game 2026-11-25 by writing the bytes from outside.
@@ -18,26 +18,26 @@
 #include <mutex>
 #include <string>
 
-#include "action_runner.hpp"
-#include "field_load.hpp"
-#include "getter_scan.hpp"
+#include "sites.hpp"
 
 namespace BossRematchNative
 {
     struct State
     {
+        // Each part's code is found once, by name, at UE4SS's init (sites.hpp; reads code only).
         std::once_flag scanned;
-        GetterMatch match{};
+        Sites::Difficulty difficulty{};
         bool found{};
         std::string status{"not scanned"};
-        // The Action runner (action_runner.hpp): checked once, at UE4SS's init (reads code only).
+        // The Action runner.
         std::once_flag action_checked;
-        const Action::Build* action_build{};
+        Sites::Action action{};
+        bool action_found{};
         std::string action_status{"not checked"};
-        // The field load (field_load.hpp): checked once, like the runner; then one load at a time.
+        // The field load; then one load at a time.
         std::once_flag field_checked;
-        const FieldLoad::Build* field_build{};
-        FieldLoad::Targets field{};
+        Sites::Field field{};
+        bool field_found{};
         std::string field_status{"not checked"};
         int field_phase{}; // 0 idle, 2 loading (LoadRequest sent; FieldLoadTick finishes it)
         std::mutex trace_lock;
@@ -109,6 +109,17 @@ namespace BossRematchNative
         return text;
     }
 
+    // An address in the game's image as an RVA, for the trace.
+    std::string rva(uintptr_t address) { return hex(br_addr::rva_of(address)); }
+
+    // The game build, for the trace and BossRematchNativeActionStatus: the two 1.005 copies by name; any other build
+    // works the same way.
+    std::string build_name()
+    {
+        const auto b = br_addr::current_build();
+        return b == br_addr::Build::Unknown ? "other" : br_addr::build_name(b);
+    }
+
     // One line to native-trace.txt in the mod's folder (dlls\..), opened and closed each time so a crash leaves it.
     // Rare: the build check and each action run.
     void trace(const std::string& line)
@@ -137,93 +148,61 @@ namespace BossRematchNative
         std::fclose(out);
     }
 
-    uintptr_t image_base() { return reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr)); }
-    uintptr_t at_va(uint64_t va) { return image_base() + static_cast<uintptr_t>(va - Action::ImageBase); }
+    // The code searches (sites.hpp) under __try, in case reading the image faults: no C++ objects here (MSVC C2712).
+    void find_difficulty() { g_state->found = Sites::FindDifficulty(g_state->difficulty, g_state->status); }
+    void find_action() { g_state->action_found = Sites::FindAction(g_state->action, g_state->action_status); }
+    void find_field() { g_state->field_found = Sites::FindField(g_state->field, g_state->field_status); }
+    bool guarded_find(void (*find)())
+    {
+        __try
+        {
+            find();
+            return true;
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER)
+        {
+            return false;
+        }
+    }
 
-    // Which supported build this is, and whether its runner's code is exactly as read offline. Code reads only.
+    // The Action runner, found by name and checked (sites.hpp). Code reads only.
     void check_action()
     {
         std::call_once(g_state->action_checked, [] {
-            const uintptr_t base = image_base();
-            int32_t lfanew{};
-            uint32_t stamp{}, size{};
-            if (!base || !read_mem(base + 0x3C, lfanew) || !read_mem(base + lfanew + 8, stamp) ||
-                !read_mem(base + lfanew + 0x18 + 0x38, size))
+            if (!guarded_find(&find_action))
             {
-                g_state->action_status = "the game executable's header was not readable";
+                g_state->action_found = false;
+                g_state->action_status = "reading the game's code faulted";
             }
-            else
-            {
-                const Action::Build* build{};
-                for (const auto& b : Action::Builds)
-                    if (b.stamp == stamp && b.image_size == size) build = &b;
-                if (!build)
-                {
-                    g_state->action_status = "unsupported game build (PE time stamp " + hex(stamp) + ", image size " +
-                                             hex(size) + "); supported: Epic and Steam 1.005";
-                }
-                else
-                {
-                    uint8_t runner[sizeof Action::RunnerBytes]{}, by_name[Action::ByNameSize]{};
-                    if (!range_ok(at_va(Action::RunnerVa), sizeof runner, false) ||
-                        !guarded_copy(runner, reinterpret_cast<const void*>(at_va(Action::RunnerVa)), sizeof runner) ||
-                        !range_ok(at_va(Action::ByNameVa), sizeof by_name, false) ||
-                        !guarded_copy(by_name, reinterpret_cast<const void*>(at_va(Action::ByNameVa)), sizeof by_name))
-                    {
-                        g_state->action_status = std::string(build->name) + ": the runner's code was not readable";
-                    }
-                    else
-                    {
-                        const std::string why = Action::check_code(*build, runner, by_name);
-                        if (why.empty())
-                        {
-                            g_state->action_build = build;
-                            g_state->action_status = "ok";
-                        }
-                        else
-                        {
-                            g_state->action_status = std::string(build->name) + ": " + why;
-                        }
-                    }
-                }
-            }
-            trace("action runner: " + g_state->action_status);
+            else if (g_state->action_found)
+                g_state->action_status = "ok";
+            const auto& a = g_state->action;
+            trace("action runner (" + build_name() + "): " + g_state->action_status +
+                  (g_state->action_found ? ": RunActionOnLane " + rva(a.runner) + ", RunActionOnLaneName " + rva(a.by_name) +
+                                               ", lane table " + rva(a.lane_table) + ", G " + rva(a.g)
+                                         : std::string()));
         });
     }
 
-    // The field load's build check: the same build as the runner's (by name), then the tick's bytes (code reads only).
+    // The field load, found by name and checked through the pause-menu controller's tick (sites.hpp). Code reads only.
     void check_field()
     {
-        check_action();
         std::call_once(g_state->field_checked, [] {
-            if (!g_state->action_build)
+            if (!guarded_find(&find_field))
             {
-                g_state->field_status = g_state->action_status;
+                g_state->field_found = false;
+                g_state->field_status = "reading the game's code faulted";
             }
-            else
-            {
-                const FieldLoad::Build* build{};
-                for (const auto& b : FieldLoad::Builds)
-                    if (std::string(b.name) == g_state->action_build->name) build = &b;
-                uint8_t tick[FieldLoad::TickSize]{};
-                if (!build)
-                    g_state->field_status = "no field-load table for this build";
-                else if (!range_ok(at_va(FieldLoad::TickVa), sizeof tick, false) ||
-                         !guarded_copy(tick, reinterpret_cast<const void*>(at_va(FieldLoad::TickVa)), sizeof tick))
-                    g_state->field_status = std::string(build->name) + ": the field-load tick was not readable";
-                else
-                {
-                    const std::string why = FieldLoad::check_code(*build, tick, g_state->field);
-                    if (why.empty())
-                    {
-                        g_state->field_build = build;
-                        g_state->field_status = "ok";
-                    }
-                    else
-                        g_state->field_status = std::string(build->name) + ": " + why;
-                }
-            }
-            trace("field load: " + g_state->field_status);
+            else if (g_state->field_found)
+                g_state->field_status = "ok";
+            const auto& f = g_state->field;
+            trace("field load (" + build_name() + "): " + g_state->field_status +
+                  (g_state->field_found ? ": tick " + rva(f.tick) + ", IsSaveBusy " + rva(f.busy) + ", G2 " + rva(f.g2) +
+                                              ", FlowFlag " + rva(f.flow_flag) + ", FireRestart " + rva(f.fire_restart) +
+                                              ", F " + rva(f.f) + ", HidePause " + rva(f.hide_pause) + ", G " + rva(f.g) +
+                                              ", S " + rva(f.s) + ", FieldReset " + rva(f.field_reset) + ", LoadRequest " +
+                                              rva(f.load_request)
+                                        : std::string()));
         });
     }
 
@@ -255,7 +234,7 @@ namespace BossRematchNative
     {
         uintptr_t flow_flag, fire_restart, f, hide_pause, field_reset;
     };
-    // The restart, as the game's own tick does it once a load has succeeded (field_load.hpp, state 2).
+    // The restart, as the game's own tick does it once a load has succeeded (sites.hpp, state 2).
     void call_restart(const RestartCalls* c, void* s, void* ctrl, uintptr_t g_flag, bool* faulted)
     {
         __try
@@ -296,43 +275,22 @@ namespace BossRematchNative
         }
     }
 
-    // Scans the game executable's code sections once, on first need.
+    // The difficulty getter, found by name and checked (sites.hpp) once, on first need. Code reads only.
     void scan()
     {
         std::call_once(g_state->scanned, [] {
-            const auto base = reinterpret_cast<const uint8_t*>(GetModuleHandleW(nullptr));
-            const auto dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
-            if (!base || dos->e_magic != IMAGE_DOS_SIGNATURE)
+            if (!guarded_find(&find_difficulty))
             {
-                g_state->status = "the game executable's image was not found";
-                return;
+                g_state->found = false;
+                g_state->status = "reading the game's code faulted";
             }
-            const auto nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base + dos->e_lfanew);
-            if (nt->Signature != IMAGE_NT_SIGNATURE)
-            {
-                g_state->status = "the game executable's headers were not readable";
-                return;
-            }
-            std::vector<GetterMatch> hits;
-            const IMAGE_SECTION_HEADER* section = IMAGE_FIRST_SECTION(nt);
-            for (WORD i = 0; i < nt->FileHeader.NumberOfSections; ++i, ++section)
-            {
-                if (!(section->Characteristics & IMAGE_SCN_MEM_EXECUTE)) continue;
-                const uint8_t* start = base + section->VirtualAddress;
-                const size_t size = section->Misc.VirtualSize;
-                if (!range_ok(reinterpret_cast<uintptr_t>(start), size, false)) continue;
-                auto found = find_getter(start, size, reinterpret_cast<uint64_t>(start));
-                hits.insert(hits.end(), found.begin(), found.end());
-            }
-            if (hits.size() != 1)
-            {
-                g_state->status = "the difficulty getter's signature matched " + std::to_string(hits.size()) +
-                                  " times in this game build (expected once)";
-                return;
-            }
-            g_state->match = hits[0];
-            g_state->found = true;
-            g_state->status = "ok";
+            else if (g_state->found)
+                g_state->status = "ok";
+            const auto& d = g_state->difficulty;
+            trace("difficulty (" + build_name() + "): " + g_state->status +
+                  (g_state->found ? ": GetDifficulty " + rva(d.getter) + ", global " + rva(d.global) + ", PlayerHard " +
+                                        rva(d.force_hard)
+                                  : std::string()));
         });
     }
 
@@ -346,7 +304,7 @@ namespace BossRematchNative
             return 0;
         }
         uintptr_t g{};
-        if (!read_mem(static_cast<uintptr_t>(g_state->match.global), g))
+        if (!read_mem(g_state->difficulty.global, g))
         {
             why = "the difficulty manager's global was not readable";
             return 0;
@@ -418,7 +376,7 @@ namespace BossRematchNative
         else
             lua.set_nil();
         uint8_t forced{};
-        if (read_mem(static_cast<uintptr_t>(g_state->match.force_hard), forced))
+        if (read_mem(g_state->difficulty.force_hard, forced))
             lua.set_bool(forced != 0);
         else
             lua.set_nil();
@@ -437,13 +395,13 @@ namespace BossRematchNative
             std::floor(number) != number)
             return fail(lua, "the FName's comparison index or number is out of range");
         check_action();
-        if (!g_state->action_build) return fail(lua, g_state->action_status);
+        if (!g_state->action_found) return fail(lua, g_state->action_status);
         uintptr_t g{}, registry{};
-        if (!read_mem(at_va(g_state->action_build->g_va), g) || !g) return fail(lua, "the game's action registry is not up yet");
+        if (!read_mem(g_state->action.g, g) || !g) return fail(lua, "the game's action registry is not up yet");
         if (!read_mem(g + Action::RegistryOffset, registry) || !registry)
             return fail(lua, "the game's action lanes are not up yet");
         bool faulted{};
-        const bool queued = guarded_run(at_va(Action::RunnerVa),
+        const bool queued = guarded_run(g_state->action.runner,
                                         Action::raw_name(static_cast<uint32_t>(ci), static_cast<uint32_t>(number)),
                                         Action::VendingLane, &faulted);
         trace("run action " + std::to_string(static_cast<uint32_t>(ci)) + ": " +
@@ -458,7 +416,7 @@ namespace BossRematchNative
     uintptr_t field_root()
     {
         uintptr_t root{};
-        if (!read_mem(at_va(g_state->field.g2), root)) return 0;
+        if (!read_mem(g_state->field.g2, root)) return 0;
         return root;
     }
 
@@ -469,7 +427,7 @@ namespace BossRematchNative
     {
         check_field();
         std::string line = "status=" + g_state->field_status + " phase=" + std::to_string(g_state->field_phase);
-        if (g_state->field_build)
+        if (g_state->field_found)
         {
             const uintptr_t root = field_root();
             uintptr_t sys{};
@@ -485,14 +443,14 @@ namespace BossRematchNative
                         " pending=" + std::to_string(pending);
             }
             bool faulted{};
-            void* s = call_ptr(at_va(g_state->field.s), &faulted);
+            void* s = call_ptr(g_state->field.s, &faulted);
             uintptr_t ctrl{};
             int32_t state{};
             line += " S=" + hex(reinterpret_cast<uintptr_t>(s)) + (faulted ? "(faulted)" : "");
             if (s && read_mem(reinterpret_cast<uintptr_t>(s) + FieldLoad::Controller, ctrl) && ctrl &&
                 read_mem(ctrl + 0x18, state))
                 line += " ctrl=" + hex(ctrl) + " ctrl_state=" + std::to_string(state);
-            const bool b = call_bool(at_va(g_state->field.busy), &faulted);
+            const bool b = call_bool(g_state->field.busy, &faulted);
             line += std::string(" IsSaveBusy=") + (faulted ? "faulted" : b ? "true" : "false");
         }
         lua.set_string(line);
@@ -507,10 +465,10 @@ namespace BossRematchNative
         const double n = lua.get_number(1);
         if (!(n >= 0 && n <= 99) || std::floor(n) != n) return fail(lua, "the slot must be 0..99");
         check_field();
-        if (!g_state->field_build) return fail(lua, g_state->field_status);
+        if (!g_state->field_found) return fail(lua, g_state->field_status);
         if (g_state->field_phase != 0) return fail(lua, "a field load is already running");
         bool faulted{};
-        if (call_bool(at_va(g_state->field.busy), &faulted) || faulted)
+        if (call_bool(g_state->field.busy, &faulted) || faulted)
             return fail(lua, faulted ? "IsSaveBusy faulted" : "the save system is busy");
         const uintptr_t root = field_root();
         uintptr_t sys{};
@@ -518,7 +476,7 @@ namespace BossRematchNative
         const auto slot = static_cast<uint32_t>(n);
         if (!write_u32(sys + FieldLoad::SlotA, slot) || !write_u32(sys + FieldLoad::SlotB, slot))
             return fail(lua, "the slot was not writable");
-        call_load(at_va(g_state->field.load_request), reinterpret_cast<void*>(root), &faulted);
+        call_load(g_state->field.load_request, reinterpret_cast<void*>(root), &faulted);
         trace("field load slot " + std::to_string(slot) + ": " + (faulted ? "LoadRequest faulted" : "requested"));
         if (faulted) return fail(lua, "LoadRequest faulted");
         g_state->field_phase = 2;
@@ -545,7 +503,7 @@ namespace BossRematchNative
             return 1;
         }
         bool faulted{};
-        const bool busy = call_bool(at_va(g_state->field.busy), &faulted);
+        const bool busy = call_bool(g_state->field.busy, &faulted);
         if (!faulted && busy)
         {
             lua.set_string("loading");
@@ -561,16 +519,15 @@ namespace BossRematchNative
         write_byte(root + FieldLoad::RootFlag, 0);
         write_u32(root + FieldLoad::RootWord, 0);
         if (result != 1) return field_failed(lua, "the game reported the load failed (" + std::to_string(result) + ")");
-        void* s = call_ptr(at_va(g_state->field.s), &faulted);
+        void* s = call_ptr(g_state->field.s, &faulted);
         if (faulted || !s) return field_failed(lua, "the game's singleton was not readable");
         uintptr_t ctrl{}, g{}, holder{}, g_flag{};
         read_mem(reinterpret_cast<uintptr_t>(s) + FieldLoad::Controller, ctrl);
-        if (read_mem(at_va(g_state->field.g), g) && g && read_mem(g + FieldLoad::GFlagHolder, holder) && holder &&
+        if (read_mem(g_state->field.g, g) && g && read_mem(g + FieldLoad::GFlagHolder, holder) && holder &&
             range_ok(holder + FieldLoad::GFlag, 1, true))
             g_flag = holder + FieldLoad::GFlag;
-        const RestartCalls calls{at_va(g_state->field.flow_flag), at_va(g_state->field.fire_restart),
-                                 at_va(g_state->field.f), at_va(g_state->field.hide_pause),
-                                 at_va(g_state->field.field_reset)};
+        const RestartCalls calls{g_state->field.flow_flag, g_state->field.fire_restart, g_state->field.f,
+                                 g_state->field.hide_pause, g_state->field.field_reset};
         call_restart(&calls, s, reinterpret_cast<void*>(ctrl), g_flag, &faulted);
         trace(std::string("field load: restart ") + (faulted ? "faulted" : "done"));
         if (faulted) return field_failed(lua, "the restart faulted");
@@ -578,13 +535,14 @@ namespace BossRematchNative
         return 1;
     }
 
-    // BossRematchNativeActionStatus() -> "ok" or why not, the build's name (nil if unsupported).
+    // BossRematchNativeActionStatus() -> "ok" or why not, then the build ("epic-1.005", "steam-1.005" or "other"; nil
+    // when the runner was not found).
     int lua_action_status(const RC::LuaMadeSimple::Lua& lua)
     {
         check_action();
         lua.set_string(g_state->action_status);
-        if (g_state->action_build)
-            lua.set_string(g_state->action_build->name);
+        if (g_state->action_found)
+            lua.set_string(build_name());
         else
             lua.set_nil();
         return 2;
@@ -597,7 +555,7 @@ namespace BossRematchNative
         const uintptr_t g = manager(why);
         lua.set_string(g ? std::string("ok") : why);
         if (g_state->found)
-            lua.set_string(hex(g_state->match.getter));
+            lua.set_string(hex(g_state->difficulty.getter));
         else
             lua.set_nil();
         return 2;
@@ -609,13 +567,13 @@ namespace BossRematchNative
         Mod()
         {
             ModName = STR("BossRematchNative");
-            ModVersion = STR("1.0.0");
+            ModVersion = STR("1.1.0");
             ModAuthors = STR("CaitGPT");
             ModDescription = STR("Boss Rematch's native helper: the difficulty override and the game's own Action runner");
             g_state = new State();
         }
 
-        // Code reads only (no game-thread work, nothing called): the getter scan and the runner's build check.
+        // Code reads only (no game-thread work, nothing called): the code searches for the three parts.
         void on_unreal_init() override
         {
             scan();

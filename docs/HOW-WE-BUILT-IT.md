@@ -67,7 +67,8 @@ own message window, so the keyboard and pad keys are the game's.
 
 **Getting there and back.** 📖🧪 There is no reflected call to load a save. Reading the game's code offline, we found
 the tick the pause menu's Load uses: it loads slot 000 from the field and restarts the world. A small native helper
-(BossRematchNative) does the same two steps. So Begin writes the graft into the autosave slot and loads it straight
+(BossRematchNative) does the same two steps. It finds that code, and the difficulty getter and the game's Action
+runner, by name through the address map library, so it needs no table of addresses per game build. So Begin writes the graft into the autosave slot and loads it straight
 from the field, with no trip to the title screen. After the fight a window offers **Fight again** (the graft is built
 again and loaded), **Return to your game** (every file is put back and the player's own save loads the same way) or
 **Stay here for now**. System > Title Screen also returns: every file is put back and the player stays at the title

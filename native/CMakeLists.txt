@@ -3,18 +3,23 @@ cmake_minimum_required(VERSION 3.22)
 set(TARGET BossRematchNative)
 project(${TARGET} LANGUAGES CXX)
 
-option(BOSS_REMATCH_NATIVE_TESTS "Build only the signature scan test (no UE4SS needed)" OFF)
+# The address map library (third_party/rebirth_addr, MIT), in its own namespace.
+set(BR_ADDR_SOURCES "third_party/rebirth_addr/rebirth_addr.cpp")
+set(BR_ADDR_DEFINES REBIRTH_ADDR_NAMESPACE=br_addr NOMINMAX)
+
+# The code search on its own, with no UE4SS: tests/sites_test.cpp, run on exe files.
+option(BOSS_REMATCH_NATIVE_TESTS "Build only the offline code search test (no UE4SS needed)" OFF)
 if(BOSS_REMATCH_NATIVE_TESTS)
-    add_executable(scan_test "tests/scan_test.cpp")
-    target_compile_features(scan_test PRIVATE cxx_std_20)
-    add_executable(action_test "tests/action_test.cpp")
-    target_compile_features(action_test PRIVATE cxx_std_20)
-    add_executable(field_load_test "tests/field_load_test.cpp")
-    target_compile_features(field_load_test PRIVATE cxx_std_20)
+    add_executable(sites_test "tests/sites_test.cpp" ${BR_ADDR_SOURCES})
+    target_compile_features(sites_test PRIVATE cxx_std_17)
+    target_compile_definitions(sites_test PRIVATE ${BR_ADDR_DEFINES})
+    target_include_directories(sites_test PRIVATE third_party/rebirth_addr)
     return()
 endif()
 
-add_library(${TARGET} SHARED "src/dllmain.cpp")
+add_library(${TARGET} SHARED "src/dllmain.cpp" ${BR_ADDR_SOURCES})
+target_compile_definitions(${TARGET} PRIVATE ${BR_ADDR_DEFINES})
+target_include_directories(${TARGET} PRIVATE third_party/rebirth_addr)
 target_compile_features(${TARGET} PRIVATE cxx_std_23)
 set_property(TARGET ${TARGET} PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 target_compile_definitions(${TARGET} PRIVATE

@@ -1,5 +1,12 @@
 # Changelog: Boss Rematch
 
+## 1.0.3
+
+- **Native helper on any game build.** The helper now finds the game code it needs (the difficulty override, the
+  game's Action runner and the field load) by name, through the address map library, instead of a table of addresses
+  for the two 1.005 builds. Checked offline on the five older Steam builds from January 2025 to November 2025, Steam
+  1.005 and Epic 1.005: found on each, and on both 1.005 builds the same addresses as 1.0.2. Tested in the game on Epic and Steam 1.005. Helper 1.1.0.
+
 ## 1.0.2
 
 - **Smoother rematches.** During a rematch the picture stuttered about once a second, in scenes and fights alike. The
