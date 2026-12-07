@@ -174,9 +174,9 @@ function M.clear_difficulty()
     return done == true, why
 end
 
--- The game's own Action runner, through the native helper (native/src/action_runner.hpp): the row runs as a press on
--- a vending-machine field action would run it, with nothing spawned. "ok", or why it can't run (no helper, or a game
--- build the helper doesn't know, refused with the reason).
+-- The game's own Action runner, through the native helper (native/src/sites.hpp): the row runs as a press on
+-- a vending-machine field action would run it, with nothing spawned. "ok", or why it can't run (no helper, or game code
+-- the helper could not find or does not recognise, refused with the reason).
 function M.action_status()
     if type(BossRematchNativeActionStatus) ~= "function" then return "the native helper (BossRematchNative) isn't installed" end
     local ok, status, build = pcall(BossRematchNativeActionStatus)
@@ -365,7 +365,7 @@ function M.release_face()
     return ok, ok and nil or tostring(err)
 end
 
--- Loading a save from the field, with no title screen (owner, 2026-11-28; native/src/field_load.hpp): the Load menu's
+-- Loading a save from the field, with no title screen (owner, 2026-11-28; native/src/sites.hpp): the Load menu's
 -- own request, then the world restart the game's field load does. "ok" or why not.
 function M.field_load_status()
     if type(BossRematchNativeFieldLoadProbe) ~= "function" then return "the native helper has no field load" end

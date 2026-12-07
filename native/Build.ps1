@@ -1,7 +1,9 @@
 param(
     [string]$BuildDirectory = (Join-Path (Split-Path $PSScriptRoot -Parent) 'build\native'),
     [string]$Source = $PSScriptRoot,
-    [switch]$Test
+    [switch]$Test,
+    # With -Test: game exes (ff7rebirth_.exe, any build) to run the helper's code search on, read from disk.
+    [string[]]$GameExe = @()
 )
 # Builds Boss Rematch Native against pinned UE4SS v3.0.1 (c0a8d4c) sources and an import library for the UE4SS.dll you run.
 # The machine's paths come from tools\build-config.local.json (not in git):
@@ -10,7 +12,8 @@ param(
 #   ue4ssWork          a folder with official-ue4ss-v3.0.1\ (RE-UE4SS template, UEPseudo, header deps) and BenchSlot2OfficialNoOp\UE4SS.lib
 #   telemetryExporter  a folder with Prepare-InstalledUe4ssInterface.py, which extracts the installed build's mod interface
 # The output is build\native\Release\main.dll, which goes in ue4ss\Mods\BossRematchNative\dlls\.
-# -Test builds and runs only the signature scan test (build\native\scan-test), which needs nothing but CMake.
+# -Test builds only the offline code search test (build\native\scan-test), which needs nothing but CMake, and runs it on
+# the exes given with -GameExe.
 # The build runs at BelowNormal priority, so it can run beside the game.
 $ErrorActionPreference = 'Stop'
 (Get-Process -Id $PID).PriorityClass = 'BelowNormal'
@@ -24,12 +27,10 @@ if ($Test) {
     if ($LASTEXITCODE -ne 0) { throw "CMake configure failed with exit code $LASTEXITCODE" }
     & $config.cmake --build $testDirectory --config Release
     if ($LASTEXITCODE -ne 0) { throw "CMake build failed with exit code $LASTEXITCODE" }
-    & (Join-Path $testDirectory 'Release\scan_test.exe')
-    if ($LASTEXITCODE -ne 0) { throw "scan_test failed with exit code $LASTEXITCODE" }
-    & (Join-Path $testDirectory 'Release\action_test.exe')
-    if ($LASTEXITCODE -ne 0) { throw "action_test failed with exit code $LASTEXITCODE" }
-    & (Join-Path $testDirectory 'Release\field_load_test.exe')
-    if ($LASTEXITCODE -ne 0) { throw "field_load_test failed with exit code $LASTEXITCODE" }
+    if ($GameExe.Count) {
+        & (Join-Path $testDirectory 'Release\sites_test.exe') @GameExe
+        if ($LASTEXITCODE -ne 0) { throw "sites_test failed on at least one exe ($LASTEXITCODE failures)" }
+    }
     return
 }
 
