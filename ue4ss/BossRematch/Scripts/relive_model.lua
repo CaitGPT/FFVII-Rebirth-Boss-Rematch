@@ -46,12 +46,14 @@ function M:default_difficulty()
     return self.difficulties[1]
 end
 
-local function phase_label(p) return string.format(texts.PHASE_FROM, p.phase, p.hp_percent) end
+-- Whole numbers as %d wrote them (70, not 70.0).
+local function int(v) return math.tointeger(v) or v end
+local function phase_label(p) return texts.t("PHASE_FROM", {phase = int(p.phase), hp = int(p.hp_percent)}) end
 
 function M:phases_of(memory) return memory and memory.phases or {} end
 
 function M:start_label()
-    if self.phase == 1 then return texts.FROM_START end
+    if self.phase == 1 then return texts.t("FROM_START") end
     return phase_label(self:phases_of(self.memory)[self.phase - 1])
 end
 
@@ -73,8 +75,8 @@ end
 
 function M:chapter_label(chapter)
     local list = self.by_chapter[chapter]
-    if #list == 1 then return string.format(texts.MEMORY_ROW, chapter, list[1].name) end
-    return string.format(texts.CHAPTER_ROW, chapter, #list)
+    if #list == 1 then return texts.t("MEMORY_ROW", {chapter = texts.chapter(chapter), boss = texts.boss(list[1])}) end
+    return texts.t("CHAPTER_ROW", {chapter = texts.chapter(chapter), count = #list})
 end
 
 -- The window for the current screen: {screen, body, options = {labels}}.
@@ -83,39 +85,42 @@ function M:window()
         local options = {}
         for _, r in ipairs(self:chapter_rows()) do
             if r.kind == "chapter" then options[#options + 1] = self:chapter_label(r.chapter)
-            elseif r.kind == "next" then options[#options + 1] = texts.MORE_CHAPTERS
-            elseif r.kind == "previous" then options[#options + 1] = texts.EARLIER_CHAPTERS
-            else options[#options + 1] = texts.CLOSE end
+            elseif r.kind == "next" then options[#options + 1] = texts.t("MORE_CHAPTERS")
+            elseif r.kind == "previous" then options[#options + 1] = texts.t("EARLIER_CHAPTERS")
+            else options[#options + 1] = texts.t("CLOSE") end
         end
-        local body = texts.MENU_TITLE
-        if #self.memories == 0 then body = body .. "\n" .. texts.NO_MEMORIES end
+        local body = texts.t("MENU_TITLE")
+        if #self.memories == 0 then body = body .. "\n" .. texts.t("NO_MEMORIES") end
         return {screen = "chapters", body = body, options = options}
     elseif self.screen == "bosses" then
         local options = {}
-        for _, m in ipairs(self.by_chapter[self.chapter]) do options[#options + 1] = m.name end
-        options[#options + 1] = texts.BACK
-        return {screen = "bosses", body = string.format(texts.CHAPTER_TITLE, self.chapter), options = options}
+        for _, m in ipairs(self.by_chapter[self.chapter]) do options[#options + 1] = texts.boss(m) end
+        options[#options + 1] = texts.t("BACK")
+        return {screen = "bosses", body = texts.chapter(self.chapter), options = options}
     elseif self.screen == "start" then
-        local options = {texts.BEGIN}
+        local options = {texts.t("BEGIN")}
         if #self:phases_of(self.memory) > 0 then
-            options[#options + 1] = string.format(texts.START_ROW, self:start_label())
+            options[#options + 1] = texts.t("START_ROW", {start = self:start_label()})
         end
-        options[#options + 1] = string.format(texts.DIFFICULTY_ROW, self.difficulty)
-        options[#options + 1] = texts.BACK
-        local body = string.format(texts.START_TITLE, self.memory.chapter, self.memory.name) .. "\n" .. texts.PRACTICE_SHORT
+        options[#options + 1] = texts.t("DIFFICULTY_ROW", {difficulty = texts.difficulty(self.difficulty)})
+        options[#options + 1] = texts.t("BACK")
+        local body = texts.t("START_TITLE", {chapter = texts.chapter(self.memory.chapter), boss = texts.boss(self.memory)})
+            .. "\n" .. texts.t("PRACTICE_SHORT")
         return {screen = "start", body = body, options = options}
     elseif self.screen == "pick_start" then
-        local options = {texts.FROM_START}
+        local options = {texts.t("FROM_START")}
         for _, p in ipairs(self:phases_of(self.memory)) do options[#options + 1] = phase_label(p) end
-        options[#options + 1] = texts.BACK
-        return {screen = "pick_start", body = self.memory.name .. "\n" .. texts.WHERE_TO_BEGIN, options = options}
+        options[#options + 1] = texts.t("BACK")
+        return {screen = "pick_start", body = texts.boss(self.memory) .. "\n" .. texts.t("WHERE_TO_BEGIN"), options = options}
     else -- pick_difficulty
         local options = {}
+        -- Shown in the player's language; self.difficulties and self.difficulty keep the English IDs.
         for _, d in ipairs(self.difficulties) do
-            options[#options + 1] = (d == self.current) and string.format(texts.DIFFICULTY_CURRENT, d) or d
+            local word = texts.difficulty(d)
+            options[#options + 1] = (d == self.current) and texts.t("DIFFICULTY_CURRENT", {difficulty = word}) or word
         end
-        options[#options + 1] = texts.BACK
-        return {screen = "pick_difficulty", body = texts.DIFFICULTY_TITLE, options = options}
+        options[#options + 1] = texts.t("BACK")
+        return {screen = "pick_difficulty", body = texts.t("DIFFICULTY_TITLE"), options = options}
     end
 end
 

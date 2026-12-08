@@ -8,7 +8,7 @@ exactly as they were. Replaying story sections is a separate mod, Chapter Select
 behind. Your save files return exactly as they were, even if the game closes mid-rematch: they are put back at the
 next start.
 
-Version 1.0.2. An AI (Claude) built it for the project's owner. All 27 story bosses on the list have a memory that
+Version 1.0.4. An AI (Claude) built it for the project's owner. All 27 story bosses on the list have a memory that
 has been won in the game through the machine, with every save file put back afterwards. Changes are in
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -31,6 +31,12 @@ has been won in the game through the machine, with every save file put back afte
 **The finale.** Jenova Lifeclinger's and Sephiroth Reborn's memories play on through the rest of the finale, the
 ending and the credits, as the story does, with no window in between: return with System > Title Screen. Jenova
 Lifeclinger starts at the altar; walk on, crawl through the whispers, and the fight follows.
+
+**Language.** The menu and its messages follow the game's text language (Options > Language Text & Audio): Japanese
+or English. Boss, chapter and difficulty names and the menu words the game has (Close, Back, Cancel) are the game's
+own, in any language; in other languages the rest is English. `language = en` (or `ja`) in
+`ue4ss/BossRematch/settings.txt` picks one whatever the game's setting. A message about something that failed ends
+with the reason in English, as a detail for a bug report.
 
 **Compatibility.** Chapter Select Plus works alongside (with both installed, Relive Memories follows their shared
 Story Steps core's rules). With Biome Randomizer on, the game crashed in both Jenova Lifeclinger fights we tried; with

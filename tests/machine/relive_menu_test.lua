@@ -38,7 +38,7 @@ m:open()
 eq(m:is_open(), true, "open"); eq(g.paused_state, true, "paused while open"); eq(#g.shown, 1, "first window")
 local t = 0
 local function step(row) g.pick(row); t = t + 0.25; m:tick(t) end
-step(0) eq(g.current.options[1], texts.BEGIN, "start screen shown, Begin first")
+step(0) eq(g.current.options[1], texts.t("BEGIN"), "start screen shown, Begin first")
 step(1) eq(g.current.options[2], "From phase 2 (80% HP)", "start picker")
 step(1) eq(g.current.options[2], "Start: From phase 2 (80% HP)", "back on the start screen")
 step(2) eq(#g.current.options, 5, "difficulty picker with Hard")
@@ -112,7 +112,7 @@ g = fake(); started = nil
 m = menu_module.new{game = g, memories = memories, allows = function() return false, "return_pending" end,
     on_start = function(c) started = c end}
 m:open()
-eq(#g.current.options, 1, "only Close"); assert(g.current.body:find(texts.RETURN_PENDING, 1, true), "notice text")
+eq(#g.current.options, 1, "only Close"); assert(g.current.body:find(texts.t("RETURN_PENDING"), 1, true), "notice text")
 step(0)
 eq(m:is_open(), false, "closed"); eq(started, nil, "nothing started")
 

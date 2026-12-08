@@ -51,8 +51,9 @@ gate.start(function(line) log("gate", line) end)
 
 -- settings.txt beside the scripts: "machine_enabled = off" turns the machine prompt off; "machine_prompt = <text id>"
 -- picks the prompt text; "machine_press = point" brings back the old spawned press point (machine_logic: it takes later
--- Talk presses, so only for comparison tests).
-local settings = {machine = true, prompt = PROMPT, press = "prompt", field_load = true}
+-- Talk presses, so only for comparison tests); "language = en" (or ja) shows the mod's text in that language whatever the
+-- game's text language (auto, the default, follows the game).
+local settings = {machine = true, prompt = PROMPT, press = "prompt", field_load = true, language = "auto"}
 do
     local f = io.open(MOD_DIR .. "settings.txt", "rb")
     if f then
@@ -62,6 +63,7 @@ do
             if key == "machine_prompt" then settings.prompt = value end
             if key == "machine_press" then settings.press = value:lower() end
             if key == "field_load" then settings.field_load = value:lower() ~= "off" end
+            if key == "language" then settings.language = value:lower() end
         end
         f:close()
     end
@@ -128,6 +130,8 @@ end
 
 local relive_window = require("relive_window")
 local texts = require("texts")
+-- The menu's words in the game's text language (texts.lua, game_lang.lua); asked of the game on the first menu.
+texts.setup{force = settings.language, log = function(line) log("language", line) end}
 local rematch_start = require("rematch_start")
 local rematch_run = require("rematch_run")
 local rematch_game = require("rematch_game")
@@ -521,7 +525,7 @@ local function start_rematch(choice)
         local status, build = rematch_game.action_status()
         log("native action runner", tostring(status), tostring(build))
         if status ~= "ok" then
-            menu:show_notice(string.format(texts.NATIVE_MISSING, tostring(status)), {texts.CLOSE})
+            menu:show_notice(texts.t("NATIVE_MISSING", {why = tostring(status)}), {texts.t("CLOSE")})
             return
         end
     end
@@ -532,7 +536,7 @@ local function start_rematch(choice)
     })
     if not ok then
         log("rematch", "not prepared", tostring(result))
-        menu:show_notice(string.format(texts.START_FAILED, tostring(result)), {texts.CLOSE})
+        menu:show_notice(texts.t("START_FAILED", {why = tostring(result)}), {texts.t("CLOSE")})
         return
     end
     rematch = {stage = "ready", memory = memory, return_dir = result.return_dir, prepared = result,
@@ -544,10 +548,10 @@ local function start_rematch(choice)
         load_rematch()
         return
     end
-    menu:show_notice(texts.READY, {texts.READY_OK, texts.CANCEL_START}, function(choice_index)
+    menu:show_notice(texts.t("READY"), {texts.t("READY_OK"), texts.t("CANCEL_START")}, function(choice_index)
         if choice_index == 1 and rematch and rematch.stage == "ready" then
             put_back("cancelled")
-            menu:show_notice(texts.START_CANCELLED, {texts.CLOSE})
+            menu:show_notice(texts.t("START_CANCELLED"), {texts.t("CLOSE")})
         end
     end)
 end
@@ -641,10 +645,10 @@ load_rematch = function()
     end
     local ok, why = by_title()
     if ok then return end
-    menu:show_notice(string.format(texts.JUMP_FAILED, tostring(why)), {texts.CANCEL_START, texts.CLOSE}, function(choice_index)
+    menu:show_notice(texts.t("JUMP_FAILED", {why = tostring(why)}), {texts.t("CANCEL_START"), texts.t("CLOSE")}, function(choice_index)
         if choice_index == 0 and rematch and rematch.stage == "ready" then
             put_back("the jump failed, cancelled")
-            menu:show_notice(texts.START_CANCELLED, {texts.CLOSE})
+            menu:show_notice(texts.t("START_CANCELLED"), {texts.t("CLOSE")})
         end
     end)
 end
@@ -816,17 +820,17 @@ local function leave()
     log("rematch", "title jump (native)", tostring(ok), tostring(why or ""))
     if not ok then
         rematch.leaving = nil
-        menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(why)), {texts.CLOSE})
+        menu:show_notice(texts.t("LEAVE_FAILED", {why = tostring(why)}), {texts.t("CLOSE")})
     end
 end
 
 offer_after = function()
-    menu:show_notice(string.format(texts.AFTER_FIGHT, rematch.memory.name),
-        {texts.FIGHT_AGAIN, texts.RETURN_TO_GAME, texts.STAY}, function(choice_index)
+    menu:show_notice(texts.t("AFTER_FIGHT", {boss = texts.boss(rematch.memory)}),
+        {texts.t("FIGHT_AGAIN"), texts.t("RETURN_TO_GAME"), texts.t("STAY")}, function(choice_index)
             if not rematch or rematch.stage ~= "running" then return end
             if choice_index == 0 then fight_again()
             elseif choice_index == 1 then leave()
-            else menu:show_notice(texts.STAY_NOTE, {texts.CLOSE}) end
+            else menu:show_notice(texts.t("STAY_NOTE"), {texts.t("CLOSE")}) end
         end)
 end
 
@@ -872,7 +876,7 @@ local function put_back_steps()
                 string.format("longest step %.2f s", r.max_step))
             if not ok then
                 if r.covered then uncover("files not back") end
-                menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(result)), {texts.CLOSE})
+                menu:show_notice(texts.t("LEAVE_FAILED", {why = tostring(result)}), {texts.t("CLOSE")})
                 return
             end
             local lok, why = rematch_game.field_load(r.slot)
@@ -886,7 +890,7 @@ local function put_back_steps()
                 return
             end
             if r.covered then uncover("field load refused") end
-            menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(why)), {texts.CLOSE})
+            menu:show_notice(texts.t("LEAVE_FAILED", {why = tostring(why)}), {texts.t("CLOSE")})
             return
         end
     until os.clock() - t0 >= RETURN_STEP_BUDGET
@@ -924,7 +928,7 @@ local function tick_rematch(now)
             field_back = false
             if state ~= "restarted" then
                 if uncover_after_load then uncover("field load " .. tostring(state)) end
-                menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(why)), {texts.CLOSE})
+                menu:show_notice(texts.t("LEAVE_FAILED", {why = tostring(why)}), {texts.t("CLOSE")})
             end
         end
         return
@@ -1168,7 +1172,7 @@ LoopAsync(PAD_POLL_MS, function()
             local r = returning
             returning = nil
             if r and r.covered then uncover("error") end
-            menu:show_notice(string.format(texts.LEAVE_FAILED, tostring(err)), {texts.CLOSE})
+            menu:show_notice(texts.t("LEAVE_FAILED", {why = tostring(err)}), {texts.t("CLOSE")})
         end
     end)
     if queued == false then return_queued = false end

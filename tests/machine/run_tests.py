@@ -15,6 +15,7 @@ TESTS = pathlib.Path(__file__).resolve().parent
 
 
 def main() -> int:
+    sys.stdout.reconfigure(errors="backslashreplace")  # a failure message may hold Japanese
     lua = lua54.LuaRuntime(unpack_returned_tuples=True)
     check = lua.eval("function(src, name) local f, e = load(src, name); return f ~= nil, e end")
     lua.execute(f'package.path = "{SCRIPTS.as_posix()}/?.lua;" .. package.path')
