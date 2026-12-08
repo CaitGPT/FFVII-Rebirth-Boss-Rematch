@@ -70,9 +70,9 @@ function M:open()
     local ok, why = self.allows()
     if not ok then
         self.notice = true
-        local body = why == "return_pending" and texts.RETURN_PENDING or string.format(texts.CORE_REFUSED, tostring(why))
+        local body = why == "return_pending" and texts.t("RETURN_PENDING") or texts.t("CORE_REFUSED", {why = tostring(why)})
         self.log("open", "refused", tostring(why))
-        self.notice_body, self.notice_options = texts.MENU_TITLE .. "\n" .. body, {texts.CLOSE}
+        self.notice_body, self.notice_options = texts.t("MENU_TITLE") .. "\n" .. body, {texts.t("CLOSE")}
         return self:show_window(self.notice_body, self.notice_options, "notice")
     end
     local offered = self.difficulties and self.difficulties() or {"Easy", "Normal", "Dynamic"}
@@ -89,7 +89,7 @@ function M:show_notice(body, options, on_choice)
     self.pad_back_was = nil
     if not self.game.paused() then self.paused_by_us = self.game.pause(true) end
     self.notice, self.notice_cb = true, on_choice
-    self.notice_body, self.notice_options = texts.MENU_TITLE .. "\n" .. body, options
+    self.notice_body, self.notice_options = texts.t("MENU_TITLE") .. "\n" .. body, options
     return self:show_window(self.notice_body, self.notice_options, "notice")
 end
 

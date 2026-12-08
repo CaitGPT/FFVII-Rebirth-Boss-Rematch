@@ -1,5 +1,12 @@
 # Changelog: Boss Rematch
 
+## 1.0.4
+
+- **Japanese.** The menu and its messages follow the game's text language (Options > Language Text & Audio). English
+  is unchanged. Boss, chapter and difficulty names and the menu words the game has (Close, Back, Cancel, OK) come from
+  the game in its own words, in any language; the rest of the Japanese is ours. A failure message keeps its technical
+  reason in English, on a line of its own. `language = auto` in settings.txt; `en` or `ja` picks one.
+
 ## 1.0.3
 
 - **Native helper on any game build.** The helper now finds the game code it needs (the difficulty override, the

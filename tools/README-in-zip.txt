@@ -25,6 +25,13 @@ HOW TO USE
 Where the story fixes the party, the fight uses the story's members, each with
 your own levels, gear and Materia. Your own difficulty setting is never changed.
 
+LANGUAGE
+The menu follows the game's text language (Options > Language Text & Audio):
+Japanese or English. Boss, chapter and difficulty names are the game's own in
+any language. To choose, set language = en (or ja) in
+End/Binaries/Win64/ue4ss/Mods/BossRematch/settings.txt. A message about
+something that failed ends with the reason in English, for a bug report.
+
 THE FINALE
 Jenova Lifeclinger and Sephiroth Reborn play on through the rest of the finale,
 the ending and the credits, as the story does, with no window in between. Return

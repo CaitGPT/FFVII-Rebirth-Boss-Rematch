@@ -3,3 +3,5 @@
 machine_enabled = on
 # on: into and out of a rematch with no title screen (the native helper's field load); off: by the title screen
 field_load = on
+# auto: the menu's text follows the game's text language (Japanese or English); en or ja: always that language
+language = auto
