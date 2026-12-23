@@ -10,7 +10,8 @@ Rules (data/save_map.json, data/ownership.json):
   player-owned byte is the player's current value;
 - inside it, the checkpoint's same copy supplies: story flags bit by bit (flags classed 'story'), resident work row
   by row (rows classed 'story'), and the listed story ranges (the battle party lists);
-- the other sections (per-location blocks and the rest) come from the checkpoint whole.
+- the other sections (per-location blocks and the rest) come from the checkpoint whole;
+- a checkpoint in the Nibelheim flashback gets the finished-game flag (own_records), so the player's records are used.
 """
 from __future__ import annotations
 
@@ -28,6 +29,28 @@ MAP = Path(__file__).resolve().parents[1] / "data" / "save_map.json"
 
 def _int(v) -> int:
     return int(v, 16) if isinstance(v, str) else int(v)
+
+
+# The resident block holds the character records once per mode: 0 normal, 1 the Nibelheim flashback, 2 Zack's story. In
+# mode 1 the game reads the flashback's own records (a separate Cloud with his own level, gear and Materia) until this
+# flag is set, then the normal ones, which is how the game's Chapter Select keeps the player's set-up there.
+MODE = 0x3D99
+FLASHBACK = 1
+FINISHED_FLAG = "stfCmn_FF7RemakeCleared"
+
+
+def own_records(checkpoint: bytes, smap: dict) -> bytes:
+    """The checkpoint; in the flashback, with the finished-game flag set in every resident copy. A checkpoint from a new
+    game lacks it, and its rematch then ran on the save's leftover flashback Cloud (player report 2026-12-23)."""
+    if checkpoint[_int(smap["resident_copies"][0]["offset"]) + MODE] != FLASHBACK:
+        return checkpoint
+    bit = next(i for i, name in sf.flag_names().items() if name == FINISHED_FLAG)
+    if ownership.flag_owners()[bit] != "story":
+        raise ValueError(f"{FINISHED_FLAG} must be story-owned, or the player's save decides whose records are used")
+    out = bytearray(checkpoint)
+    for copy in smap["resident_copies"]:
+        out[_int(copy["offset"]) + _int(smap["resident_fields"]["story_flags"]["offset"]) + (bit >> 3)] |= 1 << (bit & 7)
+    return bytes(out)
 
 
 def load_map() -> dict:
@@ -62,6 +85,7 @@ def resident_graft(player_main: bytes, checkpoint_copy: bytes, smap: dict) -> by
 
 def graft(player: bytes, checkpoint: bytes, smap: dict | None = None) -> bytes:
     smap = smap or load_map()
+    checkpoint = own_records(checkpoint, smap)
     length = smap["resident_length"]
     out = bytearray(len(player))
     for section in smap["sections"]:

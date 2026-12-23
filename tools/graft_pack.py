@@ -54,6 +54,7 @@ def runs_of(mask: bytearray) -> list[tuple[int, int]]:
 
 def pack(checkpoint: bytes, smap: dict | None = None) -> bytes:
     smap = smap or gr.load_map()
+    checkpoint = gr.own_records(checkpoint, smap)
     length = smap["resident_length"]
     copies = [gr._int(c["offset"]) for c in smap["resident_copies"]]
     sections = sorted((gr._int(s["start"]), gr._int(s["end"])) for s in smap["sections"] if s["source"] == "checkpoint")

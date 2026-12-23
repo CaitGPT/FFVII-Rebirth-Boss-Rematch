@@ -1,5 +1,15 @@
 # Changelog: Boss Rematch
 
+## 1.0.5
+
+- **Materia Guardian uses your own set-up.** The rematch ran on the flashback's own Cloud, with the few Materia and the
+  gear he has in Chapter 1, instead of your level, gear and Materia. The game keeps a separate set of characters for
+  the Nibelheim flashback, and uses yours there only once the story is finished; the memory came from a new game, so
+  it lacked that mark. No other memory takes place in the flashback, and none of them changes. If your story isn't finished yet, Cloud also comes with your own level and gear, and Sephiroth at
+  the level your save holds for him (19 in the Chapter 3 save we tried), so the fight is harder than before. Tested in the
+  game on Steam: the same level, HP, MP, gear, Materia and gil as the player's save; fought, won, and every save file
+  back byte for byte. Reported by a player.
+
 ## 1.0.4
 
 - **Japanese.** The menu and its messages follow the game's text language (Options > Language Text & Audio). English

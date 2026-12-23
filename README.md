@@ -8,7 +8,7 @@ exactly as they were. Replaying story sections is a separate mod, Chapter Select
 behind. Your save files return exactly as they were, even if the game closes mid-rematch: they are put back at the
 next start.
 
-Version 1.0.4. An AI (Claude) built it for the project's owner. All 27 story bosses on the list have a memory that
+Version 1.0.5. An AI (Claude) built it for the project's owner. All 27 story bosses on the list have a memory that
 has been won in the game through the machine, with every save file put back afterwards. Changes are in
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -59,7 +59,8 @@ While a rematch runs, a copy of every save file waits in
 - **Your exact set-up.** A rematch starts from a copy of your newest save. The mod grafts into it only the story and
   world state the boss needs, from a checkpoint save that stands before that boss. Everything that is yours (levels,
   weapons, Materia and its AP, Folio skills, items, gil, settings) stays yours. Where the story fixes the party, the
-  fight uses the story's members, each with your records.
+  fight uses the story's members, each with your records. In the Nibelheim flashback the game has a second set of
+  character records; the memory sets the finished-game mark that makes it use yours.
 - **Nothing kept.** Before anything changes, every save file is copied out and read back. The rematch then uses
   only the autosave slot. The return puts every file back and compares each one.
 - **Difficulty.** The game has an in-memory difficulty override, used by its Colosseum. The rematch sets it, so your
