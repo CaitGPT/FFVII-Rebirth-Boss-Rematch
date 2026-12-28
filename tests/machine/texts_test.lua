@@ -90,8 +90,8 @@ local function all_windows(difficulties, current)
     return out
 end
 
-local NOTICES = {"RETURN_PENDING", "CORE_REFUSED", "READY", "JUMP_FAILED", "NATIVE_MISSING", "START_FAILED",
-    "START_CANCELLED", "LEAVE_FAILED", "STAY_NOTE", "FIGHT_AGAIN", "RETURN_TO_GAME", "STAY", "READY_OK", "CANCEL_START"}
+local NOTICES = {"RETURN_PENDING", "CORE_REFUSED", "JUMP_FAILED", "NATIVE_MISSING", "START_FAILED",
+    "START_CANCELLED", "LEAVE_FAILED", "STAY_NOTE", "FIGHT_AGAIN", "RETURN_TO_GAME", "STAY", "CANCEL_START"}
 local VALUES = {why = "no native helper"}
 
 -- 1. English: exactly the 1.0.3 text, and nothing fetched but the language probe.
@@ -118,7 +118,7 @@ eq(texts.t("AFTER_FIGHT", {boss = texts.boss(memories[27])}), "Sephiroth Reborn:
 eq(texts.t("LEAVE_FAILED", {why = "x"}), "The way back couldn't start: x\nUse the game's menu: System > Title Screen. Your saves come back as they were.", "leave failed")
 eq(texts.t("START_FAILED", {why = "50% done"}), "The memory couldn't be prepared: 50% done\nNothing was changed.", "a % in the reason")
 eq(texts.t("CORE_REFUSED", {why = "core_too_old"}), "Relive Memories can't start here: core_too_old", "core refusal")
-eq(texts.t("READY_OK"), "OK", "OK"); eq(texts.t("CANCEL_START"), "Cancel", "Cancel")
+eq(texts.t("CANCEL_START"), "Cancel", "Cancel")
 for _, mem in ipairs(memories) do eq(texts.boss(mem), mem.name, "English boss name " .. mem.id) end
 for _, win in ipairs(all_windows({"Easy", "Normal", "Dynamic", "Hard"}, "Normal")) do
     for _, o in ipairs(win.options) do assert(not o:find("[{}]"), "unfilled value: " .. o) end

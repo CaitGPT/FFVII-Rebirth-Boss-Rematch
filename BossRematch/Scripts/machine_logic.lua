@@ -10,9 +10,6 @@ M.CHADLEY_PREFIXES = {"NP0067_", "NP0147_01_KigurumiTonberry_Chadley"}
 -- beside it.
 M.PAIR_DISTANCE_CM = 200
 
--- A machine that has moved this far since we placed its interaction point gets a new one.
-M.MOVED_CM = 30
-
 function M.is_chadley(class_name)
     if type(class_name) ~= "string" then return false end
     for _, prefix in ipairs(M.CHADLEY_PREFIXES) do
@@ -43,53 +40,6 @@ function M.pick_chadley(machine_location, candidates)
     return best
 end
 
-function M.moved(placed_at, now)
-    if not placed_at or not now then return true end
-    return M.distance(placed_at, now) >= M.MOVED_CM
-end
-
--- A horizontal offset of `distance` from the machine, pointing away from Chadley ({X, Y}; zero if they coincide).
-function M.away_from(machine, chadley, distance)
-    local dx, dy = machine.X - chadley.X, machine.Y - chadley.Y
-    local len = math.sqrt(dx * dx + dy * dy)
-    if len < 1 then return {X = 0, Y = 0} end
-    return {X = dx / len * distance, Y = dy / len * distance}
-end
-
--- The point's yaw. Its press volume lies along its facing. Chadley's own facing worked in Gongaga (2026-11-25); at
--- Nibelheim Chadley faces away from the machine, so that facing put the press area through Chadley and his Talk won
--- from every side (2026-11-26). So: Chadley's yaw, unless it points back toward Chadley (over 90 degrees from the
--- machine's side), then straight away from Chadley.
-function M.point_yaw(chadley_yaw, away)
-    if not away or (away.X == 0 and away.Y == 0) then return chadley_yaw end
-    local away_yaw = math.deg(math.atan(away.Y, away.X))
-    local diff = math.abs(((chadley_yaw - away_yaw) + 180) % 360 - 180)
-    if diff > 90 then return away_yaw end
-    return chadley_yaw
-end
-
--- The press signal. The vending-machine point runs one Action row and gives no hook (no UFunctions on
--- AEndFieldActionActorVendingMachine, its bases or SampleVendingMachine00_C). So the point runs a Resident row that
--- only sets one resident work integer, actCmn_SetRsw_ChapterSelect_<n> (Type 12: rswChapterSelect_LastStartChapter =
--- n), with n different from the value it holds now; the mod sees the value change, puts the old value straight back
--- and opens its menu. 14 such rows exist (1..14).
-M.SIGNAL_WORK = "rswChapterSelect_LastStartChapter"
-M.SIGNAL_FIRST, M.SIGNAL_LAST = 1, 14
-
--- The signal value to arm for a variable now holding `current`: the first n in 1..14 that differs from it.
-function M.signal_value(current)
-    for n = M.SIGNAL_FIRST, M.SIGNAL_LAST do
-        if n ~= current then return n end
-    end
-end
-
-function M.signal_action(n) return "actCmn_SetRsw_ChapterSelect_" .. tostring(n) end
-
--- Was the point pressed? `armed` = {value = n, previous = v}; `now` = the variable's value.
-function M.pressed(armed, now)
-    return armed ~= nil and now == armed.value and now ~= armed.previous
-end
-
 -- When the machine offers Relive Memories: once the story has introduced Chadley's simulator. Its scene's flag,
 -- stfComn_ChadleyVR_First, is missing from most saves that are well past it (668 of 816 in the save library,
 -- 2026-11-26, post-game ones among them), so the simulator tutorial's flag also counts, and so does any save from
@@ -97,7 +47,7 @@ end
 -- Chapter 3, step 080).
 M.UNLOCK_FLAGS = {"stfComn_ChadleyVR_First", "stfComn_Disped_Tutorial_VR_0010"}
 
--- The press through the game's own prompt (machine_press = prompt, the default since 2026-11-27): no actor is spawned.
+-- The press through the game's own prompt (since 2026-11-27): no actor is spawned.
 -- A spawned field action that became the player's prompt stays registered after it is destroyed, through loads, and
 -- takes the next Talk press (turn 16: Dio's talk ran our point's row). Instead the mod shows the HUD's field-action
 -- prompt (UEndMenuAPI.BPShowFieldAction) while the player stands at the machine's front spot, and reads the interact

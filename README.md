@@ -8,11 +8,23 @@ exactly as they were. Replaying story sections is a separate mod, Chapter Select
 behind. Your save files return exactly as they were, even if the game closes mid-rematch: they are put back at the
 next start.
 
-Version 1.0.5. An AI (Claude) built it for the project's owner. All 27 story bosses on the list have a memory that
-has been won in the game through the machine, with every save file put back afterwards. Changes are in
-[CHANGELOG.md](CHANGELOG.md).
+Status: **1.1.0**, the first version that needs no UE4SS (1.0.0 was released on 2026-12-01). An AI (Claude) built it for the project's owner. All 27 story bosses on
+the list have a memory that has been won in the game through the machine, with every save file put back afterwards.
+Changes are in [CHANGELOG.md](CHANGELOG.md).
 
 **Download:** [Nexus Mods](https://www.nexusmods.com/finalfantasy7rebirth/mods/2575) · **Video:** [the mod in action, and how we built it](https://www.youtube.com/watch?v=U3tkBzBaNrI)
+
+## Install
+
+1. Close the game and extract the release zip into the game folder (the one that contains `End`). It adds `End\Mods\BossRematch` and
+   `End\Binaries\Win64\d3d9.dll`, a small file that starts our mods with the game. All our mods without UE4SS bring the same one.
+2. **Updating from 1.0.5 or older**, which ran in UE4SS: return to your game first if a rematch is running. Extract over it and start
+   the game. A message says that the old version is switched off now; close the game and start it again. That second start takes over
+   your settings, so only after it delete `BossRematch` and `BossRematchNative` in `End\Binaries\Win64\ue4ss\Mods`. Left there, they do nothing.
+
+With [reLink](https://www.nexusmods.com/finalfantasy7rebirth/mods/2635) 2.1 or later, Options > Mods can switch the mod off, from the next
+start on. An older reLink doesn't stop it. To uninstall, return to your game, then delete `End\Mods\BossRematch`, and `d3d9.dll` too unless another
+folder in `End\Mods` has a file ending in `.mod.dll`.
 
 ## How to use it
 
@@ -35,21 +47,17 @@ Lifeclinger starts at the altar; walk on, crawl through the whispers, and the fi
 **Language.** The menu and its messages follow the game's text language (Options > Language Text & Audio): Japanese
 or English. Boss, chapter and difficulty names and the menu words the game has (Close, Back, Cancel) are the game's
 own, in any language; in other languages the rest is English. `language = en` (or `ja`) in
-`ue4ss/BossRematch/settings.txt` picks one whatever the game's setting. A message about something that failed ends
+`End/Mods/BossRematch/settings.txt` picks one whatever the game's setting. A message about something that failed ends
 with the reason in English, as a detail for a bug report.
 
-**Compatibility.** Chapter Select Plus works alongside (with both installed, Relive Memories follows their shared
-Story Steps core's rules). With Biome Randomizer on, the game crashed in both Jenova Lifeclinger fights we tried; with
+**Compatibility.** UE4SS isn't needed; it can stay for other mods. Chapter Select Plus works alongside. Final Foliage (`FinalFoliage.asi`) crashed the game together with 1.0.5; we haven't tried it with 1.1.0. With Biome Randomizer on, the game crashed in both Jenova Lifeclinger fights we tried; with
 it off, the fight and the finale ran cleanly. Until we know more, turn Biome Randomizer off for the finale's memories.
-The native helper finds the game code it needs by name, so it works on any build of the game; if it can't find
+The mod finds the game code it needs by name, so it works on any build of the game; if it can't find
 something, that part stays off and the mod says why.
 
 **Known issues.**
 
 - With Biome Randomizer on, the game crashed in both Jenova Lifeclinger fights we tried (above).
-- Don't use UE4SS hot reload (Ctrl+R): it crashes this game.
-- Not compatible with Final Foliage (`FinalFoliage.asi`) for now: with both installed, the game crashes, usually
-  before the title screen. Move `FinalFoliage.asi` out of `End/Binaries/Win64` to use this mod.
 
 While a rematch runs, a copy of every save file waits in
 `Documents\My Games\FINAL FANTASY VII REBIRTH\BossRematch-return`, with a README on putting it back by hand.
@@ -77,8 +85,8 @@ While a rematch runs, a copy of every save file waits in
 
 ## What's in this repository
 
-- `ue4ss/BossRematch/`: the UE4SS Lua mod (the machine's prompt, the menu, the graft builder, the return).
-- `native/`: BossRematchNative, a small UE4SS C++ helper for the difficulty override.
+- `BossRematch/`: the scripts (the machine's prompt, the menu, the rematch).
+- `native/`: the DLL that runs them, on our Rebirth mod base: the save files, and the parts in the game's own code.
 - `tools/`: the offline tools (save reader and map, the graft and its checkpoint packs, the boss list and phase
   decoder). Paths to your own game-data export, save collection and tools come from environment variables
   (`BR_TABLES`, `BR_SAVE_LIBRARY`, `BR_CORE_PARTY`, `BR_RETOC`, `BR_PAKS`).

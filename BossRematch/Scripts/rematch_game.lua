@@ -1,8 +1,6 @@
--- Game calls for a rematch (rematch_start's save folder, rematch_run's fight). Game thread only. Every call is one the
--- live chunks in tools/live used in the game (set-hp, phase-table, hp-read, return_test/userdir): naming a member an
--- object lacks breaks this game's Lua state, so nothing here is new.
+-- Game calls for a rematch (rematch_run's fight, the cover, the loads). Every call is one the live chunks in tools/live used in the
+-- game (set-hp, phase-table, hp-read, return_test/userdir).
 local w = require("relive_window")
-local graft_build = require("graft_build")
 local sound_reset = require("sound_reset")
 
 local M = {}
@@ -143,57 +141,27 @@ function M.shorten_enemies(pct)
     return n
 end
 
--- The in-memory difficulty override (DESIGN.md, the live difficulty switch): only the game's native Colosseum code
--- sets it, so it comes from the native helper (native/, BossRematchNative), which registers these globals into this Lua
--- state. Without the helper a rematch runs at the player's own difficulty and says so. Nothing in the game clears the
--- override on a load, so the return clears it.
+-- The in-memory difficulty override (DESIGN.md, the live difficulty switch): only the game's native Colosseum code sets it, so
+-- it is one of our C++ parts (Native, native/src/game_parts.cpp). Without it a rematch runs at the player's own difficulty and
+-- says so. Nothing in the game clears the override on a load, so the return clears it.
 M.DIFFICULTY_VALUES = {Easy = 0, Normal = 1, Hard = 2, Dynamic = 3}
 
-function M.native_status()
-    if type(BossRematchNativeStatus) ~= "function" then return nil, "no native helper" end
-    local ok, status, extra = pcall(BossRematchNativeStatus)
-    if not ok then return nil, tostring(status) end
-    return status, extra
+local function status(f)
+    local ok, why = f()
+    return ok and "ok" or why
 end
-
+function M.difficulty_status() return status(Native.DifficultyStatus) end
 function M.set_difficulty(name)
     local value = M.DIFFICULTY_VALUES[name]
     if value == nil then return false, "unknown difficulty " .. tostring(name) end
-    if type(BossRematchNativeSetDifficulty) ~= "function" then
-        return false, "no native helper: the player's own difficulty"
-    end
-    local ok, done, why = pcall(BossRematchNativeSetDifficulty, value)
-    if not ok then return false, tostring(done) end
-    return done == true, why
+    return Native.SetDifficulty(value)
 end
+function M.clear_difficulty() return Native.ClearDifficulty() end
 
-function M.clear_difficulty()
-    if type(BossRematchNativeClearDifficulty) ~= "function" then return false, "no native helper" end
-    local ok, done, why = pcall(BossRematchNativeClearDifficulty)
-    if not ok then return false, tostring(done) end
-    return done == true, why
-end
-
--- The game's own Action runner, through the native helper (native/src/sites.hpp): the row runs as a press on
--- a vending-machine field action would run it, with nothing spawned. "ok", or why it can't run (no helper, or game code
--- the helper could not find or does not recognise, refused with the reason).
-function M.action_status()
-    if type(BossRematchNativeActionStatus) ~= "function" then return "the native helper (BossRematchNative) isn't installed" end
-    local ok, status, build = pcall(BossRematchNativeActionStatus)
-    if not ok then return tostring(status) end
-    return status, build
-end
-
--- Queues the Action row `name` (a plain name: no _N suffix, so its FName number is 0). Game thread only.
-function M.run_action(name)
-    if type(BossRematchNativeRunAction) ~= "function" then return false, "no native helper" end
-    local fname = safe(function() return FName(name) end)
-    local index = fname and safe(function() return fname:GetComparisonIndex() end)
-    if type(index) ~= "number" or index <= 0 then return false, "no FName for " .. tostring(name) end
-    local ok, done, why = pcall(BossRematchNativeRunAction, index, 0)
-    if not ok then return false, tostring(done) end
-    return done == true, why
-end
+-- The game's own Action runner: the row runs as a press on a vending-machine field action would run it, with nothing spawned.
+-- "ok", or why it can't run.
+function M.action_status() return status(Native.ActionStatus) end
+function M.run_action(name) return Native.RunAction(name) end
 
 -- Arriving at the fight (owner, 2026-11-28: "a sleeker design"): the party is placed at the memory's fight start
 -- behind the game's own loading screen. Both calls are the Story Steps core's, seen working from Lua in the game
@@ -268,6 +236,44 @@ function M.cover(on)
     M.sound:ended("cover down")
     if ok and bok then return true end
     return false, "loading screen " .. (ok and "ok" or tostring(err)) .. "; black " .. (bok and "ok" or tostring(berr))
+end
+
+-- The hold: the game's own "world system" pause (AEndGameState.SetRequestGamePauseOn, EGamePause 4). The plain engine pause and an
+-- open window both let the main menu open; behind the black, that menu waits for the loading screen and the load waits for the
+-- menu, for ever (game test 2026-12-25). This pause keeps the main menu shut, by pad and keyboard. The game has no call for the
+-- off request, so its bit is set as the game does it, and a request the game hasn't taken yet is dropped.
+local HOLD_KIND = 4
+M.holding = false
+local function game_state()
+    if not w.valid(engine) then engine = FindFirstOf("GameEngine") end
+    local statics = w.cdo(STATICS)
+    local state = w.valid(engine) and statics and safe(function() return statics:GetGameState(engine.GameViewport) end) or nil
+    return w.valid(state) and state or nil
+end
+function M.hold(on)
+    if on == M.holding then return true end
+    local state = game_state()
+    if not state then
+        if not on then M.holding = false end -- the world it held is gone
+        return false, "no game state"
+    end
+    local ok, err = pcall(function()
+        if on then state:SetRequestGamePauseOn(HOLD_KIND); return end
+        local bit = 1 << HOLD_KIND
+        state.RequestGamePauseOn = state.RequestGamePauseOn & ~bit
+        state.RequestGamePauseOff = state.RequestGamePauseOff | bit
+    end)
+    M.holding = on and ok
+    return ok, ok and nil or tostring(err)
+end
+
+-- Whether the game says its world runs (EGameState). While it takes one down (9) or sets one up (5), the party already stands and
+-- the levels count as loaded, but the picture is still the old world's last one, for 3-4 s or more (game test 2026-12-25). True
+-- when the state can't be read.
+function M.world_up()
+    local state = game_state()
+    local s = state and safe(function() return state:GetGameState() end)
+    return s ~= 5 and s ~= 9
 end
 
 -- The pawn's world's streaming levels: {total, visible, should, sig}, or nil (no pawn, or not readable). The Story
@@ -365,30 +371,12 @@ function M.release_face()
     return ok, ok and nil or tostring(err)
 end
 
--- Loading a save from the field, with no title screen (owner, 2026-11-28; native/src/sites.hpp): the Load menu's
--- own request, then the world restart the game's field load does. "ok" or why not.
-function M.field_load_status()
-    if type(BossRematchNativeFieldLoadProbe) ~= "function" then return "the native helper has no field load" end
-    local ok, line = pcall(BossRematchNativeFieldLoadProbe)
-    if not ok then return tostring(line) end
-    return tostring(line):match("^status=ok ") and "ok" or tostring(line), line
-end
-
--- Asks for save slot `slot`; field_load_tick() finishes it. Game thread only.
-function M.field_load(slot)
-    if type(BossRematchNativeFieldLoad) ~= "function" then return false, "no native field load" end
-    local ok, done, why = pcall(BossRematchNativeFieldLoad, slot)
-    if not ok then return false, tostring(done) end
-    return done == true, why
-end
-
--- "idle", "loading", "restarted", or "failed", why.
-function M.field_load_tick()
-    if type(BossRematchNativeFieldLoadTick) ~= "function" then return "failed", "no native field load" end
-    local ok, state, why = pcall(BossRematchNativeFieldLoadTick)
-    if not ok then return "failed", tostring(state) end
-    return state, why
-end
+-- Loading a save from the field, with no title screen (owner, 2026-11-28): the Load menu's own request, then the world restart the
+-- game's field load does. "ok" or why not.
+function M.field_load_status() return status(Native.FieldLoadStatus) end
+-- Asks for save slot `slot`; field_load_tick() finishes it: "idle", "loading", "restarted", or "failed", why.
+function M.field_load(slot) return Native.FieldLoad(slot) end
+function M.field_load_tick() return Native.FieldLoadTick() end
 
 -- The title's "press any button" splash: UEndTitleMenu.OnPressedAnyButton (reflected; reads no input, found offline
 -- 2026-11-28). For the way by the title, when the field load isn't available. Pressing it is when the game checks its
@@ -407,37 +395,10 @@ function M.press_title_splash(m)
     return ok, ok and nil or tostring(err)
 end
 
--- For save_dir.lua.
-M.save_dir_deps = {
-    user_dir = function()
-        local k = w.cdo(KISMET)
-        return k and safe(function() return k:GetPlatformUserDir():ToString() end) or nil
-    end,
-    list_dirs = function(path)
-        local names = {}
-        local p = io.popen('dir /b /ad "' .. path .. '" 2>nul')
-        if not p then return names end
-        for line in p:lines() do names[#names + 1] = line end
-        p:close()
-        return names
-    end,
-    exists = function(path)
-        local f = io.open(path, "rb")
-        if f then f:close() return true end
-        return false
-    end,
-    saved_time = graft_build.saved_time,
-    read = function(path)
-        local f = io.open(path, "rb")
-        if not f then return nil end
-        local d = f:read("a")
-        f:close()
-        return d
-    end,
-    write = function(path, text)
-        local f = io.open(path, "wb")
-        if f then f:write(text); f:close() end
-    end,
-}
+-- The Documents folder as the game knows it (it can be moved), for finding the saves.
+function M.documents()
+    local k = w.cdo(KISMET)
+    return k and safe(function() return k:GetPlatformUserDir():ToString() end) or nil
+end
 
 return M

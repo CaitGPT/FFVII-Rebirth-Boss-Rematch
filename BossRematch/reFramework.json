@@ -1,0 +1,9 @@
+{
+  "schema": 2,
+  "id": "caitgpt.bossRematch",
+  "name": "Boss Rematch",
+  "description": "Story bosses again, at Chadley's machine: Relive Memories. Turning it on or off takes effect at the next start.",
+  "version": "1.1.0",
+  "author": "CaitGPT",
+  "management": { "type": "native", "phase": "preMount", "adapter": "dualMode", "binary": "BossRematch-reLink.dll" }
+}

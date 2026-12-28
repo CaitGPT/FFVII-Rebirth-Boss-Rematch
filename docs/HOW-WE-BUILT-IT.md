@@ -89,6 +89,12 @@ Turks the HP is lowered in two steps, so the scene at Rude's 60 % still plays an
 afterwards. Forced closes and crashes in the middle of a rematch were put back at the next start. The two finale
 memories play on through the rest of the finale, the ending and the credits, as the story does.
 
+**Without UE4SS.** 🧪 Up to 1.0.5 players had to install UE4SS and our fix for it. Version 1.1.0 runs on a small library of our own, and the
+scripts stayed Lua. In its first game test a load sometimes never finished: 6 of about 70, with the screen black for good. The game's loading
+thread was waiting for a mesh whose two reads had both ended, but the step after them was never taken. It is a timing fault in the game's own code, and it
+also came with our other new mods. The library now asks the game's own question once more, and the load goes on. After that change 11 ordinary
+loads and 86 meshes delayed on purpose all finished.
+
 ## Bugs the game found for us
 
 - **Esc in the field opens the game's Main Menu.** 🧪 Esc on our first screen closed our window, and then the game

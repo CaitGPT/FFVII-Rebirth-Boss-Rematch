@@ -452,6 +452,18 @@ do
     eq(r:tick(0), "reveal", "held under the cover"); eq(r:tick(5), "reveal", "still held")
     g.pawn_up = false
     eq(r:tick(6), "field", "a scene took the pawn: cover down"); eq(covers[1], false, "cover down")
+
+    -- Not while the game still sets the world up, but at most WORLD_MAX seconds.
+    for _, never in ipairs({false, true}) do
+        covers, g.pawn_up = {}, true
+        local up = false
+        g.world_up = function() return up end
+        r = run.new({phase = 1, difficulty = "Easy"}, {spec = golem.spec, phases = golem.phases}, {game = g})
+        r.covered = true
+        eq(r:tick(0), "reveal", "held"); eq(r:tick(run.STREAM_MAX + 1), "reveal", "the world isn't up"); eq(#covers, 0, "still covered")
+        up = not never
+        eq(r:tick(never and run.WORLD_MAX or run.STREAM_MAX + 2), "field", "cover down"); eq(covers[1], false, "cover down")
+    end
 end
 
 -- 13. The arrival's note names the rule that ended it (turn 2, 2026-12-05: all three said only "streaming not

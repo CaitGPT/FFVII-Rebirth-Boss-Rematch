@@ -1,56 +1,34 @@
-param(
-    [string]$BuildDirectory = (Join-Path (Split-Path $PSScriptRoot -Parent) 'build\native'),
-    [string]$Source = $PSScriptRoot,
-    [switch]$Test,
-    # With -Test: game exes (ff7rebirth_.exe, any build) to run the helper's code search on, read from disk.
-    [string[]]$GameExe = @()
-)
-# Builds Boss Rematch Native against pinned UE4SS v3.0.1 (c0a8d4c) sources and an import library for the UE4SS.dll you run.
-# The machine's paths come from tools\build-config.local.json (not in git):
-#   cmake              CMake that can drive Visual Studio 2022's C++ build tools
-#   python             a Python that can run the interface script below
-#   ue4ssWork          a folder with official-ue4ss-v3.0.1\ (RE-UE4SS template, UEPseudo, header deps) and BenchSlot2OfficialNoOp\UE4SS.lib
-#   telemetryExporter  a folder with Prepare-InstalledUe4ssInterface.py, which extracts the installed build's mod interface
-# The output is build\native\Release\main.dll, which goes in ue4ss\Mods\BossRematchNative\dlls\.
-# -Test builds only the offline code search test (build\native\scan-test), which needs nothing but CMake, and runs it on
-# the exes given with -GameExe.
-# The build runs at BelowNormal priority, so it can run beside the game.
+# Builds the mod (build\native\BossRematch.mod.dll) and runs its offline tests. -ModBase: the FFVII-Rebirth-Mod-Base folder.
+# -Game: game EXEs to run the code search on; nothing of the game is started. -Python: one with `lupa`. -Starter: the mod base's built
+# starter. -Packs, -Saves: checkpoint packs and real saves (only read), to compare the rematch's save with 1.0.5's.
+param([string]$ModBase = "$env:USERPROFILE\Documents\FFVII-Rebirth-Mod-Base", [string]$VcVars = '', [string]$Python = 'python', [string[]]$Game = @(),
+      [string]$Starter = "$ModBase\build\starter", [string]$Packs = '', [string[]]$Saves = @())
 $ErrorActionPreference = 'Stop'
 (Get-Process -Id $PID).PriorityClass = 'BelowNormal'
-$configPath = Join-Path (Split-Path $PSScriptRoot -Parent) 'tools\build-config.local.json'
-if (-not (Test-Path -LiteralPath $configPath)) { throw "Missing $configPath; see the comments at the top of this script." }
-$config = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
-
-if ($Test) {
-    $testDirectory = Join-Path $BuildDirectory 'scan-test'
-    & $config.cmake -S $Source -B $testDirectory -G 'Visual Studio 17 2022' -A x64 '-DBOSS_REMATCH_NATIVE_TESTS=ON'
-    if ($LASTEXITCODE -ne 0) { throw "CMake configure failed with exit code $LASTEXITCODE" }
-    & $config.cmake --build $testDirectory --config Release
-    if ($LASTEXITCODE -ne 0) { throw "CMake build failed with exit code $LASTEXITCODE" }
-    if ($GameExe.Count) {
-        & (Join-Path $testDirectory 'Release\sites_test.exe') @GameExe
-        if ($LASTEXITCODE -ne 0) { throw "sites_test failed on at least one exe ($LASTEXITCODE failures)" }
-    }
-    return
+if (-not $VcVars) {
+    $local = Join-Path $ModBase 'build-config.local.json'
+    if (Test-Path $local) { $VcVars = (Get-Content $local -Raw | ConvertFrom-Json).vcvars }
+    else { $VcVars = Join-Path (& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath) 'VC\Auxiliary\Build\vcvars64.bat' }
 }
-
-$work = $config.ue4ssWork
-$sourceRoot = "$work\official-ue4ss-v3.0.1\UE4SSCPPTemplate\RE-UE4SS"
-New-Item -ItemType Directory -Force $BuildDirectory | Out-Null
-$interfaceRoot = Join-Path $BuildDirectory 'installed-interface'
-& $config.python (Join-Path $config.telemetryExporter 'Prepare-InstalledUe4ssInterface.py') $sourceRoot $interfaceRoot
-if ($LASTEXITCODE -ne 0) { throw 'Could not prepare the pinned installed-build interface.' }
-& $config.cmake -S $Source -B $BuildDirectory -G 'Visual Studio 17 2022' -A x64 `
-    "-DINSTALLED_INTERFACE=$interfaceRoot" `
-    "-DUE4SS_SOURCE=$sourceRoot" `
-    "-DUEPSEUDO_SOURCE=$work\official-ue4ss-v3.0.1\UEPseudo-authenticated" `
-    "-DIMGUI_SOURCE=$work\official-ue4ss-v3.0.1\header-deps\imgui" `
-    "-DIMGUI_TEXT_EDIT_SOURCE=$work\official-ue4ss-v3.0.1\header-deps\ImGuiColorTextEdit" `
-    "-DZYDIS_SOURCE=$sourceRoot/../../header-deps/zydis-v4.1.0" `
-    "-DUE4SS_IMPORT_LIB=$work\BenchSlot2OfficialNoOp\UE4SS.lib"
-if ($LASTEXITCODE -ne 0) { throw "CMake configure failed with exit code $LASTEXITCODE" }
-& $config.cmake --build $BuildDirectory --config Release -- /m:1
-if ($LASTEXITCODE -ne 0) { throw "CMake build failed with exit code $LASTEXITCODE" }
-$dll = Join-Path $BuildDirectory 'Release\main.dll'
-if (-not (Test-Path -LiteralPath $dll)) { throw "Build did not produce $dll" }
-Get-FileHash -Algorithm SHA256 -LiteralPath $dll
+$out = Join-Path (Split-Path $PSScriptRoot -Parent) 'build\native'
+New-Item -ItemType Directory -Force $out | Out-Null
+$bat = Join-Path $out 'build.bat'
+Set-Content -LiteralPath $bat -Encoding ascii -Value @"
+@echo off
+call "$VcVars" >nul 2>nul
+cmake -S "$PSScriptRoot" -B "$out" -G Ninja -DCMAKE_BUILD_TYPE=Release "-DMOD_BASE=$($ModBase -replace '\\','/')" >"$out\configure.log" || (type "$out\configure.log" & exit /b 1)
+cmake --build "$out" || exit /b 1
+"@
+& cmd.exe /c $bat
+if ($LASTEXITCODE -ne 0) { throw 'build failed' }
+$failed = 0
+& $Python (Join-Path $PSScriptRoot 'tests\ticket_test.py') "$out\ticket_tool.exe"; $failed += $LASTEXITCODE
+& $Python (Join-Path $PSScriptRoot 'tests\files_test.py') "$out\ticket_tool.exe" $(if ($Packs) { $Packs; $Saves }); $failed += $LASTEXITCODE
+& $Python (Join-Path $PSScriptRoot '..\tests\machine\run_tests.py'); $failed += $LASTEXITCODE
+$made = Join-Path ([IO.Path]::GetTempPath()) "br-script-test-$PID"; New-Item -ItemType Directory $made | Out-Null
+& "$out\script_test.exe" "$made\"; $failed += $LASTEXITCODE
+Remove-Item -LiteralPath $made -Recurse -Force
+if (Test-Path "$Starter\ff7rebirth_.exe") { & $Python (Join-Path $PSScriptRoot 'tests\start_test.py') "$out\BossRematch.mod.dll" "$out\ticket_tool.exe" $Starter; $failed += $LASTEXITCODE }
+else { Write-Warning "start test skipped: $Starter isn't built" }
+foreach ($g in $Game) { & "$out\sites_test.exe" $g; $failed += $LASTEXITCODE }
+if ($failed) { throw "$failed failed" }

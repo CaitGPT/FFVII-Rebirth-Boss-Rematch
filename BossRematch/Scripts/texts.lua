@@ -44,18 +44,12 @@ M.words = {
     -- on its own last line after 詳細 ("details").
     CORE_REFUSED = {en = "Relive Memories can't start here: {why}",
         ja = "ここでは記憶の追体験を始められません。\n詳細：{why}"}, -- ours
-    -- Starting: the graft is in the autosave slot, every save file is backed up (machine_press = point only).
-    READY = {en = "The memory is ready. Operate the machine again to go to it (by way of the title screen).\n"
-            .. "Progress since your last save is not kept: save first if you need it.",
-        ja = "記憶の準備ができました。もう一度マシンを操作すると、タイトル画面を経由して移動します。\n"
-            .. "最後にセーブしたあとの進行状況は保存されません。必要なら先にセーブしてください。"}, -- ours
     JUMP_FAILED = {en = "The memory couldn't start: {why}\n"
             .. "Your saves are as they were until you cancel or the game returns to the title.",
         ja = "記憶を開始できませんでした。キャンセルするかタイトル画面に戻ると、セーブデータは元に戻ります。\n"
             .. "詳細：{why}"}, -- ours
     NATIVE_MISSING = {en = "Relive Memories can't start a memory here: {why}\nNothing was changed.",
         ja = "ここでは記憶を開始できません。何も変更していません。\n詳細：{why}"}, -- ours
-    READY_OK = {en = "OK", key = "$minigame_cardgame_cardbout_cannot_start_yes", ja = "ＯＫ"},
     -- After the fight (owner, 2026-11-28).
     AFTER_FIGHT = {en = "{boss}: the memory is over.", ja = "{boss}：記憶の追体験が終わりました。"}, -- ours
     FIGHT_AGAIN = {en = "Fight again", ja = "もう一度戦う"}, -- ours

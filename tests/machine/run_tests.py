@@ -10,7 +10,7 @@ import tempfile
 from lupa import lua54
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SCRIPTS = ROOT / "ue4ss" / "BossRematch" / "Scripts"
+SCRIPTS = ROOT / "BossRematch" / "Scripts"
 TESTS = pathlib.Path(__file__).resolve().parent
 
 

@@ -13,5 +13,5 @@ SaveBackups/
 *.dmp
 __pycache__/
 *.pyc
-ue4ss/BossRematch/checkpoints/
+BossRematch/checkpoints/
 tools/build-config.local.json

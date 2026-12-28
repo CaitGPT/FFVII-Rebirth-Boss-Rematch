@@ -1,5 +1,18 @@
 # Changelog: Boss Rematch
 
+## 1.1.0
+
+- **UE4SS is no longer needed.** The mod starts by itself, beside UE4SS or without it. The old version is switched off at the
+  first start, and your settings are taken over.
+- With reLink 2.1 or later, the mod can be switched off in Options > Mods, from the next start on. Without reLink it starts by itself as before.
+  Switched off in the middle of a rematch, it still puts your saves back.
+- **The game no longer freezes while your saves are copied.** Begin and Return to your game do that work in the background. The main menu can't open meanwhile.
+- **The last picture of the memory no longer shows** for a few seconds after the loading screen of Return to your game: it stays up
+  until the game says its world runs.
+- With both the Epic and the Steam version on one PC, the saves of the one you are playing are used.
+- The game's own loading can get stuck, rarely, on a black screen. The mod repairs that fault on game version 1.005.
+- A failure while your saves are being put back can't leave some changed and some not checked: every copy is checked first.
+
 ## 1.0.5
 
 - **Materia Guardian uses your own set-up.** The rematch ran on the flashback's own Cloud, with the few Materia and the

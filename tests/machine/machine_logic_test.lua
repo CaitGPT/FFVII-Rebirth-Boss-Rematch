@@ -1,5 +1,4 @@
 local logic = require("machine_logic")
-local function near(a, b) return math.abs(a - b) < 0.01 end
 
 assert(logic.is_chadley("NP0067_02_ShinraJoshu_End2_C"))
 assert(logic.is_chadley("NP0067_03_ShinraJoshu_Hologram_C"))
@@ -17,31 +16,6 @@ assert(logic.pick_chadley(machine, {cloud, chad}) == chad)
 local far = {class = "NP0067_02_ShinraJoshu_End2_C", location = {X = machine.X + 500, Y = machine.Y, Z = machine.Z}}
 assert(logic.pick_chadley(machine, {far}) == nil, "a Chadley 5 m away is not beside the machine")
 assert(logic.pick_chadley(machine, {cloud}) == nil)
-
-assert(not logic.moved(machine, {X = machine.X + 10, Y = machine.Y, Z = machine.Z}))
-assert(logic.moved(machine, {X = machine.X + 50, Y = machine.Y, Z = machine.Z}))
-assert(logic.moved(nil, machine))
-
--- The press signal.
-assert(logic.signal_value(0) == 1 and logic.signal_value(1) == 2 and logic.signal_value(12) == 1)
-assert(logic.signal_action(2) == "actCmn_SetRsw_ChapterSelect_2")
-local armed = {value = 1, previous = 12}
-assert(not logic.pressed(armed, 12), "not pressed yet")
-assert(logic.pressed(armed, 1), "the point ran its row")
-assert(not logic.pressed(nil, 1))
-
--- The point: 1 m out from the machine, away from Chadley; facing Chadley's way unless that points back at him.
--- Nibelheim, 2026-11-26: machine (-32831, -212427), the point's offset came out at (68, -73), Chadley faced 143.7.
-local away = logic.away_from({X = -32831, Y = -212427}, {X = -32899, Y = -212354}, 100)
-assert(near(math.sqrt(away.X ^ 2 + away.Y ^ 2), 100), "offset is 1 m")
-assert(away.X > 0 and away.Y < 0, "away from Chadley")
-local yaw = logic.point_yaw(143.7, away)
-assert(math.abs(yaw - math.deg(math.atan(away.Y, away.X))) < 0.01, "Nibelheim: faces away from Chadley, not 143.7")
--- Chadley facing the machine's side keeps his yaw (Gongaga worked with it).
-assert(logic.point_yaw(-47, away) == -47, "facing the machine's side: Chadley's yaw kept")
-assert(logic.point_yaw(10, {X = 0, Y = 0}) == 10, "no offset: Chadley's yaw")
-local same = logic.away_from({X = 5, Y = 5}, {X = 5, Y = 5}, 100)
-assert(same.X == 0 and same.Y == 0, "same place: no offset")
 
 -- The unlock.
 local function flags(set) return function(name) return set[name] == true end end

@@ -1,5 +1,5 @@
-// The helper's site search (src/sites.hpp) on exe files, offline: sites_test.exe <ff7rebirth_.exe> [more exes].
-// Each exe is mapped as the loader would map it (tests/image.h); nothing runs in a game. On the two 1.005 copies the
+// The helper's site search (src/sites.hpp) on exe files, offline: sites_test.exe <ff7rebirth_.exe>, one exe a run.
+// The exe is loaded without running it; nothing runs in a game. On the two 1.005 copies the
 // answer must equal the addresses the 1.0.2 helper carried (its tables, checked byte for byte then, and in the game;
 // the getter by its signature scan); on any other build every site must be found, and is printed. Exit code: number of
 // failures.
@@ -9,8 +9,9 @@
 #include <string>
 
 #include "../src/sites.hpp"
-#include "image.h"
+#include <internal.h>   // the mod base: which EXE it reads
 
+using namespace BossRematchNative;
 namespace
 {
     // The 1.0.2 helper's addresses (RVAs; it wrote them at the preferred base 0x140000000), keyed by the PE link stamp.
@@ -33,20 +34,19 @@ namespace
         const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
         return reinterpret_cast<const IMAGE_NT_HEADERS64*>(base + dos->e_lfanew)->FileHeader.TimeDateStamp;
     }
-    uint32_t R(uintptr_t a) { return br_addr::rva_of(a); }
+    uint32_t R(uintptr_t a) { return static_cast<uint32_t>(a ? a - reinterpret_cast<uintptr_t>(ImageBase()) : 0); }
 }
 
 int main(int argc, char** argv)
 {
-    background_priority();
-    using namespace BossRematchNative;
+    SetPriorityClass(GetCurrentProcess(), IDLE_PRIORITY_CLASS);
     int failures = 0;
-    for(int i = 1; i < argc; ++i) {
+    for(int i = 1; i < argc && i < 2; ++i) {
         const std::wstring path(argv[i], argv[i] + std::strlen(argv[i]));
-        Image img;
-        if(!map_exe(path.c_str(), img)) { std::printf("FAIL %s: cannot map\n", argv[i]); ++failures; continue; }
-        br_addr::bind_module(reinterpret_cast<uintptr_t>(img.base));
-        const uint32_t stamp = Stamp(img.base);
+        ImageBase() = LoadLibraryExW(path.c_str(), nullptr, DONT_RESOLVE_DLL_REFERENCES);
+        if(!ImageBase()) { std::printf("FAIL %s: cannot load\n", argv[i]); return 1; }
+        rb::exe = reinterpret_cast<uintptr_t>(ImageBase());
+        const uint32_t stamp = Stamp(reinterpret_cast<const uint8_t*>(ImageBase()));
         const Oracle* o = nullptr;
         for(const auto& c : Oracles) if(c.stamp == stamp) o = &c;
         std::printf("%s (stamp %08X%s%s)\n", argv[i], stamp, o ? ", " : "", o ? o->name : "");

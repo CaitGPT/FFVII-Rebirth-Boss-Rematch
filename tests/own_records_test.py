@@ -27,10 +27,10 @@ def main() -> int:
     for c in copies:
         player[c + at] &= ~(1 << (bit & 7))
     player = bytes(player)
-    memories = (ROOT / "ue4ss/BossRematch/Scripts/memories.lua").read_text(encoding="utf-8")
+    memories = (ROOT / "BossRematch/Scripts/memories.lua").read_text(encoding="utf-8")
     bad = 0
     for name, ref in re.findall(r'name = "([^"]+)".*?checkpoint = "([0-9a-f]{12})"', memories):
-        pack = (ROOT / f"ue4ss/BossRematch/checkpoints/{ref}.bin").read_bytes()
+        pack = (ROOT / f"BossRematch/checkpoints/{ref}.bin").read_bytes()
         got = graft_pack.lua_graft(player, pack)
         main_block = copies[0]
         mode, flag = got[main_block + gr.MODE], got[main_block + at] >> (bit & 7) & 1

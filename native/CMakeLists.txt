@@ -1,55 +1,20 @@
 cmake_minimum_required(VERSION 3.22)
-# Boss Rematch Native, built against the installed UE4SS v3.0.1 (c0a8d4c) interface. Use Build.ps1.
-set(TARGET BossRematchNative)
-project(${TARGET} LANGUAGES CXX)
-
-# The address map library (third_party/rebirth_addr, MIT), in its own namespace.
-set(BR_ADDR_SOURCES "third_party/rebirth_addr/rebirth_addr.cpp")
-set(BR_ADDR_DEFINES REBIRTH_ADDR_NAMESPACE=br_addr NOMINMAX)
-
-# The code search on its own, with no UE4SS: tests/sites_test.cpp, run on exe files.
-option(BOSS_REMATCH_NATIVE_TESTS "Build only the offline code search test (no UE4SS needed)" OFF)
-if(BOSS_REMATCH_NATIVE_TESTS)
-    add_executable(sites_test "tests/sites_test.cpp" ${BR_ADDR_SOURCES})
-    target_compile_features(sites_test PRIVATE cxx_std_17)
-    target_compile_definitions(sites_test PRIVATE ${BR_ADDR_DEFINES})
-    target_include_directories(sites_test PRIVATE third_party/rebirth_addr)
-    return()
-endif()
-
-add_library(${TARGET} SHARED "src/dllmain.cpp" ${BR_ADDR_SOURCES})
-target_compile_definitions(${TARGET} PRIVATE ${BR_ADDR_DEFINES})
-target_include_directories(${TARGET} PRIVATE third_party/rebirth_addr)
-target_compile_features(${TARGET} PRIVATE cxx_std_23)
-set_property(TARGET ${TARGET} PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
-target_compile_definitions(${TARGET} PRIVATE
-    UE_GAME UE_BUILD_SHIPPING PLATFORM_WINDOWS PLATFORM_MICROSOFT
-    OVERRIDE_PLATFORM_HEADER_NAME=Windows UBT_COMPILED_PLATFORM=Win64
-    UNICODE _UNICODE NOMINMAX)
-if(NOT EXISTS "${INSTALLED_INTERFACE}/UE4SS/include/Mod/CppUserModBase.hpp")
-    message(FATAL_ERROR "The installed c0a8d4c mod interface is required; use Build.ps1")
-endif()
-target_include_directories(${TARGET} BEFORE PRIVATE
-    "${INSTALLED_INTERFACE}/UE4SS/include"
-    "${INSTALLED_INTERFACE}/deps/first/String/include")
-target_include_directories(${TARGET} PRIVATE
-    "${UE4SS_SOURCE}/UE4SS/include"
-    "${UE4SS_SOURCE}/deps/first/LuaMadeSimple/include"
-    "${UE4SS_SOURCE}/deps/first/LuaRaw/include"
-    "${UE4SS_SOURCE}/deps/first/File/include"
-    "${UE4SS_SOURCE}/deps/first/DynamicOutput/include"
-    "${UE4SS_SOURCE}/deps/first/Input/include"
-    "${UE4SS_SOURCE}/deps/first/Helpers/include"
-    "${UE4SS_SOURCE}/deps/first/Function/include"
-    "${UE4SS_SOURCE}/deps/first/Constructs/include"
-    "${UE4SS_SOURCE}/deps/first/ASMHelper/include"
-    "${ZYDIS_SOURCE}/include"
-    "${ZYDIS_SOURCE}/dependencies/zycore/include"
-    "${IMGUI_SOURCE}"
-    "${IMGUI_TEXT_EDIT_SOURCE}"
-    "${UEPSEUDO_SOURCE}/include"
-    "${UEPSEUDO_SOURCE}/generated_include"
-    "${UEPSEUDO_SOURCE}/include/Unreal"
-    "${UEPSEUDO_SOURCE}/include/Unreal/Core")
-target_link_libraries(${TARGET} PRIVATE "${UE4SS_IMPORT_LIB}")
-set_target_properties(${TARGET} PROPERTIES OUTPUT_NAME "main")
+project(BossRematch LANGUAGES CXX)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
+add_subdirectory("${MOD_BASE}" modbase EXCLUDE_FROM_ALL)
+add_subdirectory("${MOD_BASE}/lua" lua EXCLUDE_FROM_ALL)
+add_library(BossRematch SHARED src/main.cpp src/script.cpp src/game_parts.cpp src/rematch_files.cpp src/graft.cpp src/return_ticket.cpp)
+target_link_libraries(BossRematch PRIVATE rebirth_lua)
+target_compile_options(BossRematch PRIVATE /W4 /permissive-)
+set_target_properties(BossRematch PROPERTIES OUTPUT_NAME "BossRematch.mod")
+rebirth_relink_helper(BossRematch)   # BossRematch-reLink.dll: reLink starts the mod through it
+# Offline tests; not shipped.
+add_executable(sites_test tests/sites_test.cpp)
+target_include_directories(sites_test PRIVATE "${MOD_BASE}/src")
+target_link_libraries(sites_test PRIVATE rebirth_mod_base)
+add_executable(ticket_tool tests/ticket_tool.cpp src/rematch_files.cpp src/graft.cpp src/return_ticket.cpp)
+target_compile_features(ticket_tool PRIVATE cxx_std_20)
+target_compile_definitions(ticket_tool PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN UNICODE _UNICODE)
+target_compile_options(ticket_tool PRIVATE /utf-8 /W4 /permissive-)
+add_executable(script_test tests/script_test.cpp src/script.cpp src/game_parts.cpp src/rematch_files.cpp src/graft.cpp src/return_ticket.cpp)
+target_link_libraries(script_test PRIVATE rebirth_lua)

@@ -29,7 +29,7 @@ LANGUAGE
 The menu follows the game's text language (Options > Language Text & Audio):
 Japanese or English. Boss, chapter and difficulty names are the game's own in
 any language. To choose, set language = en (or ja) in
-End/Binaries/Win64/ue4ss/Mods/BossRematch/settings.txt. A message about
+End/Mods/BossRematch/settings.txt (made at the first start). A message about
 something that failed ends with the reason in English, for a bug report.
 
 THE FINALE
@@ -43,31 +43,40 @@ While a rematch runs, copies of your save files wait in
   Documents\My Games\FINAL FANTASY VII REBIRTH\BossRematch-return
 with a README on putting them back by hand, in case the mod is removed mid-rematch.
 
-REQUIRES: game version 1.005 (tested on the Epic Games Store version) and
-RE-UE4SS FF7R (UE4SS 3.0.1) with a fix for 1.005, such as our UE4SS 1.005 Fix:
-  https://www.nexusmods.com/finalfantasy7rebirth/mods/2521
+REQUIRES: nothing else. UE4SS is no longer needed; it can stay for other mods.
 
 COMPATIBILITY
-- Chapter Select Plus: works alongside. With both installed, Relive Memories
-  follows their shared Story Steps core's rules.
+- Chapter Select Plus: works alongside. Neither starts anything while your saves
+  are still to be put back.
 - Biome Randomizer: in our tests the game crashed in both Jenova Lifeclinger
   fights we tried with Biome Randomizer on; with it off, the fight and the rest
   of the finale ran cleanly. Until we know more, turn Biome Randomizer off for
   the finale's memories (rename its enabled.txt).
-- Final Foliage (FinalFoliage.asi): not compatible for now. With both
-  installed, the game crashes, usually before the title screen. Move
-  FinalFoliage.asi out of End/Binaries/Win64 to use this mod.
-- Don't use UE4SS hot reload (Ctrl+R): it crashes this game.
 
 INSTALL
 1. Close the game.
 2. Extract this zip into your game folder (the one that contains "End").
-   This places End/Binaries/Win64/ue4ss/Mods/BossRematch/ and BossRematchNative/
-3. If End/Binaries/Win64/ue4ss/Mods/mods.txt lists either with ": 0", change it
-   to 1. Otherwise the included enabled.txt files turn them on.
+   This places End/Binaries/Win64/d3d9.dll, which starts the mod with the game,
+   and End/Mods/BossRematch/
+3. On Linux or Steam Deck (Proton), set the Steam launch option
+   WINEDLLOVERRIDES="d3d9=n,b" %command%
+
+UPDATING FROM 1.0.5 OR OLDER
+Return to your game first if a rematch is running.
+1. Extract this zip and start the game. A message says that the old version is
+   switched off now.
+2. Close the game and start it again. This start takes over your settings.
+3. Now you can delete the old folders, BossRematch and BossRematchNative in
+   End/Binaries/Win64/ue4ss/Mods. If they stay, they do nothing.
+
+SWITCHING IT OFF
+With reLink 2.1 or later: Options > Mods. It counts from the next start. An older
+reLink doesn't stop the mod.
 
 UNINSTALL
-Return to your game first if a rematch is running, then delete both folders.
+Return to your game first if a rematch is running, then delete
+End/Mods/BossRematch. Delete d3d9.dll too, unless another folder in
+End/Mods has a file ending in .mod.dll: it starts all our mods.
 
 Made by an AI (Claude) for the CaitGPT project. Source and how it was built:
 the GitHub repository named on the mod page. MIT licence.

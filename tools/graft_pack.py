@@ -1,4 +1,4 @@
-"""Pack a checkpoint for the mod, so the game can graft it into the player's save itself (graft_build.lua).
+"""Pack a checkpoint for the mod, so the game can graft it into the player's save itself (native/src/graft.cpp).
 
     python tools/graft_pack.py <checkpoint save> <out.bin>          # write a pack (refuses to overwrite)
     python tools/graft_pack.py check <player save> <checkpoint> <pack>  # the Lua builder's graft == graft.py's
@@ -82,9 +82,9 @@ def pack(checkpoint: bytes, smap: dict | None = None) -> bytes:
 
 
 def lua_graft(player: bytes, pack_bytes: bytes) -> bytes:
-    """Run the mod's own builder (graft_build.lua) through lupa."""
+    """Run 1.0.5's builder (graft_build.lua; native/tests/files_test.py holds the C++ one to it) through lupa."""
     from lupa import lua54
-    scripts = Path(__file__).resolve().parents[1] / "ue4ss" / "BossRematch" / "Scripts"
+    scripts = Path(__file__).resolve().parents[1] / "native" / "tests" / "lua-1.0.5"
     lua = lua54.LuaRuntime(unpack_returned_tuples=True, encoding=None)
     lua.execute(f'package.path = "{scripts.as_posix()}/?.lua;" .. package.path'.encode())
     build = lua.eval(b"function(p, k) local g = require('graft_build'); local pk, e = g.parse(k); if not pk then return nil, e end; local r, e2 = g.build(p, pk); return r, e2 end")

@@ -1,4 +1,4 @@
--- Boss Rematch: a rematch after its graft has loaded. Ticked on the game thread with the plan rematch_start wrote.
+-- Boss Rematch: a rematch after its graft has loaded. Ticked on the game thread with the menu's choice as its plan.
 --   loading  -> the field is back (a player pawn): the rematch's difficulty is set (the in-memory override, never the
 --               player's Options value or common.sav), then
 --   step     -> (a memory with step_after) the game's own ChangeChapter moves the story to that row of the same chapter,
@@ -52,6 +52,8 @@ M.ARRIVE_MAX = 60
 M.STREAM_QUIET = 5
 M.STREAM_GAP = 2
 M.STREAM_MAX = 30
+-- And the cover never comes down while the game is still setting the world up (game.world_up), for at most WORLD_MAX seconds.
+M.WORLD_MAX = 120
 
 -- A streaming-level watch: w:settled(now) is true once the counts read() gives have held STREAM_QUIET seconds with the
 -- gap closed. read() -> {sig, visible, should} | nil, read at most once a second. No read function: settled at once.
@@ -267,6 +269,11 @@ function M:after_step(now)
     return self.state
 end
 
+function M:world_coming(now, since)
+    local up = self.game.world_up
+    return up ~= nil and not up() and now - since < M.WORLD_MAX
+end
+
 function M:tick(now)
     local g = self.game
     if self.hold then self:tend_hold() end
@@ -341,6 +348,7 @@ function M:tick(now)
             and (streamed or (now - self.stable_since >= M.STREAM_MAX and drawn))
         local settled = started or stood
         if not settled and now - self.arrive_started < M.ARRIVE_MAX then return self.state end
+        if self:world_coming(now, self.arrive_started) then return self.state end
         -- The look-at layer comes off just before the cover comes down (also when the fight has started), so the player
         -- has the camera, now behind the party.
         local faced = self:release_face()
@@ -362,6 +370,7 @@ function M:tick(now)
         local streamed = self.stream:settled(now)
         local started = g.in_battle() or not g.pawn()
         if not (streamed or started) and now - self.reveal_started < M.STREAM_MAX then return self.state end
+        if self:world_coming(now, self.reveal_started) then return self.state end
         self:lift(now)
         self:note(self.hold and "cover to come down" or "cover down", started and "the scene or battle began" or (streamed and "streamed in" or ("after " .. M.STREAM_MAX .. " s, streaming not settled")),
             string.format("%.0f s", now - self.reveal_started), tostring(self.stream.last))

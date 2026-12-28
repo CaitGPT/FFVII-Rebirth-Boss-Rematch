@@ -4,7 +4,7 @@
 -- choice to deps.on_start. Same pattern as Simulator Upgrade's settings menu (ui_menu.lua).
 --
 -- deps: game (relive_window, or a fake in tests), memories (list for relive_model), difficulties() -> names (the core's
--- Hard rule), allows() -> ok, why (the core's handshake: no rematch while a return is pending), on_start(choice),
+-- Hard rule), allows() -> ok, why (no rematch while a return is pending), on_start(choice),
 -- log(...). tick(now) runs on the game thread, now in seconds.
 local model_module = require("relive_model")
 local texts = require("texts")
